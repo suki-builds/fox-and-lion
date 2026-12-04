@@ -127,7 +127,7 @@ export default function EventPopup() {
           alt={EVENT.imageAlt}
           width={1600}
           height={1600}
-          sizes="(max-width: 640px) 120px, 320px"
+          sizes="(max-width: 640px) 320px, 420px"
         />
       </a>
       <div className="event-popup__body">
