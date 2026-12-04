@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import AdBanner from '../components/AdBanner';
 import CookieBanner from '../components/CookieBanner';
+import EventPopup from '../components/EventPopup';
 import { Analytics } from '@vercel/analytics/next';
 
 // Serif for headlines — Caslon, the typeface of 18th-century British
@@ -85,6 +86,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <SiteFooter />
         <CookieBanner />
+        <EventPopup />
         <Analytics />
       </body>
     </html>
