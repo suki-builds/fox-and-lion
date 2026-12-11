@@ -4,7 +4,7 @@ import SignOutButton from '../../../components/SignOutButton';
 import UsernameForm from '../../../components/UsernameForm';
 
 export const metadata = {
-  title: 'Account — Fox and Lion',
+  title: 'Account',
 };
 
 // Deliberately dynamic (uncached, per-request) - unlike the rest of the

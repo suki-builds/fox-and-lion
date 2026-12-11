@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllJobs, getJobDetail, getJobMetadataData, getCompanyBySlug } from '../../../../../lib/ats';
 import { buildMetadata } from '../../../../../lib/seo';
+import JsonLd from '../../../../../components/JsonLd';
+import { jobPostingJsonLd, breadcrumbJsonLd } from '../../../../../lib/jsonLd';
 
 // Prerendered per job and refreshed hourly, the same as /news/[slug] and
 // /analysis/[slug]. Until this was added, this was the one content route in
@@ -51,13 +53,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const job = await getJob(params.company, params.id);
-  if (!job) return { title: 'Role not found — Fox and Lion' };
+  if (!job) return { title: 'Role not found' };
 
   const data = await getJobMetadataData(params.company, params.id);
   return buildMetadata({
     data,
-    fallbackTitle: `${job.title} — ${job.company} — Fox and Lion`,
+    fallbackTitle: `${job.title} — ${job.company}`,
     fallbackDescription: `${job.roleType !== 'Other' ? `${job.roleType} role` : 'Role'} at ${job.company}${job.location ? ` — ${job.location}` : ''}.`,
+    path: `/careers/${params.company}/${params.id}`,
   });
 }
 
@@ -83,8 +86,20 @@ export default async function JobDetailPage({ params }) {
       })
     : null;
 
+  const path = `/careers/${params.company}/${params.id}`;
+
   return (
     <div className="container">
+      <JsonLd
+        data={[
+          jobPostingJsonLd({ job, path }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Careers', path: '/careers' },
+            { name: job.title, path },
+          ]),
+        ]}
+      />
       <Link prefetch={false} href="/careers" className="job-detail__back">
         &larr; All careers
       </Link>

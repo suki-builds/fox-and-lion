@@ -13,9 +13,38 @@
 //     { userAgent: '*', disallow: ['/careers/anduril/', '/careers/palantir/'] }
 // stops even those edge requests. Doing it now would trade a permanent
 // index entry for a marginal saving.
+import { SITE_URL } from '../lib/siteUrl';
+
+// AI crawlers, named explicitly. Search/answer bots fetch a page when a
+// user asks a question and cite it - that is the visibility we want, so they
+// are allowed by name rather than left to the wildcard. Training crawlers
+// are listed separately so that deciding to opt out of model training
+// later is a one-line move: delete the bot from AI_TRAINING_BOTS and add it
+// to a { userAgent, disallow: '/' } rule.
+const AI_ANSWER_BOTS = [
+  'OAI-SearchBot', // ChatGPT search
+  'ChatGPT-User', // ChatGPT fetching a page for a user
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Applebot',
+  'DuckAssistBot',
+];
+const AI_TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+
+// Same private/functional routes as the wildcard group - a bot that matches
+// a named group ignores the wildcard one, so the list has to be repeated.
+const PRIVATE_PATHS = ['/account', '/moderation', '/auth/', '/api/', '/sign-in'];
+
 export default function robots() {
   return {
     rules: [
+      ...[...AI_ANSWER_BOTS, ...AI_TRAINING_BOTS].map((userAgent) => ({
+        userAgent,
+        allow: '/',
+        disallow: PRIVATE_PATHS,
+      })),
       {
         userAgent: '*',
         allow: '/',
@@ -23,8 +52,11 @@ export default function robots() {
         // /moderation are signed-in only, /auth/ is the OAuth callback, and
         // /api/ is machine endpoints - a crawler fetching any of these
         // costs a request and gains nothing.
-        disallow: ['/account', '/moderation', '/auth/', '/api/', '/sign-in'],
+        disallow: PRIVATE_PATHS,
       },
     ],
+    // Without this line a crawler has to guess where the sitemap is.
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

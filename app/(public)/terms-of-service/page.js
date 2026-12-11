@@ -1,8 +1,11 @@
+import { pageMetadata } from '../../../lib/seo';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Terms of Service — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Terms of Service',
+  description: 'The terms that apply to using the Fox and Lion website and community.',
+  path: '/terms-of-service',
+});
 
 // Static page, same pattern as submission-guidelines/community-guidelines.
 // Source: Fox_and_Lion_Forum_Terms_and_Conditions_v1.0.docx (Shared drive:

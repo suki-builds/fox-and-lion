@@ -5,7 +5,12 @@ import JobApplicationForm from '../../../../../../components/JobApplicationForm'
 
 export async function generateMetadata({ params }) {
   const job = await getJobDetail(params.company, params.id);
-  return { title: job ? `Apply — ${job.title} — Fox and Lion` : 'Role not found — Fox and Lion' };
+  // An application form has nothing to rank for and duplicates the job
+  // page's content - keep it out of the index.
+  return {
+    title: job ? `Apply — ${job.title}` : 'Role not found',
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function JobApplyPage({ params }) {

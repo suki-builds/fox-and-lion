@@ -1,8 +1,11 @@
+import { pageMetadata } from '../../../lib/seo';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Sponsorship Guide — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Sponsorship Guide',
+  description: 'Sponsor independent defence technology analysis and a community that brings the UK and European sector together.',
+  path: '/sponsorship-guide',
+});
 
 // Static page, same as the other guidelines pages - edit this file
 // directly. Source: Sponsorship Guide text.docx.

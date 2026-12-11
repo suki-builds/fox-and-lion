@@ -1,0 +1,69 @@
+import { getNewsList, getAnalysisList } from '../lib/prismic';
+import { getAllJobs } from '../lib/ats';
+import { effectivePublishedAt } from '../lib/publishedDate';
+import { absoluteUrl } from '../lib/siteUrl';
+
+// Regenerated hourly, matching the list pages. A publish in Prismic shows
+// up here within that window.
+export const revalidate = 3600;
+
+// Indexable static pages only. Left out on purpose: /sign-in, /account,
+// /moderation (private), /tools/camo (unlisted, noindex), and the
+// per-job /apply forms.
+const STATIC_PAGES = [
+  { path: '/', changeFrequency: 'daily', priority: 1 },
+  { path: '/news', changeFrequency: 'daily', priority: 0.9 },
+  { path: '/analysis', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/careers', changeFrequency: 'daily', priority: 0.8 },
+  { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/contact', changeFrequency: 'yearly', priority: 0.4 },
+  { path: '/submission-guidelines', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/advertising-guide', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/sponsorship-guide', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/community-guidelines', changeFrequency: 'yearly', priority: 0.2 },
+  { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.2 },
+  { path: '/terms-of-service', changeFrequency: 'yearly', priority: 0.2 },
+];
+
+function postEntries(posts, base, priority) {
+  return posts
+    // An editor-set noindex has to keep a post out of the sitemap too -
+    // listing a URL the page itself excludes sends a contradictory signal.
+    .filter((post) => !post.data.seo_no_index)
+    .map((post) => ({
+      url: absoluteUrl(`${base}/${post.uid}`),
+      lastModified: post.last_publication_date || effectivePublishedAt(post),
+      changeFrequency: 'monthly',
+      priority,
+    }));
+}
+
+export default async function sitemap() {
+  const [news, analysis, jobs] = await Promise.allSettled([
+    getNewsList(),
+    getAnalysisList(),
+    getAllJobs(),
+  ]);
+
+  // One source failing shouldn't blank the whole sitemap (a sitemap that
+  // suddenly shrinks reads as pages being removed); serve what loaded.
+  const ok = (result, label) => {
+    if (result.status === 'fulfilled') return result.value;
+    console.error(`sitemap: ${label} unavailable: ${result.reason?.message || result.reason}`);
+    return [];
+  };
+
+  const jobEntries = ok(jobs, 'jobs').map((job) => ({
+    url: absoluteUrl(`/careers/${job.companySlug}/${job.platformId}`),
+    lastModified: job.postedAt || undefined,
+    changeFrequency: 'weekly',
+    priority: 0.6,
+  }));
+
+  return [
+    ...STATIC_PAGES.map(({ path, ...rest }) => ({ url: absoluteUrl(path), ...rest })),
+    ...postEntries(ok(news, 'news'), '/news', 0.8),
+    ...postEntries(ok(analysis, 'analysis'), '/analysis', 0.8),
+    ...jobEntries,
+  ];
+}

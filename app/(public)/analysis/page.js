@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../../lib/seo';
 import { getAnalysisList } from '../../../lib/prismic';
 import PostCard from '../../../components/PostCard';
 import PostEngagement from '../../../components/PostEngagement';
@@ -8,9 +9,11 @@ import { getBatchedPostStats } from '../../../lib/postStats';
 
 export const revalidate = 3600;
 
-export const metadata = {
-  title: 'Analysis — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Defence Technology Analysis',
+  description: 'In-depth analysis of UK and European defence technology, procurement and policy from people with first-hand experience.',
+  path: '/analysis',
+});
 
 export default async function AnalysisListPage() {
   const posts = sortByPublishedAt(await getAnalysisList());

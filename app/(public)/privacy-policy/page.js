@@ -1,6 +1,9 @@
-export const metadata = {
-  title: 'Privacy Policy — Fox and Lion',
-};
+import { pageMetadata } from '../../../lib/seo';
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: 'How Fox and Lion collects, uses and protects personal data.',
+  path: '/privacy-policy',
+});
 
 // Static page (not pulled from Prismic) since this changes rarely — edit
 // this file directly when the policy is updated. Source: Fox_and_Lion_Privacy_Policy.md.

@@ -8,7 +8,8 @@ const DESCRIPTION =
 const SOCIAL_IMAGE = { url: '/og-default.png', width: 1200, height: 630, alt: 'Fox and Lion' };
 
 export const metadata = {
-  title: TITLE,
+  // absolute: TITLE already carries the brand, so skip the layout's template.
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   // Unlisted for now: nothing on the site links here, and noindex keeps it
   // out of search results. Remove this line when the page goes public.

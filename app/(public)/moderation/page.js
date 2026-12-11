@@ -4,7 +4,7 @@ import ModerationQueue from '../../../components/ModerationQueue';
 import HeldComments from '../../../components/HeldComments';
 
 export const metadata = {
-  title: 'Moderation — Fox and Lion',
+  title: 'Moderation',
   robots: { index: false, follow: false },
 };
 

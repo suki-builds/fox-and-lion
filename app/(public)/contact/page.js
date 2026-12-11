@@ -1,8 +1,11 @@
+import { pageMetadata } from '../../../lib/seo';
 import ContactForm from '../../../components/ContactForm';
 
-export const metadata = {
-  title: 'Contact — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Contact',
+  description: 'Contact the Fox and Lion editorial team with questions, corrections or story tips.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

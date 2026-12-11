@@ -1,6 +1,9 @@
-export const metadata = {
-  title: 'Community Guidelines — Fox and Lion',
-};
+import { pageMetadata } from '../../../lib/seo';
+export const metadata = pageMetadata({
+  title: 'Community Guidelines',
+  description: 'The rules for comments on Fox and Lion: be respectful, be relevant, and keep the discussion worth reading.',
+  path: '/community-guidelines',
+});
 
 // Static page (not pulled from Prismic), same as submission-guidelines -
 // edit this file directly when the rules change. Adapted from the team's

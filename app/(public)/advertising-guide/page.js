@@ -1,8 +1,11 @@
+import { pageMetadata } from '../../../lib/seo';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Advertising Guide — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Advertising Guide',
+  description: 'Reach founders, engineers, investors, officials and serving and former military personnel across UK and European defence technology.',
+  path: '/advertising-guide',
+});
 
 // Static page, same as the other guidelines pages - edit this file
 // directly. Source: Advertising Guide text.docx.

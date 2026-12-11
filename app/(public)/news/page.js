@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../../lib/seo';
 import { getNewsList } from '../../../lib/prismic';
 import { getBatchedThumbnails, newsTitleImage } from '../../../lib/newsThumbnails';
 import { isHouseSource, resolveSourceName } from '../../../lib/format';
@@ -7,9 +8,11 @@ import NewsListClient from '../../../components/NewsListClient';
 
 export const revalidate = 3600;
 
-export const metadata = {
-  title: 'News — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Defence Technology News',
+  description: 'The latest UK and European defence technology news, written by Fox and Lion: procurement, funding, industry and capability.',
+  path: '/news',
+});
 
 export default async function NewsListPage() {
   const posts = sortByPublishedAt(await getNewsList());

@@ -13,6 +13,10 @@ import { effectivePublishedAt, sortByPublishedAt } from '../../lib/publishedDate
 
 export const revalidate = 3600;
 
+// Title and description come from the root layout; the homepage only needs
+// its own canonical.
+export const metadata = { alternates: { canonical: '/' } };
+
 export default async function HomePage() {
   const [analysisPosts, newsPosts, jobs] = await Promise.all([
     getAnalysisList(),

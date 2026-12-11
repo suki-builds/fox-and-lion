@@ -1,3 +1,4 @@
+import { pageMetadata } from '../../../lib/seo';
 import { Suspense } from 'react';
 import { getAllJobs } from '../../../lib/ats';
 import JobsBoard from '../../../components/JobsBoard';
@@ -10,9 +11,11 @@ import FeaturedJobs from '../../../components/FeaturedJobs';
 // itself regenerates; a Prismic publish busts it sooner via revalidatePath.
 export const revalidate = 3600;
 
-export const metadata = {
-  title: 'Careers — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Defence Tech Jobs and Careers',
+  description: 'Open roles across UK and European defence technology companies, updated daily.',
+  path: '/careers',
+});
 
 export default async function JobsPage() {
   const jobs = await getAllJobs();

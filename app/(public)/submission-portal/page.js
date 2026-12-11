@@ -1,9 +1,12 @@
+import { pageMetadata } from '../../../lib/seo';
 import Link from 'next/link';
 import SubmissionPortalForm from '../../../components/SubmissionPortalForm';
 
-export const metadata = {
-  title: 'Submission Portal — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Submission Portal',
+  description: 'Pitch an analysis piece to the Fox and Lion editors.',
+  path: '/submission-portal',
+});
 
 export default function SubmissionPortalPage() {
   return (

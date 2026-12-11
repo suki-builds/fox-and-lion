@@ -1,8 +1,11 @@
 import { cache } from 'react';
 import Link from 'next/link';
 import { PrismicRichText } from '@prismicio/react';
+import { asText } from '@prismicio/client';
+import JsonLd from '../../../../components/JsonLd';
+import { articleJsonLd, breadcrumbJsonLd } from '../../../../lib/jsonLd';
 import { getNewsList, getNewsBySlug, getLatestNews } from '../../../../lib/prismic';
-import { buildMetadata } from '../../../../lib/seo';
+import { buildMetadata, descriptionFromText } from '../../../../lib/seo';
 import { getThumbnail, newsTitleImage } from '../../../../lib/newsThumbnails';
 import { socialImageSrc } from '../../../../lib/prismicImage';
 import { resolveSourceName } from '../../../../lib/format';
@@ -46,7 +49,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
-  if (!post) return { title: 'News — Fox and Lion' };
+  if (!post) return { title: 'News' };
 
   // News has no cover_image field, so buildMetadata's usual meta_image ->
   // cover_image fallback has nothing to land on - give it the same
@@ -67,8 +70,15 @@ export async function generateMetadata({ params }) {
 
   return buildMetadata({
     data: post.data,
-    fallbackTitle: `${post.data.title} — Fox and Lion`,
+    fallbackTitle: post.data.title,
+    // The first sentences of the story, so a post with no hand-written
+    // meta description still gets a real search snippet and share preview.
+    fallbackDescription: descriptionFromText(asText(post.data.commentary)),
     fallbackImage,
+    path: `/news/${post.uid}`,
+    type: 'article',
+    publishedTime: effectivePublishedAt(post),
+    modifiedTime: post.last_publication_date,
   });
 }
 
@@ -119,13 +129,33 @@ export default async function NewsDetailPage({ params }) {
       className="news-detail__image"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumbnail} alt="" />
+      <img src={thumbnail} alt={post.data.image_caption?.trim() || post.data.title} />
     </a>
   ) : null;
   const imageCaption = post.data.image_caption?.trim();
 
+  const path = `/news/${post.uid}`;
+
   return (
     <article className="container page">
+      <JsonLd
+        data={[
+          articleJsonLd({
+            type: 'NewsArticle',
+            path,
+            headline: post.data.title,
+            description: post.data.meta_description || descriptionFromText(asText(post.data.commentary)),
+            image: youtubeThumbnail || thumbnail,
+            datePublished: effectivePublishedAt(post),
+            dateModified: post.last_publication_date,
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'News', path: '/news' },
+            { name: post.data.title, path },
+          ]),
+        ]}
+      />
       {post.data.source_url ? (
         <a
           href={post.data.source_url}

@@ -1,14 +1,29 @@
+import { pageMetadata } from '../../../lib/seo';
 import Link from 'next/link';
+import JsonLd from '../../../components/JsonLd';
+import { ORGANIZATION_ID } from '../../../lib/jsonLd';
+import { absoluteUrl } from '../../../lib/siteUrl';
 
-export const metadata = {
-  title: 'About — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'About',
+  description: 'Fox and Lion is a UK and European defence technology publication and community, covering procurement, policy and emerging technology.',
+  path: '/about',
+});
 
 // Static page (not pulled from Prismic) since this changes rarely — edit
 // this file directly when the copy is updated. Source: About V01.docx.
 export default function AboutPage() {
   return (
     <div className="container page">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          url: absoluteUrl('/about'),
+          name: 'About Fox and Lion',
+          about: { '@id': ORGANIZATION_ID },
+        }}
+      />
       <h1>About</h1>
 
       <div className="article-body">
@@ -36,8 +51,8 @@ export default function AboutPage() {
 
         <h2>What We Do</h2>
         <p>
-          Fox and Lion brings together original analysis, a defence-focused jobs board,
-          and curated news in a single place.
+          Fox and Lion brings together original analysis, news written by our own
+          editors, and a defence-focused jobs board in a single place.
         </p>
         <ul>
           <li>
@@ -50,8 +65,8 @@ export default function AboutPage() {
           <li>  
             {' '}
            <Link prefetch={false} href="/news"><strong>News </strong></Link>
-            &mdash; a curated selection of the defence technology
-            stories that merit attention, gathered in one place.
+            &mdash; defence technology news, written by Fox and Lion,
+            covering the stories that merit attention.
           </li>
           <li>
             {' '}

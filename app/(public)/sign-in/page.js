@@ -1,7 +1,7 @@
 import SignInForm from '../../../components/SignInForm';
 
 export const metadata = {
-  title: 'Sign In — Fox and Lion',
+  title: 'Sign In',
 };
 
 // Placement/design is provisional - this just gives the OAuth flow

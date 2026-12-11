@@ -1,8 +1,11 @@
+import { pageMetadata } from '../../../lib/seo';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Submissions Guidelines — Fox and Lion',
-};
+export const metadata = pageMetadata({
+  title: 'Submissions Guidelines',
+  description: 'How to pitch and write for Fox and Lion: who we publish, what we want, and how submissions are assessed.',
+  path: '/submission-guidelines',
+});
 
 // Static page (not pulled from Prismic) since this changes rarely — edit
 // this file directly when the guidelines are updated. Source: Contributors'

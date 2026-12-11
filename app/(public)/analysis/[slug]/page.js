@@ -3,10 +3,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PrismicRichText } from '@prismicio/react';
 import { asText } from '@prismicio/client';
+import JsonLd from '../../../../components/JsonLd';
+import { articleJsonLd, breadcrumbJsonLd } from '../../../../lib/jsonLd';
 import { getAnalysisList, getAnalysisBySlug, getLatestAnalysis } from '../../../../lib/prismic';
 import { buildMetadata } from '../../../../lib/seo';
 import IllustrationPlaceholder from '../../../../components/IllustrationPlaceholder';
-import { coverImageSrc, imageAspectRatio, uncompressedImageSrc } from '../../../../lib/prismicImage';
+import { coverImageSrc, imageAspectRatio, uncompressedImageSrc, socialImageSrc } from '../../../../lib/prismicImage';
 import { effectivePublishedAt, sortByPublishedAt, isArchived } from '../../../../lib/publishedDate';
 import { sharedRichTextComponents } from '../../../../lib/richTextComponents';
 import ShareButton from '../../../../components/ShareButton';
@@ -32,12 +34,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
-  if (!post) return { title: 'Analysis — Fox and Lion' };
+  if (!post) return { title: 'Analysis' };
 
   return buildMetadata({
     data: post.data,
-    fallbackTitle: `${post.data.title} — Fox and Lion`,
+    fallbackTitle: post.data.title,
     fallbackDescription: asText(post.data.excerpt),
+    path: `/analysis/${post.uid}`,
+    type: 'article',
+    publishedTime: effectivePublishedAt(post),
+    modifiedTime: post.last_publication_date,
+    authors: post.data.author ? [post.data.author] : undefined,
   });
 }
 
@@ -86,8 +93,29 @@ export default async function AnalysisDetailPage({ params }) {
     { day: 'numeric', month: 'long', year: 'numeric' }
   );
 
+  const path = `/analysis/${post.uid}`;
+
   return (
     <article>
+      <JsonLd
+        data={[
+          articleJsonLd({
+            type: 'Article',
+            path,
+            headline: post.data.title,
+            description: post.data.meta_description || asText(post.data.excerpt),
+            image: post.data.meta_image?.url || (post.data.cover_image?.url ? socialImageSrc(post.data.cover_image.url) : undefined),
+            datePublished: effectivePublishedAt(post),
+            dateModified: post.last_publication_date,
+            author: post.data.author,
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Analysis', path: '/analysis' },
+            { name: post.data.title, path },
+          ]),
+        ]}
+      />
       <section className="hero">
         <figure className="hero__figure">
           <div

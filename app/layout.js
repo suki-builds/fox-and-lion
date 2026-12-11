@@ -6,6 +6,8 @@ import AdBanner from '../components/AdBanner';
 import CookieBanner from '../components/CookieBanner';
 import EventPopup from '../components/EventPopup';
 import { Analytics } from '@vercel/analytics/next';
+import JsonLd from '../components/JsonLd';
+import { organizationJsonLd, websiteJsonLd } from '../lib/jsonLd';
 
 // Serif for headlines — Caslon, the typeface of 18th-century British
 // printing, in its regular weight: reserved and a little old, rather than
@@ -56,14 +58,20 @@ export const metadata = {
   // lib/seo.js) resolve to absolute URLs - required by the OG/Twitter
   // spec, which crawlers won't resolve relative to the page themselves.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://foxandlion.pub'),
-  title: 'Fox and Lion',
+  // `template` appends the brand to every page title that sets a plain
+  // string, so pages write "About" rather than "About — Fox and Lion".
+  // `default` is what the homepage (and any page with no title) gets.
+  title: {
+    default: 'Fox and Lion — UK and European Defence Technology News, Analysis and Jobs',
+    template: '%s — Fox and Lion',
+  },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: 'website',
     siteName: 'Fox and Lion',
     title: 'Fox and Lion',
     description: SITE_DESCRIPTION,
-    url: '/',
+    locale: 'en_GB',
     images: [{ url: DEFAULT_SOCIAL_IMAGE, width: 1200, height: 630, alt: 'Fox and Lion' }],
   },
   twitter: {
@@ -81,6 +89,7 @@ export default function RootLayout({ children }) {
       className={`${caslon.variable} ${schibsted.variable} ${sourceSans.variable}`}
     >
       <body>
+        <JsonLd data={[organizationJsonLd(SITE_DESCRIPTION), websiteJsonLd(SITE_DESCRIPTION)]} />
         <SiteHeader />
         <AdBanner />
         <main>{children}</main>
