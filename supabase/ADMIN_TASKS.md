@@ -148,3 +148,13 @@ Check it: `select stage, status, items_extracted, dollars, error from tracker_ru
 This month's spend: `select sum(dollars) from tracker_runs where started_at >= date_trunc('month', now());`
 What it found: `select title_en, extracted_facts->>'event_type', extracted_facts->'company'->>'name', extracted_facts->>'amount' from tracker_sources where status = 'extracted' order by extracted_at desc limit 20;`
 Stop it: `select cron.unschedule('tracker-extract');`
+
+## Schedule the Defence Tech Tracker's matching stage
+
+`/api/tracker/match` connects each extracted item to a company and an event,
+merges repeat reports, checks regions and sanctions, and decides what is held.
+It uses no API tokens. Schedule it ten minutes after extract (snippet in
+`supabase/TRACKER_LAUNCH_CHECKLIST.md`). Companies it creates are `pending`
+and get no page until you approve them. To approve one:
+`update tracker_companies set status = 'approved' where slug = '...';`
+Items it was unsure about: `select url, review_note from tracker_sources where status = 'needs_review';`

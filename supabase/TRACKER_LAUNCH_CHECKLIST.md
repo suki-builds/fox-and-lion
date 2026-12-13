@@ -1,0 +1,55 @@
+# Defence Tech Tracker: launch checklist
+
+Everything below is done by you, in this order. Nothing in the tracker works
+on the live site until step 1 is done, and the schedules in step 4 only work
+after steps 1 to 3. Steps 1 to 4 do not make anything public: the tracker
+starts in shadow mode (every new event is held back).
+
+## 1. Deploy the code
+- [ ] Review and merge the `tracker-foundation` branch (the pull request is
+      yours to open and approve), so Vercel deploys it.
+
+## 2. Vercel (the Fox and Lion project: Settings > Environment Variables)
+- [ ] `TRACKER_CRON_SECRET`: a long random string (`openssl rand -hex 32`).
+- [ ] `ANTHROPIC_API_KEY`: the same key the Digest uses is fine.
+- [ ] `TRACKER_MONTHLY_CAP_USD`: optional, default 10.
+- [ ] Leave `TRACKER_SHADOW_MODE` unset (shadow mode on).
+- [ ] Redeploy (variables only apply to new deployments).
+
+## 3. Supabase (SQL Editor, in the project the site uses): run in this order
+- [ ] `supabase/migrations/0027_tracker_foundation.sql`
+- [ ] `supabase/migrations/0028_tracker_collect.sql`
+- [ ] `supabase/migrations/0029_tracker_extract.sql`
+- [ ] `supabase/migrations/0030_tracker_match.sql`
+
+## 4. Turn on the schedule (Supabase)
+- [ ] Database > Extensions: enable `pg_cron` and `pg_net`. (Not yet checked
+      that your Free plan allows both; if one is missing, tell me.)
+- [ ] Run the secret and schedule snippets in `supabase/ADMIN_TASKS.md`:
+      collect at :15, extract at :45, and match (below) every three hours.
+
+```sql
+select cron.schedule('tracker-match', '55 */3 * * *', $$
+  select net.http_post(
+    url := 'https://foxandlion.pub/api/tracker/match',
+    headers := jsonb_build_object(
+      'Authorization',
+      'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')
+    )
+  );
+$$);
+```
+
+## 5. Check it works (give it a few hours, or call each route once by hand)
+- [ ] `select stage, status, items_seen, items_extracted, dollars, error from tracker_runs order by started_at desc limit 9;`
+- [ ] Read the extracted facts (query in `ADMIN_TASKS.md`) and check about 20
+      against their sources. Send me anything wrong.
+- [ ] `select held_reason, count(*) from tracker_events group by 1;` (new events
+      should all say "shadow mode").
+
+## Before going public (not needed for the steps above)
+- [ ] Load the sanctions lists (loader not built yet; until then every event
+      is held with "sanctions lists not loaded").
+- [ ] Upgrade Supabase from Free (no backups, pauses when idle, 500 MB).
+- [ ] Vercel plan: Hobby is non-commercial.
+- [ ] Set `TRACKER_SHADOW_MODE=false` only after the review period.
