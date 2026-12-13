@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:tracker": "node --test tests/tracker/collect.test.mjs"
   },
   "dependencies": {
     "@prismicio/client": "^7.10.0",
@@ -14,6 +15,7 @@
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
     "@vercel/analytics": "^2.0.1",
+    "fast-xml-parser": "^5.12.1",
     "fuse.js": "^7.5.0",
     "next": "14.2.35",
     "obscenity": "^0.4.5",

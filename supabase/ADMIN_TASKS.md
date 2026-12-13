@@ -78,3 +78,42 @@ self-guarding against that, but neither will include a post created after
 it was generated). Both key on `post_type` (see
 `supabase/migrations/0015_analysis_post_engagement.sql`), so re-running the
 News one won't touch Analysis counts or vice versa.
+
+## Schedule the Defence Tech Tracker's collect stage
+
+The collect stage (`/api/tracker/collect`) polls the stalest few sources in
+`lib/tracker/sources.mjs` each time it is called, so call it every few hours.
+It uses no API tokens. This uses Supabase's scheduler, not GitHub Actions or
+Vercel Cron.
+
+1. In Vercel, add the environment variable `TRACKER_CRON_SECRET` (any long
+   random string, e.g. `openssl rand -hex 32`) and redeploy.
+2. In Supabase > Database > Extensions, enable `pg_cron` and `pg_net`.
+3. In the SQL Editor, store the same secret and schedule the call (every
+   three hours at quarter past):
+
+```sql
+select vault.create_secret('<TRACKER_CRON_SECRET>', 'tracker_cron_secret');
+
+select cron.schedule('tracker-collect', '15 */3 * * *', $$
+  select net.http_post(
+    url := 'https://foxandlion.pub/api/tracker/collect',
+    headers := jsonb_build_object(
+      'Authorization',
+      'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')
+    )
+  );
+$$);
+```
+
+Check it ran: `select * from cron.job_run_details order by start_time desc limit 5;`
+and `select * from tracker_runs order by started_at desc limit 5;`.
+A source that keeps failing shows in `tracker_source_state` (`consecutive_failures`).
+
+Stop it: `select cron.unschedule('tracker-collect');`
+
+Add a Bluesky or Mastodon account as a lead source (no code change):
+
+```sql
+insert into tracker_tracked_accounts (platform, handle) values ('bluesky', 'name.bsky.social');
+```
