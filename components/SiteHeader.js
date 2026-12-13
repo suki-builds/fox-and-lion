@@ -14,6 +14,7 @@ import { createClient } from '../lib/supabase/client';
 const TABS = [
   { href: '/analysis', label: 'Analysis' },
   { href: '/news', label: 'News' },
+  { href: '/tracker', label: 'Tracker' },
   { href: '/careers', label: 'Careers' },
   { href: '/submission-portal', label: 'Pitch' },
   { href: '/submission-guidelines', label: 'Guide' },
@@ -59,6 +60,7 @@ export default function SiteHeader() {
         <nav className="site-header__nav">
           <Link prefetch={false} href="/analysis">Analysis</Link>
           <Link prefetch={false} href="/news">News</Link>
+          <Link prefetch={false} href="/tracker">Tracker</Link>
           <Link prefetch={false} href="/careers">Careers</Link>
           <Link prefetch={false} href="/submission-portal">Submit a Pitch</Link>
           <Link prefetch={false} href="/submission-guidelines">Submissions Guidelines</Link>

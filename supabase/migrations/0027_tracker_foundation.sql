@@ -361,7 +361,23 @@ select
     select jsonb_agg(jsonb_build_object('name', p.name, 'role', p.role) order by p.name)
     from tracker_event_parties p where p.event_id = e.id
   ) end as parties,
-  c.sanctioned as sanctioned
+  c.sanctioned as sanctioned,
+  -- The best-ranked source for the row's link (never a lead).
+  case when c.sanctioned then null else (
+    select s.url from tracker_sources s
+    where s.event_id = e.id and s.rank <= 5 and s.status <> 'dropped'
+    order by s.rank, s.published_at nulls last limit 1
+  ) end as source_url,
+  case when c.sanctioned then null else (
+    select s.title_en from tracker_sources s
+    where s.event_id = e.id and s.rank <= 5 and s.status <> 'dropped'
+    order by s.rank, s.published_at nulls last limit 1
+  ) end as source_title,
+  -- Lower-case text the tracker's search box matches against: the company and
+  -- the investors or counterparties (the company name only for sanctioned rows).
+  lower(c.name || case when c.sanctioned then '' else coalesce((
+    select ' ' || string_agg(p.name, ' ') from tracker_event_parties p where p.event_id = e.id
+  ), '') end) as search_text
 from tracker_events e
 join tracker_companies c on c.id = e.company_id
 where e.visibility = 'visible'
@@ -369,6 +385,18 @@ where e.visibility = 'visible'
   and not e.has_blocked_region_party
   and coalesce(c.hq_country, '') not in ('RU', 'BY')
   and c.relevance in ('core', 'prime');
+
+-- The values the tracker's filter dropdowns offer, so the page does not have
+-- to read every row to build them.
+create or replace view tracker_public_filter_options as
+select 'country'::text as kind, country as value from tracker_public_events
+  where country is not null group by country
+union all
+select 'sector', sector from tracker_public_events
+  where sector is not null group by sector
+union all
+select 'type', type from tracker_public_events
+  where type is not null group by type;
 
 -- Sources shown on the tracker and on articles. Never leads, never for
 -- sanctioned companies.
@@ -408,4 +436,5 @@ where a.status = 'published'
   and coalesce(c.hq_country, '') not in ('RU', 'BY');
 
 grant select on tracker_public_companies, tracker_public_events,
-  tracker_public_sources, tracker_public_articles to anon, authenticated;
+  tracker_public_sources, tracker_public_articles, tracker_public_filter_options
+  to anon, authenticated;
