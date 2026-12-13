@@ -49,6 +49,7 @@ anything personal out of it).
 - [ ] `0031_tracker_sanctions.sql`
 - [ ] `0032_tracker_articles.sql`
 - [ ] `0033_tracker_alerts.sql`
+- [ ] `0034_tracker_gov_cursor.sql`
 
 ## 5. Turn on the schedule (Supabase)
 - [ ] Database > Extensions: enable `pg_cron`, `pg_net` and (if it is listed)
@@ -96,6 +97,10 @@ end $$;
 - [ ] The newsletter's mail has to carry a valid signature from its sender (almost all do, and Gmail
       forwarding keeps it). If real newsletters keep being ignored, tell me.
 
+The government feeds (UK Contracts Finder and EU TED, both keyless and official) need nothing from you. TED returns
+about 50 defence-buyer award notices a day and each costs Claude Haiku roughly 0.04 of a cent to judge, so well under
+$1 a month. Most are routine (catering, fuel) and are dropped as out of scope.
+
 ## 8. Shadow mode: two weeks of review
 - [ ] Read the daily email (07:30 UTC). It lists companies awaiting a page, held events and held
       articles (each with Approve and Reject links), the drafted articles and pipeline health.
@@ -123,7 +128,9 @@ where held and held_reason ~ '^(shadow mode|sanctions lists not loaded)(; (shado
 ## Not built yet (mine to do, not yours)
 - The one-off backfill to 2000 (government archives, bulk company approval spreadsheet).
 - Company claims.
-- Government notice feeds (Contracts Finder, TED, DoD, SAM.gov).
+- U.S. government contracts. The DoD daily announcements page blocks automated requests (so it is not read), and SAM.gov
+  needs a free API key: if you register one at sam.gov and want it covered, tell me. USAspending is public but lagged and
+  cumulative per award, so I did not use it.
 - Tracker articles on the home page's news list.
 - A reviewed check of Claude's extraction and article quality on real items, which needs step 6.
 
