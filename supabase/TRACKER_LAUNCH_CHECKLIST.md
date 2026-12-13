@@ -15,6 +15,11 @@ starts in shadow mode (every new event is held back).
 - [ ] `TRACKER_MONTHLY_CAP_USD`: optional, default 10.
 - [ ] Leave `TRACKER_SHADOW_MODE` unset (shadow mode on).
 - [ ] `TRACKER_WRITER_MODEL`: optional, default `claude-sonnet-5-5`.
+- [ ] Email (the daily digest and the failure alerts): `TRACKER_SMTP_USER` and
+      `TRACKER_SMTP_PASSWORD` (a Gmail address and its app password, the same
+      pattern as the Digest; a throwaway account is fine as the sender) and
+      `TRACKER_MAIL_TO` (where the emails go; defaults to the sender). Optional:
+      `TRACKER_SMTP_HOST`, `TRACKER_SMTP_PORT`, `TRACKER_MAIL_FROM`.
 - [ ] Redeploy (variables only apply to new deployments).
 
 ## 3. Supabase (SQL Editor, in the project the site uses): run in this order
@@ -24,6 +29,7 @@ starts in shadow mode (every new event is held back).
 - [ ] `supabase/migrations/0030_tracker_match.sql`
 - [ ] `supabase/migrations/0031_tracker_sanctions.sql`
 - [ ] `supabase/migrations/0032_tracker_articles.sql`
+- [ ] `supabase/migrations/0033_tracker_alerts.sql`
 
 ## 4. Turn on the schedule (Supabase)
 - [ ] Database > Extensions: enable `pg_cron` and `pg_net`. (Not yet checked
@@ -71,6 +77,33 @@ from tracker_articles a join tracker_events e on e.id = a.event_id order by a.wr
 To clear an event so its article goes live on the next write run (only after you are happy with the shadow-mode drafts):
 `update tracker_events set held = false, held_reason = null where id = '...';`
 To take an article down: `update tracker_articles set status = 'held' where slug = '...';`
+
+## The daily email
+One email a day at 07:30 UTC, only when there is something to say: companies awaiting a
+page, held events and held articles (each with Approve and Reject links), the shadow-mode
+drafts, and a few lines of pipeline health. Each link opens a confirmation page and works
+once, for seven days; an item is not sent again until its links have expired. Failure
+alerts are separate: they are checked every three hours and repeat at most every 12 hours.
+The alert check runs through the site, so it cannot report that the site itself is down.
+
+## Ending shadow mode
+Shadow mode ends only when you say so. When you are happy with the drafts:
+1. In Vercel set `TRACKER_SHADOW_MODE=false` and redeploy.
+2. Release the events that were held only for shadow mode (and sanctions lists, if loaded):
+```sql
+update tracker_events set held = false, held_reason = null
+where held and held_reason ~ '^(shadow mode|sanctions lists not loaded)(; (shadow mode|sanctions lists not loaded))* (not needed for the steps above)
+- [ ] Confirm the sanctions lists have loaded (the first four calls, six hours
+      apart, load UK, EU, OFAC and BIS one by one):
+      `select * from tracker_sanctions_lists;` shows four rows with status `ok`.
+      Until then every event is held with "sanctions lists not loaded".
+- [ ] Upgrade Supabase from Free (no backups, pauses when idle, 500 MB).
+- [ ] Vercel plan: Hobby is non-commercial.
+- [ ] Set `TRACKER_SHADOW_MODE=false` only after the review period.
+- [ ] Decide the contract floor (proposed about £1m, set in the `tracker_article_queue` view).
+;
+```
+Their drafts publish on the next write run.
 
 ## Before going public (not needed for the steps above)
 - [ ] Confirm the sanctions lists have loaded (the first four calls, six hours
