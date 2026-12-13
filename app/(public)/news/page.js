@@ -4,6 +4,7 @@ import { getBatchedThumbnails, newsTitleImage } from '../../../lib/newsThumbnail
 import { isHouseSource, resolveSourceName } from '../../../lib/format';
 import { effectivePublishedAt, sortByPublishedAt, isOlderThanDays, ARCHIVE_AFTER_DAYS } from '../../../lib/publishedDate';
 import { getBatchedPostStats } from '../../../lib/postStats';
+import { primaryTag } from '../../../lib/tags';
 import NewsListClient from '../../../components/NewsListClient';
 
 export const revalidate = 3600;
@@ -53,6 +54,7 @@ export default async function NewsListPage() {
           ? resolveSourceName(meta.siteName, post.data.source_url)
           : null,
       coverImageUrl: newsTitleImage(post, { w: 800 }) || meta?.image,
+      category: primaryTag(post.tags)?.label,
       stats: stats[post.uid],
     };
   });

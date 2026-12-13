@@ -9,6 +9,7 @@ import { buildMetadata, descriptionFromText } from '../../../../lib/seo';
 import { getThumbnail, newsTitleImage } from '../../../../lib/newsThumbnails';
 import { socialImageSrc } from '../../../../lib/prismicImage';
 import { resolveSourceName } from '../../../../lib/format';
+import { knownTags } from '../../../../lib/tags';
 import { effectivePublishedAt, isArchived } from '../../../../lib/publishedDate';
 import { extractYouTubeId } from '../../../../lib/youtube';
 import YouTubeEmbed from '../../../../components/YouTubeEmbed';
@@ -99,6 +100,7 @@ export default async function NewsDetailPage({ params }) {
     { day: 'numeric', month: 'long', year: 'numeric' }
   );
   const archived = isArchived(post);
+  const postTags = knownTags(post.tags);
   const [meta, latestNews] = await Promise.all([
     post.data.source_url ? getPostThumbnail(post.uid, post.data.source_url) : null,
     getLatestNews(6),
@@ -156,6 +158,15 @@ export default async function NewsDetailPage({ params }) {
           ]),
         ]}
       />
+      {postTags.length > 0 && (
+        <p className="news-detail__tags">
+          {postTags.map((tag) => (
+            <Link key={tag.slug} prefetch={false} href={`/news/tag/${tag.slug}`} className="category-tag">
+              {tag.label}
+            </Link>
+          ))}
+        </p>
+      )}
       {post.data.source_url ? (
         <a
           href={post.data.source_url}
