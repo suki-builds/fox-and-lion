@@ -19,6 +19,9 @@ test('validateFacts tidies a good answer and drops what it cannot trust', () => 
   assert.equal(facts.company.country, 'DE');
   assert.equal(facts.currency, 'EUR');
   assert.equal(facts.parties.length, 1); // invalid role removed
+  const rich = validateFacts({ ...GOOD, company_activity: ' Builds   drones ', key_facts: ['One', '', 'Two', 'Three', 'Four', 'Five', 7] }).facts;
+  assert.equal(rich.company_activity, 'Builds drones');
+  assert.deepEqual(rich.key_facts, ['One', 'Two', 'Three', 'Four']);
   const bad = validateFacts({ ...GOOD, subtype: 'contract', amount: -5, event_date: '2026-02-31', currency: 'euros' }).facts;
   assert.equal(bad.subtype, null);      // a deal subtype on a funding event
   assert.equal(bad.amount, null);

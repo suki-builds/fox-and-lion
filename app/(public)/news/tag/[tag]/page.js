@@ -6,6 +6,7 @@ import { getBatchedThumbnails, newsTitleImage } from '../../../../../lib/newsThu
 import { isHouseSource, resolveSourceName } from '../../../../../lib/format';
 import { effectivePublishedAt, sortByPublishedAt, isOlderThanDays, ARCHIVE_AFTER_DAYS } from '../../../../../lib/publishedDate';
 import { getBatchedPostStats } from '../../../../../lib/postStats';
+import { getPublishedTrackerArticles, trackerArticleToItem } from '../../../../../lib/tracker';
 import NewsListClient from '../../../../../components/NewsListClient';
 
 export const revalidate = 3600;
@@ -32,7 +33,8 @@ export default async function NewsTagPage({ params }) {
   const tag = getTagBySlug(params.tag);
   if (!tag) notFound();
 
-  const posts = sortByPublishedAt(await getNewsListByTag(tag.label));
+  const [prismicPosts, trackerArticles] = await Promise.all([getNewsListByTag(tag.label), getPublishedTrackerArticles(tag.slug)]);
+  const posts = sortByPublishedAt(prismicPosts);
 
   const uidToSourceUrl = {};
   posts.forEach((post) => {
@@ -41,7 +43,7 @@ export default async function NewsTagPage({ params }) {
 
   const [thumbnails, stats] = await Promise.all([
     getBatchedThumbnails(uidToSourceUrl),
-    getBatchedPostStats('news', posts.map((post) => post.uid)),
+    getBatchedPostStats('news', [...posts.map((post) => post.uid), ...trackerArticles.map((a) => a.slug)]),
   ]);
 
   const items = posts.map((post) => {
@@ -69,7 +71,12 @@ export default async function NewsTagPage({ params }) {
   return (
     <div className="container page">
       <h1>{tag.label}</h1>
-      <NewsListClient posts={items} />
+      <NewsListClient
+        posts={[
+          ...items,
+          ...trackerArticles.map((a) => trackerArticleToItem(a, stats[a.slug], { archived: isOlderThanDays(a.published_at, ARCHIVE_AFTER_DAYS.news) })),
+        ].sort((a, b) => new Date(b.date) - new Date(a.date))}
+      />
     </div>
   );
 }

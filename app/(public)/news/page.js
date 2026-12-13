@@ -5,6 +5,7 @@ import { isHouseSource, resolveSourceName } from '../../../lib/format';
 import { effectivePublishedAt, sortByPublishedAt, isOlderThanDays, ARCHIVE_AFTER_DAYS } from '../../../lib/publishedDate';
 import { getBatchedPostStats } from '../../../lib/postStats';
 import { primaryTag } from '../../../lib/tags';
+import { getPublishedTrackerArticles, trackerArticleToItem } from '../../../lib/tracker';
 import NewsListClient from '../../../components/NewsListClient';
 
 export const revalidate = 3600;
@@ -16,7 +17,8 @@ export const metadata = pageMetadata({
 });
 
 export default async function NewsListPage() {
-  const posts = sortByPublishedAt(await getNewsList());
+  const [prismicPosts, trackerArticles] = await Promise.all([getNewsList(), getPublishedTrackerArticles()]);
+  const posts = sortByPublishedAt(prismicPosts);
 
   // Thumbnails and stats (votes/views/comments/shares) are both single
   // batched Supabase reads regardless of list length now - see
@@ -32,7 +34,7 @@ export default async function NewsListPage() {
 
   const [thumbnails, stats] = await Promise.all([
     getBatchedThumbnails(uidToSourceUrl),
-    getBatchedPostStats('news', posts.map((post) => post.uid)),
+    getBatchedPostStats('news', [...posts.map((post) => post.uid), ...trackerArticles.map((a) => a.slug)]),
   ]);
 
   const items = posts.map((post) => {
@@ -62,7 +64,13 @@ export default async function NewsListPage() {
   return (
     <div className="container page">
       <h1>News</h1>
-      <NewsListClient posts={items} />
+      {/* Automated tracker articles are mixed in by date with the human-written posts. */}
+      <NewsListClient
+        posts={[
+          ...items,
+          ...trackerArticles.map((a) => trackerArticleToItem(a, stats[a.slug], { archived: isOlderThanDays(a.published_at, ARCHIVE_AFTER_DAYS.news) })),
+        ].sort((a, b) => new Date(b.date) - new Date(a.date))}
+      />
     </div>
   );
 }

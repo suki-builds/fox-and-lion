@@ -14,6 +14,7 @@ starts in shadow mode (every new event is held back).
 - [ ] `ANTHROPIC_API_KEY`: the same key the Digest uses is fine.
 - [ ] `TRACKER_MONTHLY_CAP_USD`: optional, default 10.
 - [ ] Leave `TRACKER_SHADOW_MODE` unset (shadow mode on).
+- [ ] `TRACKER_WRITER_MODEL`: optional, default `claude-sonnet-5-5`.
 - [ ] Redeploy (variables only apply to new deployments).
 
 ## 3. Supabase (SQL Editor, in the project the site uses): run in this order
@@ -22,6 +23,7 @@ starts in shadow mode (every new event is held back).
 - [ ] `supabase/migrations/0029_tracker_extract.sql`
 - [ ] `supabase/migrations/0030_tracker_match.sql`
 - [ ] `supabase/migrations/0031_tracker_sanctions.sql`
+- [ ] `supabase/migrations/0032_tracker_articles.sql`
 
 ## 4. Turn on the schedule (Supabase)
 - [ ] Database > Extensions: enable `pg_cron` and `pg_net`. (Not yet checked
@@ -60,6 +62,16 @@ $$);
 - [ ] `select held_reason, count(*) from tracker_events group by 1;` (new events
       should all say "shadow mode").
 
+## Reading the drafts (shadow mode)
+Articles are written but not shown while their event is held:
+```sql
+select a.status, a.title, a.seo_description, a.bullets, a.body, e.held_reason
+from tracker_articles a join tracker_events e on e.id = a.event_id order by a.written_at desc limit 20;
+```
+To clear an event so its article goes live on the next write run (only after you are happy with the shadow-mode drafts):
+`update tracker_events set held = false, held_reason = null where id = '...';`
+To take an article down: `update tracker_articles set status = 'held' where slug = '...';`
+
 ## Before going public (not needed for the steps above)
 - [ ] Confirm the sanctions lists have loaded (the first four calls, six hours
       apart, load UK, EU, OFAC and BIS one by one):
@@ -68,3 +80,4 @@ $$);
 - [ ] Upgrade Supabase from Free (no backups, pauses when idle, 500 MB).
 - [ ] Vercel plan: Hobby is non-commercial.
 - [ ] Set `TRACKER_SHADOW_MODE=false` only after the review period.
+- [ ] Decide the contract floor (proposed about £1m, set in the `tracker_article_queue` view).

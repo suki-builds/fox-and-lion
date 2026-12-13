@@ -19,6 +19,9 @@ import PostEngagement from '../../../../components/PostEngagement';
 import ViewTracker from '../../../../components/ViewTracker';
 import CommentThread from '../../../../components/CommentThread';
 import DefenceNewsList from '../../../../components/DefenceNewsList';
+import TrackerArticle from '../../../../components/TrackerArticle';
+import { getTrackerArticle } from '../../../../lib/tracker';
+import { pageMetadata } from '../../../../lib/seo';
 
 // A published news post's body comes from Prismic and only changes when
 // someone republishes it - which app/api/revalidate/route.js already
@@ -42,6 +45,7 @@ export const revalidate = 86400;
 // halving the work of every regeneration that does still happen.
 const getPost = cache(getNewsBySlug);
 const getPostThumbnail = cache(getThumbnail);
+const getTracker = cache(getTrackerArticle);
 
 export async function generateStaticParams() {
   const posts = await getNewsList();
@@ -50,7 +54,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
-  if (!post) return { title: 'News' };
+  if (!post) {
+    // Not a human-written post: it may be an automated tracker article.
+    const article = await getTracker(params.slug);
+    if (!article) return { title: 'News' };
+    return pageMetadata({ title: article.seo_title || article.title, description: article.seo_description, path: `/news/${article.slug}` });
+  }
 
   // News has no cover_image field, so buildMetadata's usual meta_image ->
   // cover_image fallback has nothing to land on - give it the same
@@ -87,6 +96,8 @@ export default async function NewsDetailPage({ params }) {
   const post = await getPost(params.slug);
 
   if (!post) {
+    const article = await getTracker(params.slug);
+    if (article) return <TrackerArticle article={article} />;
     return (
       <div className="container page">
         <h1>Not found</h1>

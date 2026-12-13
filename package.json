@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:tracker": "node --test tests/tracker/collect.test.mjs tests/tracker/extract.test.mjs tests/tracker/match.test.mjs tests/tracker/sanctions.test.mjs"
+    "test:tracker": "node --test tests/tracker/collect.test.mjs tests/tracker/extract.test.mjs tests/tracker/match.test.mjs tests/tracker/sanctions.test.mjs tests/tracker/write.test.mjs"
   },
   "dependencies": {
     "@prismicio/client": "^7.10.0",
