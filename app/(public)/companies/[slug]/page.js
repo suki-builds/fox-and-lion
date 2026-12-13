@@ -1,5 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '../../../../components/JsonLd';
+import { breadcrumbJsonLd } from '../../../../lib/jsonLd';
+import { pageMetadata } from '../../../../lib/seo';
+import { absoluteUrl } from '../../../../lib/siteUrl';
 import {
   countryName,
   formatAmount,
@@ -23,11 +27,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const company = await getCompanyBySlug(params.slug);
-  if (!company) return { title: 'Company — Fox and Lion' };
-  return {
-    title: `${company.name} funding and deals — Fox and Lion`,
+  if (!company) return { title: 'Company' };
+  return pageMetadata({
+    title: `${company.name} funding and deals`,
     description: `Funding rounds, deals and news for ${company.name}, from the Fox and Lion Defence Tech Tracker.`,
-  };
+    path: `/companies/${company.slug}`,
+  });
 }
 
 function EventList({ events, empty }) {
@@ -65,7 +70,6 @@ export default async function CompanyPage({ params }) {
   const funding = events.filter((e) => e.type === 'funding');
   const deals = events.filter((e) => e.type === 'deal');
   const total = totalRaised(events);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://foxandlion.pub';
 
   const organization = {
     '@context': 'https://schema.org',
@@ -75,12 +79,21 @@ export default async function CompanyPage({ params }) {
     description: company.description || undefined,
     foundingDate: company.founded_year ? String(company.founded_year) : undefined,
     address: company.hq_country ? { '@type': 'PostalAddress', addressCountry: company.hq_country } : undefined,
-    mainEntityOfPage: `${siteUrl}/companies/${company.slug}`,
+    mainEntityOfPage: absoluteUrl(`/companies/${company.slug}`),
   };
 
   return (
     <div className="container page company-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+      <JsonLd
+        data={[
+          organization,
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Tracker', path: '/tracker' },
+            { name: company.name, path: `/companies/${company.slug}` },
+          ]),
+        ]}
+      />
       <h1>{company.name}</h1>
       {company.description && <p className="company-page__description">{company.description}</p>}
 

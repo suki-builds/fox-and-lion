@@ -2,6 +2,8 @@ import { getNewsList, getAnalysisList } from '../lib/prismic';
 import { getAllJobs } from '../lib/ats';
 import { effectivePublishedAt } from '../lib/publishedDate';
 import { absoluteUrl } from '../lib/siteUrl';
+import { NEWS_TAGS } from '../lib/tags';
+import { createPublicClient } from '../lib/supabase/public';
 
 // Regenerated hourly, matching the list pages. A publish in Prismic shows
 // up here within that window.
@@ -13,6 +15,7 @@ export const revalidate = 3600;
 const STATIC_PAGES = [
   { path: '/', changeFrequency: 'daily', priority: 1 },
   { path: '/news', changeFrequency: 'daily', priority: 0.9 },
+  { path: '/tracker', changeFrequency: 'daily', priority: 0.8 },
   { path: '/analysis', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/careers', changeFrequency: 'daily', priority: 0.8 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
@@ -38,11 +41,20 @@ function postEntries(posts, base, priority) {
     }));
 }
 
+// Approved tracker company pages (tracker_public_companies already leaves out
+// pending, sanctioned and Russian or Belarusian companies).
+async function getCompanySlugs() {
+  const { data, error } = await createPublicClient().from('tracker_public_companies').select('slug').limit(50000);
+  if (error) throw new Error(error.message);
+  return (data || []).map((row) => row.slug);
+}
+
 export default async function sitemap() {
-  const [news, analysis, jobs] = await Promise.allSettled([
+  const [news, analysis, jobs, companies] = await Promise.allSettled([
     getNewsList(),
     getAnalysisList(),
     getAllJobs(),
+    getCompanySlugs(),
   ]);
 
   // One source failing shouldn't blank the whole sitemap (a sitemap that
@@ -60,10 +72,23 @@ export default async function sitemap() {
     priority: 0.6,
   }));
 
+  const companyEntries = ok(companies, 'tracker companies').map((slug) => ({
+    url: absoluteUrl(`/companies/${slug}`),
+    changeFrequency: 'weekly',
+    priority: 0.6,
+  }));
+  const tagEntries = NEWS_TAGS.map((tag) => ({
+    url: absoluteUrl(`/news/tag/${tag.slug}`),
+    changeFrequency: 'daily',
+    priority: 0.5,
+  }));
+
   return [
     ...STATIC_PAGES.map(({ path, ...rest }) => ({ url: absoluteUrl(path), ...rest })),
     ...postEntries(ok(news, 'news'), '/news', 0.8),
     ...postEntries(ok(analysis, 'analysis'), '/analysis', 0.8),
     ...jobEntries,
+    ...companyEntries,
+    ...tagEntries,
   ];
 }

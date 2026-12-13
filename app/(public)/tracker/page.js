@@ -1,15 +1,19 @@
 import { getInitialTrackerEvents, getTrackerFilterOptions } from '../../../lib/tracker';
 import TrackerTable from '../../../components/TrackerTable';
+import JsonLd from '../../../components/JsonLd';
+import { pageMetadata } from '../../../lib/seo';
+import { absoluteUrl } from '../../../lib/siteUrl';
 
 export const revalidate = 3600;
 
 const DESCRIPTION =
   'A searchable record of defence tech funding rounds and deals, from 2000 onwards.';
 
-export const metadata = {
-  title: 'Defence Tech Tracker — Fox and Lion',
+export const metadata = pageMetadata({
+  title: 'Defence Tech Tracker',
   description: DESCRIPTION,
-};
+  path: '/tracker',
+});
 
 export default async function TrackerPage() {
   const [{ rows, total }, options] = await Promise.all([getInitialTrackerEvents(), getTrackerFilterOptions()]);
@@ -20,7 +24,7 @@ export default async function TrackerPage() {
     '@type': 'Dataset',
     name: 'Fox and Lion Defence Tech Tracker',
     description: DESCRIPTION,
-    url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://foxandlion.pub'}/tracker`,
+    url: absoluteUrl('/tracker'),
     creator: { '@type': 'Organization', name: 'Fox and Lion' },
     temporalCoverage: '2000/..',
     keywords: ['defence technology', 'funding rounds', 'defence contracts', 'venture capital'],
@@ -28,7 +32,7 @@ export default async function TrackerPage() {
 
   return (
     <div className="container page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset) }} />
+      <JsonLd data={dataset} />
       <div className="jobs-board__header">
         <h1>Defence Tech Tracker</h1>
         <p>

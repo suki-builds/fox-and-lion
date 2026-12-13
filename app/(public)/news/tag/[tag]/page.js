@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getNewsListByTag } from '../../../../../lib/prismic';
+import { pageMetadata } from '../../../../../lib/seo';
 import { NEWS_TAGS, getTagBySlug } from '../../../../../lib/tags';
 import { getBatchedThumbnails, newsTitleImage } from '../../../../../lib/newsThumbnails';
 import { isHouseSource, resolveSourceName } from '../../../../../lib/format';
@@ -19,7 +20,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }) {
   const tag = getTagBySlug(params.tag);
-  return { title: tag ? `${tag.label} — News — Fox and Lion` : 'News — Fox and Lion' };
+  if (!tag) return { title: 'News' };
+  return pageMetadata({
+    title: `${tag.label} News`,
+    description: `Fox and Lion news tagged ${tag.label}.`,
+    path: `/news/tag/${tag.slug}`,
+  });
 }
 
 export default async function NewsTagPage({ params }) {

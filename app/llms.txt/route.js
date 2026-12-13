@@ -50,6 +50,7 @@ Analysis is written by operators, founders, veterans, investors and policy insid
 
 - [Analysis](${absoluteUrl('/analysis')}): long-form commentary and interviews on defence technology, procurement and policy
 - [News](${absoluteUrl('/news')}): defence technology news written by Fox and Lion
+- [Defence Tech Tracker](${absoluteUrl('/tracker')}): searchable record of defence tech funding rounds and deals, with a page for each company
 - [Careers](${absoluteUrl('/careers')}): open roles at UK and European defence technology companies, updated daily
 - [About](${absoluteUrl('/about')}): who we are and what we cover
 - [Submission guidelines](${absoluteUrl('/submission-guidelines')}): how to write for us
