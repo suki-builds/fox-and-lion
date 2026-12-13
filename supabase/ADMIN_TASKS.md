@@ -117,3 +117,34 @@ Add a Bluesky or Mastodon account as a lead source (no code change):
 ```sql
 insert into tracker_tracked_accounts (platform, handle) values ('bluesky', 'name.bsky.social');
 ```
+
+## Schedule the Defence Tech Tracker's extraction stage
+
+`/api/tracker/extract` has Claude Haiku read the items the collect stage
+stored and record their facts (company, type, amount, parties). This is the
+first stage that spends tokens: roughly a quarter of a cent per item, so
+about 60 items a day is well under $1 a month. It stops by itself once
+`TRACKER_MONTHLY_CAP_USD` (default 10) has been spent in the calendar month;
+the run is then logged with status `capped`.
+
+1. In Vercel add `ANTHROPIC_API_KEY` and, if you want a different ceiling,
+   `TRACKER_MONTHLY_CAP_USD`; redeploy.
+2. Run migration `0029_tracker_extract.sql`.
+3. Schedule it half an hour after collect (reuses the stored secret):
+
+```sql
+select cron.schedule('tracker-extract', '45 */3 * * *', $$
+  select net.http_post(
+    url := 'https://foxandlion.pub/api/tracker/extract',
+    headers := jsonb_build_object(
+      'Authorization',
+      'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')
+    )
+  );
+$$);
+```
+
+Check it: `select stage, status, items_extracted, dollars, error from tracker_runs order by started_at desc limit 6;`
+This month's spend: `select sum(dollars) from tracker_runs where started_at >= date_trunc('month', now());`
+What it found: `select title_en, extracted_facts->>'event_type', extracted_facts->'company'->>'name', extracted_facts->>'amount' from tracker_sources where status = 'extracted' order by extracted_at desc limit 20;`
+Stop it: `select cron.unschedule('tracker-extract');`

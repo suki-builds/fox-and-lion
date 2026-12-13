@@ -1,5 +1,5 @@
-import { timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
+import { authorised } from '../../../../lib/tracker/auth.mjs';
 import { createAdminClient } from '../../../../lib/supabase/admin';
 import { runCollect } from '../../../../lib/tracker/collect.mjs';
 import { createStore } from '../../../../lib/tracker/store.mjs';
@@ -11,16 +11,6 @@ import { createStore } from '../../../../lib/tracker/store.mjs';
 // Uses no API tokens.
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-
-function authorised(request) {
-  const secret = process.env.TRACKER_CRON_SECRET;
-  if (!secret) return false;
-  const given = request.headers.get('authorization') || '';
-  const expected = `Bearer ${secret}`;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 async function handle(request) {
   if (!authorised(request)) {
