@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:tracker": "node --test tests/tracker/collect.test.mjs tests/tracker/extract.test.mjs tests/tracker/match.test.mjs tests/tracker/sanctions.test.mjs tests/tracker/write.test.mjs tests/tracker/mail.test.mjs tests/tracker/inbox.test.mjs tests/tracker/gov.test.mjs"
   },
   "dependencies": {
     "@prismicio/client": "^7.10.0",
@@ -14,8 +15,12 @@
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
     "@vercel/analytics": "^2.0.1",
+    "fast-xml-parser": "^5.12.1",
     "fuse.js": "^7.5.0",
+    "imapflow": "^2.12.4",
+    "mailparser": "^3.15.5",
     "next": "14.2.35",
+    "nodemailer": "^10.6.7",
     "obscenity": "^0.4.5",
     "react": "18.3.1",
     "react-dom": "18.3.1"

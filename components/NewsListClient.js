@@ -45,6 +45,7 @@ export default function NewsListClient({ posts }) {
             href={post.href}
             date={post.date}
             title={post.title}
+            category={post.category}
             sourceUrl={post.sourceUrl}
             sourceName={post.sourceName}
             coverImageUrl={post.coverImageUrl}

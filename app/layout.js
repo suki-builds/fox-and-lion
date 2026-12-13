@@ -1,6 +1,7 @@
 import { Libre_Caslon_Text, Schibsted_Grotesk, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
 import SiteHeader from '../components/SiteHeader';
+import { trackerIsPublic } from '../lib/trackerPublic';
 import SiteFooter from '../components/SiteFooter';
 import AdBanner from '../components/AdBanner';
 import CookieBanner from '../components/CookieBanner';
@@ -90,7 +91,7 @@ export default function RootLayout({ children }) {
     >
       <body>
         <JsonLd data={[organizationJsonLd(SITE_DESCRIPTION), websiteJsonLd(SITE_DESCRIPTION)]} />
-        <SiteHeader />
+        <SiteHeader showTracker={trackerIsPublic()} />
         <AdBanner />
         <main>{children}</main>
         <SiteFooter />
