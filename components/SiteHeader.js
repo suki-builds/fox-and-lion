@@ -24,8 +24,10 @@ function isActive(pathname, href) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function SiteHeader() {
+export default function SiteHeader({ showTracker = false }) {
   const pathname = usePathname() || '/';
+  // The Tracker tab stays hidden until the tracker is public (lib/trackerPublic.js).
+  const tabs = TABS.filter((tab) => showTracker || tab.href !== '/tracker');
   const [searchOpen, setSearchOpen] = useState(false);
   const [user, setUser] = useState(null);
 
@@ -60,7 +62,7 @@ export default function SiteHeader() {
         <nav className="site-header__nav">
           <Link prefetch={false} href="/analysis">Analysis</Link>
           <Link prefetch={false} href="/news">News</Link>
-          <Link prefetch={false} href="/tracker">Tracker</Link>
+          {showTracker && <Link prefetch={false} href="/tracker">Tracker</Link>}
           <Link prefetch={false} href="/careers">Careers</Link>
           <Link prefetch={false} href="/submission-portal">Submit a Pitch</Link>
           <Link prefetch={false} href="/submission-guidelines">Submissions Guidelines</Link>
@@ -104,7 +106,7 @@ export default function SiteHeader() {
       </div>
 
       <nav className="site-header__tabs" aria-label="Sections">
-        {TABS.map(({ href, label }) => {
+        {tabs.map(({ href, label }) => {
           const active = isActive(pathname, href);
           return (
             <Link prefetch={false}

@@ -3,6 +3,7 @@ import { getAllJobs } from '../lib/ats';
 import { effectivePublishedAt } from '../lib/publishedDate';
 import { absoluteUrl } from '../lib/siteUrl';
 import { NEWS_TAGS } from '../lib/tags';
+import { trackerIsPublic } from '../lib/trackerPublic';
 import { createPublicClient } from '../lib/supabase/public';
 
 // Regenerated hourly, matching the list pages. A publish in Prismic shows
@@ -15,7 +16,7 @@ export const revalidate = 3600;
 const STATIC_PAGES = [
   { path: '/', changeFrequency: 'daily', priority: 1 },
   { path: '/news', changeFrequency: 'daily', priority: 0.9 },
-  { path: '/tracker', changeFrequency: 'daily', priority: 0.8 },
+  { path: '/tracker', changeFrequency: 'daily', priority: 0.8, tracker: true },
   { path: '/methodology', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/analysis', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/careers', changeFrequency: 'daily', priority: 0.8 },
@@ -85,11 +86,11 @@ export default async function sitemap() {
   }));
 
   return [
-    ...STATIC_PAGES.map(({ path, ...rest }) => ({ url: absoluteUrl(path), ...rest })),
+    ...STATIC_PAGES.filter((page) => !page.tracker || trackerIsPublic()).map(({ path, tracker, ...rest }) => ({ url: absoluteUrl(path), ...rest })),
     ...postEntries(ok(news, 'news'), '/news', 0.8),
     ...postEntries(ok(analysis, 'analysis'), '/analysis', 0.8),
     ...jobEntries,
-    ...companyEntries,
+    ...(trackerIsPublic() ? companyEntries : []),
     ...tagEntries,
   ];
 }

@@ -11,7 +11,12 @@ SQL Editor is in its left sidebar).
 
 ## 1. Deploy the code
 - [ ] Review and merge the `tracker-foundation` branch, so Vercel deploys it.
-      The new routes do not exist on the live site until this is done.
+      The new routes do not exist on the live site until this is done. Merging is safe before
+      the tracker is ready: the Tracker tab, the /tracker page, company pages and their
+      sitemap entries stay hidden until `TRACKER_SHADOW_MODE=false` (step 9). The only
+      public change is a /methodology page, plus tracker articles in News once released.
+      To preview the hidden pages first, set `TRACKER_SHADOW_MODE=false` for the Vercel
+      **Preview** environment only.
 
 ## 2. Make the sending mailbox and the intake mailbox
 One throwaway Gmail account can do both jobs (an existing one is fine; keep

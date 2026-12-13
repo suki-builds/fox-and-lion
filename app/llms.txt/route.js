@@ -1,6 +1,7 @@
 import { getLatestNews, getLatestAnalysis } from '../../lib/prismic';
 import { effectivePublishedAt, sortByPublishedAt } from '../../lib/publishedDate';
 import { absoluteUrl } from '../../lib/siteUrl';
+import { trackerIsPublic } from '../../lib/trackerPublic';
 import { asText } from '@prismicio/client';
 
 // llms.txt: a plain-markdown map of the site for AI answer engines and
@@ -50,7 +51,7 @@ Analysis is written by operators, founders, veterans, investors and policy insid
 
 - [Analysis](${absoluteUrl('/analysis')}): long-form commentary and interviews on defence technology, procurement and policy
 - [News](${absoluteUrl('/news')}): defence technology news written by Fox and Lion
-- [Defence Tech Tracker](${absoluteUrl('/tracker')}): searchable record of defence tech funding rounds and deals, with a page for each company
+${trackerIsPublic() ? `- [Defence Tech Tracker](${absoluteUrl('/tracker')}): searchable record of defence tech funding rounds and deals, with a page for each company` : '- [Methodology](' + absoluteUrl('/methodology') + '): how Fox and Lion collects funding and deal data and writes its automated articles'}
 - [Careers](${absoluteUrl('/careers')}): open roles at UK and European defence technology companies, updated daily
 - [About](${absoluteUrl('/about')}): who we are and what we cover
 - [Submission guidelines](${absoluteUrl('/submission-guidelines')}): how to write for us

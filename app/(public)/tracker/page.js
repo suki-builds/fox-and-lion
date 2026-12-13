@@ -1,4 +1,6 @@
 import { getInitialTrackerEvents, getTrackerFilterOptions } from '../../../lib/tracker';
+import { notFound } from 'next/navigation';
+import { trackerIsPublic } from '../../../lib/trackerPublic';
 import TrackerTable from '../../../components/TrackerTable';
 import JsonLd from '../../../components/JsonLd';
 import { pageMetadata } from '../../../lib/seo';
@@ -16,6 +18,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function TrackerPage() {
+  if (!trackerIsPublic()) notFound(); // hidden until shadow mode ends (lib/trackerPublic.js)
   const [{ rows, total }, options] = await Promise.all([getInitialTrackerEvents(), getTrackerFilterOptions()]);
 
   // Structured data for search engines (schema.org Dataset).

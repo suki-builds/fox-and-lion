@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { trackerIsPublic } from '../../../../lib/trackerPublic';
 import JsonLd from '../../../../components/JsonLd';
 import { breadcrumbJsonLd } from '../../../../lib/jsonLd';
 import { pageMetadata } from '../../../../lib/seo';
@@ -63,6 +64,7 @@ function EventList({ events, empty }) {
 }
 
 export default async function CompanyPage({ params }) {
+  if (!trackerIsPublic()) notFound(); // hidden until shadow mode ends (lib/trackerPublic.js)
   const company = await getCompanyBySlug(params.slug);
   if (!company) notFound();
 

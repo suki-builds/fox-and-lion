@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { pageMetadata } from '../../../lib/seo';
+import { trackerIsPublic } from '../../../lib/trackerPublic';
 
 export const metadata = pageMetadata({
   title: 'How the Defence Tech Tracker works',
@@ -14,7 +15,7 @@ export default function MethodologyPage() {
       <div className="article-body">
         <h2>What it is</h2>
         <p>
-          The <Link href="/tracker">Defence Tech Tracker</Link> records funding rounds and deals involving defence technology
+          The {trackerIsPublic() ? <Link href="/tracker">Defence Tech Tracker</Link> : 'Defence Tech Tracker'} records funding rounds and deals involving defence technology
           companies. Some of them also get a short news article from the Fox and Lion Funding Desk, which is written
           automatically from the recorded facts. Human-written Fox and Lion news and analysis is separate and is labelled
           with its own author.
