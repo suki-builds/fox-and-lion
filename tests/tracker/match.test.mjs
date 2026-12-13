@@ -68,6 +68,13 @@ test('checkSanctions: exact flags, near-match warns', () => {
   assert.equal(near.exact.length, 0);
   assert.equal(near.near, 'Kalashnikov Concern');
   assert.equal(checkSanctions('helsing', entries).near, null);
+  // The same name listed for another country is not an exact hit.
+  const ru = [{ name: 'Alpha', name_key: 'alpha', list_name: 'uk', countries: ['RU'] }];
+  assert.deepEqual(checkSanctions('alpha', ru, 'RU').exact, ['uk']);
+  const other = checkSanctions('alpha', ru, 'DE');
+  assert.deepEqual(other.exact, []);
+  assert.equal(other.near, 'Alpha');
+  assert.deepEqual(checkSanctions('alpha', ru, null).exact, ['uk']); // unknown country: treated as a hit
 });
 
 // ---- the whole stage, against an in-memory store ----

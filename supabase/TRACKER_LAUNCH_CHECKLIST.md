@@ -21,15 +21,26 @@ starts in shadow mode (every new event is held back).
 - [ ] `supabase/migrations/0028_tracker_collect.sql`
 - [ ] `supabase/migrations/0029_tracker_extract.sql`
 - [ ] `supabase/migrations/0030_tracker_match.sql`
+- [ ] `supabase/migrations/0031_tracker_sanctions.sql`
 
 ## 4. Turn on the schedule (Supabase)
 - [ ] Database > Extensions: enable `pg_cron` and `pg_net`. (Not yet checked
       that your Free plan allows both; if one is missing, tell me.)
 - [ ] Run the secret and schedule snippets in `supabase/ADMIN_TASKS.md`:
-      collect at :15, extract at :45, and match (below) every three hours.
+      collect at :15, extract at :45, and match and sanctions (below).
 
 ```sql
-select cron.schedule('tracker-match', '55 */3 * * *', $$
+select cron.schedule('tracker-sanctions', '5 */6 * * *', $
+  select net.http_post(
+    url := 'https://foxandlion.pub/api/tracker/sanctions',
+    headers := jsonb_build_object(
+      'Authorization',
+      'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')
+    )
+  );
+$);
+
+select cron.schedule('tracker-match', '55 */3 * * *', $
   select net.http_post(
     url := 'https://foxandlion.pub/api/tracker/match',
     headers := jsonb_build_object(
@@ -44,12 +55,16 @@ $$);
 - [ ] `select stage, status, items_seen, items_extracted, dollars, error from tracker_runs order by started_at desc limit 9;`
 - [ ] Read the extracted facts (query in `ADMIN_TASKS.md`) and check about 20
       against their sources. Send me anything wrong.
+- [ ] `select list_name, count(*) from tracker_sanctions_entries group by 1;` (about 5,000 UK,
+      14,000 EU, 23,000 OFAC, 8,000 BIS today.)
 - [ ] `select held_reason, count(*) from tracker_events group by 1;` (new events
       should all say "shadow mode").
 
 ## Before going public (not needed for the steps above)
-- [ ] Load the sanctions lists (loader not built yet; until then every event
-      is held with "sanctions lists not loaded").
+- [ ] Confirm the sanctions lists have loaded (the first four calls, six hours
+      apart, load UK, EU, OFAC and BIS one by one):
+      `select * from tracker_sanctions_lists;` shows four rows with status `ok`.
+      Until then every event is held with "sanctions lists not loaded".
 - [ ] Upgrade Supabase from Free (no backups, pauses when idle, 500 MB).
 - [ ] Vercel plan: Hobby is non-commercial.
 - [ ] Set `TRACKER_SHADOW_MODE=false` only after the review period.
