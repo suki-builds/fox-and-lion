@@ -116,6 +116,45 @@ $1 a month. Most are routine (catering, fuel) and are dropped as out of scope.
 - [ ] Optional: add Bluesky or Mastodon accounts as lead sources:
       `insert into tracker_tracked_accounts (platform, handle) values ('bluesky', 'name.bsky.social');`
 
+## Backfill: 1 October 2026 to now (a one-off, a few hours)
+Reads the history the sources still offer (the UK and EU government APIs, Google News searches with date ranges,
+and the trade feeds that page back), then runs it through the normal extraction and matching. Backfilled events
+appear in the tracker and on company pages but never get an article, and their companies are left out of the daily
+email (you review them in bulk, below). Expect about 8,000 items collected, about 5,000 read by Claude, and about
+$2 of spending (the monthly cap of $10 still applies).
+- [ ] Merge the pull request that adds it, then run `supabase/migrations/0035_tracker_backfill.sql` in the SQL Editor.
+- [ ] In Vercel add `TRACKER_EXTRACT_MAX_ITEMS=80` and `TRACKER_MATCH_MAX_ITEMS=40` (temporary: they let each run
+      read and match more), then redeploy.
+- [ ] In the SQL Editor start it (backfill every 2 minutes; extraction and matching every 10 minutes while it runs):
+```sql
+select cron.schedule('tracker-backfill', '*/2 * * * *', $select net.http_post(url := 'https://foxandlion.pub/api/tracker/backfill', headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')), timeout_milliseconds := 60000)$);
+select cron.schedule('tracker-extract', '*/10 * * * *', $select net.http_post(url := 'https://foxandlion.pub/api/tracker/extract', headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')), timeout_milliseconds := 60000)$);
+select cron.schedule('tracker-match', '5,15,25,35,45,55 * * * *', $select net.http_post(url := 'https://foxandlion.pub/api/tracker/match', headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')), timeout_milliseconds := 60000)$);
+```
+- [ ] Watch it. The collecting part finishes within about 30 minutes; the reading part takes several hours:
+      `select cursor, count(*) from tracker_source_state where source_key like 'backfill:%' group by 1;` (all `done`)
+      and `select status, count(*) from tracker_sources group by 1;` (the `new` count falling towards 0).
+- [ ] When every backfill job says `done`: `select cron.unschedule('tracker-backfill');`
+- [ ] When `new` is near 0, put extraction and matching back to every three hours and remove the two temporary
+      variables from Vercel (then redeploy):
+```sql
+select cron.schedule('tracker-extract', '45 */3 * * *', $select net.http_post(url := 'https://foxandlion.pub/api/tracker/extract', headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')), timeout_milliseconds := 60000)$);
+select cron.schedule('tracker-match', '55 */3 * * *', $select net.http_post(url := 'https://foxandlion.pub/api/tracker/match', headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'tracker_cron_secret')), timeout_milliseconds := 60000)$);
+```
+- [ ] Spend check: `select sum(dollars) from tracker_runs where started_at >= date_trunc('month', now());`
+
+### Bulk company review (instead of one email each)
+- [ ] List the companies waiting, most active first (use the Results panel's download button for a spreadsheet):
+```sql
+select c.slug, c.name, c.hq_country, c.relevance, count(e.id) as events, max(e.event_date) as latest
+from tracker_companies c join tracker_events e on e.company_id = c.id
+where c.status = 'pending' and c.relevance in ('core', 'prime')
+group by c.id order by events desc, latest desc;
+```
+- [ ] Approve the ones you want (a company page appears only for approved companies) and reject the rest:
+`update tracker_companies set status = 'approved' where slug in ('slug-one', 'slug-two');`
+`update tracker_companies set status = 'rejected' where slug in ('slug-three');`
+
 ## 9. Going live
 Do these only when you are happy with the drafts.
 - [ ] Decide the contract floor (proposed about £1m; it is a number in the `tracker_article_queue` view).
@@ -131,7 +170,7 @@ where held and held_reason ~ '^(shadow mode|sanctions lists not loaded)(; (shado
 - [ ] To take an article down: `update tracker_articles set status = 'held' where slug = '...';`
 
 ## Not built yet (mine to do, not yours)
-- The one-off backfill to 2000 (government archives, bulk company approval spreadsheet).
+- The backfill before October 2026 (the October to now backfill is above).
 - Company claims.
 - U.S. government contracts. The DoD daily announcements page blocks automated requests (so it is not read), and SAM.gov
   needs a free API key: if you register one at sam.gov and want it covered, tell me. USAspending is public but lagged and

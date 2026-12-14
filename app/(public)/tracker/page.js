@@ -9,7 +9,7 @@ import { absoluteUrl } from '../../../lib/siteUrl';
 export const revalidate = 3600;
 
 const DESCRIPTION =
-  'A searchable record of defence tech funding rounds and deals, from 2000 onwards.';
+  'A searchable record of defence tech funding rounds and deals, from October 2026, with earlier years being added.';
 
 export const metadata = pageMetadata({
   title: 'Defence Tech Tracker',
@@ -29,7 +29,7 @@ export default async function TrackerPage() {
     description: DESCRIPTION,
     url: absoluteUrl('/tracker'),
     creator: { '@type': 'Organization', name: 'Fox and Lion' },
-    temporalCoverage: '2000/..',
+    temporalCoverage: '2026-10-01/..',
     keywords: ['defence technology', 'funding rounds', 'defence contracts', 'venture capital'],
   };
 

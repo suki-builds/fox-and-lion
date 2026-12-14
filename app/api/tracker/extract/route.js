@@ -25,7 +25,11 @@ async function handle(request) {
     const summary = await runExtract({
       store: createStore(createAdminClient()),
       claude: createClaude({ apiKey: process.env.ANTHROPIC_API_KEY }),
-      options: Number.isFinite(cap) && cap > 0 ? { monthlyCapUsd: cap } : {},
+      options: {
+        ...(Number.isFinite(cap) && cap > 0 ? { monthlyCapUsd: cap } : {}),
+        // Raise for the backfill (about 80), then remove again.
+        ...(Number(process.env.TRACKER_EXTRACT_MAX_ITEMS) > 0 ? { maxItems: Number(process.env.TRACKER_EXTRACT_MAX_ITEMS) } : {}),
+      },
     });
     return NextResponse.json(summary);
   } catch (error) {
