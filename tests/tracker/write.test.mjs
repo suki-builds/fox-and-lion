@@ -187,3 +187,32 @@ test('the facts hash ignores party order and changes when a figure changes', () 
   assert.notEqual(factsHash(a), factsHash(b));
   assert.notEqual(factsHash(a), factsHash(data({ event: { amount: 650_000_000 } })));
 });
+
+const longBody = Array.from({ length: 6 }, (_, i) => 'Helsing said the funding will expand production, extend its software team, and open a second site in Germany, according to the plan set out for the coming year number ' + i + '.');
+
+test('a record with many facts is held to a full-length body, a thin record is not', async () => {
+  const rich = data();
+  rich.sources[0].extracted_facts.key_facts = ['Fact one about production.', 'Fact two about the team.', 'Fact three about the site.', 'Fact four about the timeline.', 'Fact five about the lead investor.', 'Fact six about the market.'];
+  const stubBody = { ...GOOD, body: ['Helsing has raised €600 million.', 'Lightspeed led the investment.'] };
+  const longStory = { ...GOOD, body: longBody };
+  const store = memory({ newJobs: [{ event_id: 'e1' }], events: { e1: rich } });
+  const claude = claudeSays(stubBody, longStory);
+  const s = await runWrite({ store, claude, now: NOW });
+  assert.equal(claude.calls.length, 2);                              // the stub was sent back for repair
+  assert.match(claude.calls[1].user, /body is \d+ words, but the record holds 6 further facts/);
+  assert.equal(s.published.length, 1);
+  assert.equal(store.log.inserted[0].body, longBody.join('\n\n'));
+
+  const thin = memory({ newJobs: [{ event_id: 'e1' }] });             // the default record has two facts
+  const c2 = claudeSays(stubBody);
+  await runWrite({ store: thin, claude: c2, now: NOW });
+  assert.equal(c2.calls.length, 1);                                   // a short article is accepted
+});
+
+test('the writer is told to use the Oxford comma and aim for 150 to 300 words', async () => {
+  const claude = claudeSays(GOOD);
+  await runWrite({ store: memory({ newJobs: [{ event_id: 'e1' }] }), claude, now: NOW });
+  assert.match(claude.calls[0].system, /Oxford comma/);
+  assert.match(claude.calls[0].system, /150 to 300 words/);
+  assert.ok(!/60 to 120 words/.test(claude.calls[0].system));
+});

@@ -35,6 +35,15 @@ test('parseFeed reads RSS and Atom, strips HTML, decodes entities', () => {
   assert.deepEqual(parseFeed('<html>not a feed</html>'), []);
 });
 
+test('feed items keep the fullest text the feed offers (up to 6000 characters), while the filter judges only the opening', () => {
+  const long = 'x'.repeat(5000);
+  const xml = `<rss><channel><item><title>Defence startup raises seed round</title><link>https://ex.com/f</link><description>Short teaser</description><content:encoded><![CDATA[<p>${long}</p>]]></content:encoded></item></channel></rss>`;
+  const [item] = parseFeed(xml);
+  assert.equal(item.snippet.length, 5000);
+  const capped = parseFeed(xml.replace(long, 'y'.repeat(9000)))[0];
+  assert.equal(capped.snippet.length, 6000);
+});
+
 test('free filter: English, Korean, Japanese, Chinese, German', () => {
   const pass = (title, opts) => classifyItem({ title, snippet: '' }, opts).pass;
   assert.ok(pass('Defence startup raises $20m seed round'));
