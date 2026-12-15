@@ -20,7 +20,11 @@ async function handle(request) {
     const summary = await runMatch({
       store: createStore(createAdminClient()),
       rates: createRates(),
-      options: { shadowMode: process.env.TRACKER_SHADOW_MODE !== 'false' },
+      options: {
+        shadowMode: process.env.TRACKER_SHADOW_MODE !== 'false',
+        // Raise for the backfill (about 40), then remove again.
+        ...(Number(process.env.TRACKER_MATCH_MAX_ITEMS) > 0 ? { maxItems: Number(process.env.TRACKER_MATCH_MAX_ITEMS) } : {}),
+      },
     });
     return NextResponse.json(summary);
   } catch (error) {

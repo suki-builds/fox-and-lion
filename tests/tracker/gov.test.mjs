@@ -76,6 +76,14 @@ test('polling follows the API paging, keeps the newest date, and a bad response 
   assert.equal(t.rows.length, 1); assert.equal(t.newest, '2026-12-01');
 });
 
+test('a country prefix on a supplier name is removed, so it matches the same company elsewhere', async () => {
+  const { nameKey } = await import('../../lib/tracker/names.mjs');
+  const [row] = tedRows(ted({ 'organisation-name-tenderer': { fra: ['FR_Thales Suisse SA'] } }), NOW);
+  assert.equal(row.extracted_facts.structured.supplier, 'Thales Suisse SA');
+  assert.equal(nameKey('FR_Thales Suisse SA'), nameKey('Thales Suisse SA'));
+  assert.equal(nameKey('Thales Suisse SA'), 'thales suisse');
+});
+
 test('sinceFor: ten days back at first, then the cursor minus a day of overlap', () => {
   assert.equal(sinceFor(null, NOW).toISOString(), '2026-12-03T12:00:00.000Z');
   assert.equal(sinceFor('2026-12-11T18:34:02Z', NOW).toISOString(), '2026-12-10T18:34:02.000Z');
