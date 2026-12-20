@@ -24,7 +24,7 @@ export default function MethodologyPage() {
         <h2>Where the data comes from</h2>
         <p>
           The tracker reads a fixed list of public sources: company and investor press releases, government notices,
-          defence and technology trade press, and news search feeds. It does not copy text from them. It records facts
+          defence and technology trade press, and news search feeds. It does not copy text from them, with one exception: a short quotation from an official statement, or a brief phrase from a press report, may appear in an article word for word and attributed to its speaker. Otherwise it records facts
           such as the company, the type of event, the amount, the date and the other parties, and links to the best
           available source. Where sources disagree on a figure, the most authoritative source for that kind of fact is
           used: government notices for contract details, and company or investor releases for funding rounds.
