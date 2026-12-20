@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '../../../../lib/supabase/admin';
 import { authorised } from '../../../../lib/tracker/auth.mjs';
-import { runSanctions } from '../../../../lib/tracker/sanctions.mjs';
+import { LISTS, runSanctions } from '../../../../lib/tracker/sanctions.mjs';
 import { createStore } from '../../../../lib/tracker/store.mjs';
 
 // Refreshes whichever sanctions list (UK, EU, OFAC, BIS Entity List) is most
@@ -16,7 +16,9 @@ async function handle(request) {
     return NextResponse.json({ error: 'Unauthorised' }, { status: 401 });
   }
   try {
-    return NextResponse.json(await runSanctions({ store: createStore(createAdminClient()) }));
+    // ?list=eu forces one list now (for example after a failure).
+    const only = new URL(request.url).searchParams.get('list');
+    return NextResponse.json(await runSanctions({ store: createStore(createAdminClient()), options: LISTS[only] ? { only } : {} }));
   } catch (error) {
     console.error('tracker sanctions failed:', error?.message || error);
     return NextResponse.json({ error: 'Sanctions refresh failed' }, { status: 500 });

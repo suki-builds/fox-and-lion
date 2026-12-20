@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkStory, countSentences, findCopiedPhrases } from '../../lib/tracker/style-check.mjs';
-import { formatMoney, buildBrief } from '../../lib/tracker/write-prompt.mjs';
+import { formatMoney, buildBrief, SYSTEM_PROMPT } from '../../lib/tracker/write-prompt.mjs';
 import { runWrite, factsHash } from '../../lib/tracker/write.mjs';
 
 const NOW = new Date('2026-12-13T12:00:00Z');
@@ -44,10 +44,11 @@ test('copy check flags reused headline wording but not names', () => {
 });
 
 test('money is written the house way', () => {
-  assert.equal(formatMoney(600_000_000, 'EUR'), '€600 million');
-  assert.equal(formatMoney(1_500_000, 'GBP'), '£1.5 million');
-  assert.equal(formatMoney(12_000_000_000, 'USD', true), 'up to $12 billion');
-  assert.equal(formatMoney(150_000_000_000, 'KRW'), 'KRW 150 billion');
+  assert.equal(formatMoney(600_000_000, 'EUR'), '€600m');
+  assert.equal(formatMoney(1_500_000, 'GBP'), '£1.5m');
+  assert.equal(formatMoney(12_000_000_000, 'USD', true), 'up to $12bn');
+  assert.equal(formatMoney(60_000_000, 'USD'), '$60m');
+  assert.equal(formatMoney(150_000_000_000, 'KRW'), 'KRW 150bn');
   assert.equal(formatMoney(250_000, 'EUR'), '€250,000');
   assert.equal(formatMoney(null, 'EUR'), null);
 });
@@ -66,7 +67,7 @@ const data = (over = {}) => ({
 test('the brief carries the facts, drops lead claims and duplicates', () => {
   const brief = buildBrief(data(), NOW);
   assert.match(brief, /Company: Helsing, headquartered in Germany/);
-  assert.match(brief, /Amount: €600 million/);
+  assert.match(brief, /Amount: €600m/);
   assert.match(brief, /lead investor: Lightspeed \(United States\)/);
   assert.match(brief, /What the company does: Builds defence AI\./);
   assert.equal((brief.match(/will fund production/g) || []).length, 1);
@@ -215,4 +216,46 @@ test('the writer is told to use the Oxford comma and aim for 150 to 300 words', 
   assert.match(claude.calls[0].system, /Oxford comma/);
   assert.match(claude.calls[0].system, /150 to 300 words/);
   assert.ok(!/60 to 120 words/.test(claude.calls[0].system));
+});
+
+test('the brief names the entity as reported when the record is filed under a group name', () => {
+  const d = data();
+  d.sources[0].extracted_facts.company = { name: 'Helsing UK', country: 'GB' };
+  const brief = buildBrief(d, NOW);
+  assert.match(brief, /Named in the reports as: Helsing UK \(filed under the group name Helsing\)/);
+  assert.ok(!/Named in the reports as/.test(buildBrief(data(), NOW)));      // no line when the names agree
+});
+
+const rich = () => {
+  const d = data();
+  d.parties = [{ name: 'Lightspeed', role: 'lead_investor', hq_country: 'US' }, { name: 'Atomico', role: 'investor', hq_country: 'GB' }];
+  d.sources[0].extracted_facts.parties = [
+    { name: 'Lightspeed Venture Partners', role: 'lead_investor', description: 'California venture investor', participation: 'new' },
+    { name: 'Atomico', role: 'investor', description: 'London-based growth investor', participation: 'existing' },
+  ];
+  d.sources[0].extracted_facts.not_disclosed = ['valuation', 'individual investment amounts'];
+  d.related = {
+    history: [{ subtype: 'series_c', amount: 100_000_000, currency: 'EUR', date: '2025-09-01' }],
+    investorDeals: [{ investor: 'Lightspeed', company: 'Tekever', subtype: 'series_b', amount: 40_000_000, currency: 'EUR', date: '2026-10-12' }],
+  };
+  return d;
+};
+
+test('the brief describes each party, separates new from existing investors, and lists non-disclosure and related deals', () => {
+  const brief = buildBrief(rich(), NOW);
+  assert.match(brief, /investor: Atomico \(United Kingdom; London-based growth investor; existing investor\)/);
+  assert.match(brief, /Not disclosed by the parties: valuation; individual investment amounts/);
+  assert.match(brief, /Earlier funding recorded for this company:\n- series c, €100m, 2025-09-01/);
+  assert.match(brief, /Related deals from our records[^\n]*:\n- Lightspeed led Tekever: series b, €40m, 2026-10-12/);
+  assert.ok(!/Related deals/.test(buildBrief(data(), NOW)));            // nothing related, no section
+});
+
+test('the writer prompt carries the new rules: m and bn, no sums, attribution of claims, non-disclosure, descriptors, the order', () => {
+  assert.match(SYSTEM_PROMPT, /£22m, \$60m, €1\.5bn, never "million" or "billion"/);
+  assert.match(SYSTEM_PROMPT, /Do not work out totals, shares, percentages/);
+  assert.match(SYSTEM_PROMPT, /which the company says/);
+  assert.match(SYSTEM_PROMPT, /The valuation was not disclosed/);
+  assert.match(SYSTEM_PROMPT, /short descriptor when the record gives one/);
+  assert.match(SYSTEM_PROMPT, /under "Related deals from our records"/);
+  assert.match(SYSTEM_PROMPT, /Oxford comma/);
 });

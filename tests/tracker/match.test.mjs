@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nameKey, similarity, isWordPrefix } from '../../lib/tracker/names.mjs';
+import { nameKey, similarity, isWordPrefix, stripGeoSuffix } from '../../lib/tracker/names.mjs';
 import { eventConflict, mergeFields, checkSanctions, runMatch, DEFAULTS } from '../../lib/tracker/match.mjs';
 
 const NOW = new Date('2026-12-13T12:00:00Z');
@@ -90,10 +90,11 @@ function memoryStore({ sanctions = [] } = {}) {
     async releaseClaim() {},
     async markNeedsReview(i, note) { s.sources.get(i).status = 'needs_review'; s.reviews[i] = note; },
     async linkSource(i, eventId, status) { Object.assign(s.sources.get(i), { event_id: eventId, status }); },
-    async findCompaniesByKey(k) { return s.companies.filter((c) => c.name_key === k); },
+    async findCompaniesByKey(k) { return s.companies.filter((c) => c.name_key === k || (c.aliasKeys || []).includes(k)); },
     async findSimilarCompanies(w) { return s.companies.filter((c) => c.name_key.startsWith(w)); },
     async insertCompany(row, slug) { const c = { id: id('c'), slug, locked_fields: [], sanctioned: false, ...row }; s.companies.push(c); return c; },
     async updateCompany(i, p) { Object.assign(s.companies.find((c) => c.id === i), p); },
+    async addAlias(companyId, alias, aliasKey) { s.aliases = s.aliases || []; s.aliases.push({ companyId, alias, aliasKey }); const c = s.companies.find((x) => x.id === companyId); (c.aliasKeys = c.aliasKeys || []).push(aliasKey); },
     async findSanctions() { return sanctions; },
     async findCandidateEvents(cid, type, from, to) { return s.events.filter((e) => e.company_id === cid && e.type === type && e.event_date >= from && e.event_date <= to).map((e) => ({ ...e, parties: s.parties.filter((p) => p.event_id === e.id) })); },
     async insertEvent(row, parties) { const e = { id: id('e'), locked_fields: [], ...row }; s.events.push(e); await api.addParties(e.id, parties); return e; },
@@ -213,4 +214,49 @@ test('large amounts and low confidence are held after launch', async () => {
   assert.match(big.held_reason, /amount above/);
   assert.match(fuzzy.held_reason, /low extraction confidence/);
   assert.equal(st.s.companies.find((c) => c.name === 'FuzzyCo').relevance, 'review');
+});
+
+test('stripGeoSuffix only removes country and region words from the end', () => {
+  assert.equal(stripGeoSuffix('anduril uk'), 'anduril');
+  assert.equal(stripGeoSuffix('thales australia'), 'thales');
+  assert.equal(stripGeoSuffix('bae systems united kingdom'), 'bae systems');
+  assert.equal(stripGeoSuffix('rheinmetall international'), 'rheinmetall');
+  assert.equal(stripGeoSuffix('shield ai'), 'shield ai');          // not a country word
+  assert.equal(stripGeoSuffix('uk'), 'uk');                         // a name that is only such a word is left alone
+});
+
+test('a branch of an existing group resolves to the group, is remembered as an alias, and keeps its own country tag', async () => {
+  const st = memoryStore({ sanctions: sanctionsLoaded });
+  add(st, { company: { name: 'Anduril', country: 'US' }, headline_en: 'a', event_date: '2026-11-01' });
+  await run(st);
+  add(st, { event_type: 'deal', subtype: 'contract', company: { name: 'Anduril UK', country: 'GB' }, amount: 27_000_000, currency: 'GBP', event_date: '2026-12-10', headline_en: 'b' });
+  const r = await run(st);
+  assert.equal(st.s.companies.length, 1);                              // no second company
+  assert.equal(st.s.companies[0].hq_country, 'US');                    // the group keeps its own headquarters
+  assert.equal(st.s.aliases.length, 1); assert.equal(st.s.aliases[0].aliasKey, 'anduril uk');
+  const deal = st.s.events.find((e) => e.type === 'deal');
+  assert.equal(deal.company_id, st.s.companies[0].id);
+  assert.equal(deal.has_uk_party, true);                               // the UK branch still counts as a UK party
+  assert.equal(deal.has_european_party, true);
+  assert.equal(r.needsReview, 0);
+  // the next report using the branch name finds the alias directly
+  add(st, { event_type: 'deal', subtype: 'contract', company: { name: 'Anduril UK', country: 'GB' }, amount: 1_000_000, currency: 'GBP', event_date: '2026-12-11', headline_en: 'c' });
+  await run(st);
+  assert.equal(st.s.aliases.length, 1); assert.equal(st.s.companies.length, 1);
+});
+
+test('the group can arrive after its branch, and a group with no known parent is not guessed at', async () => {
+  const st = memoryStore({ sanctions: sanctionsLoaded });
+  add(st, { company: { name: 'Thales UK', country: 'GB' }, headline_en: 'a' });
+  await run(st);
+  add(st, { company: { name: 'Thales', country: 'FR' }, headline_en: 'b', event_date: '2026-11-01' });
+  await run(st);
+  assert.equal(st.s.companies.length, 1);                              // filed with the existing record, not duplicated
+  assert.equal(st.s.companies[0].name, 'Thales UK');                   // (a person can rename it)
+  const st2 = memoryStore({ sanctions: sanctionsLoaded });
+  add(st2, { company: { name: 'Shield', country: 'US' }, headline_en: 'a' });
+  await run(st2);
+  const sid = add(st2, { company: { name: 'Shield AI', country: 'US' }, headline_en: 'b', event_date: '2026-11-01' });
+  const r = await run(st2);
+  assert.equal(r.needsReview, 1); assert.match(st2.s.reviews[sid], /variant of existing company/);   // different companies still go to a person
 });
