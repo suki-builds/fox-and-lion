@@ -113,3 +113,20 @@ test('a broken or shrunken download never replaces a good list', async () => {
   const c = await runSanctions({ store: down, now: NOW, fetchImpl: async () => new Response('no', { status: 503 }) });
   assert.match(c.error, /HTTP 503/); assert.equal(down.log.saved[0][1], false);
 });
+
+test('a network failure names its cause and is retried once; a list can be forced', async () => {
+  let calls = 0;
+  const flaky = async () => { calls++; if (calls === 1) { const e = new TypeError('fetch failed'); e.cause = { code: 'ECONNRESET' }; throw e; } return new Response(bigCsv(600)); };
+  const store = fakeStore({});
+  const out = await runSanctions({ store, now: NOW, fetchImpl: flaky, options: { only: 'uk' } });
+  assert.equal(out.refreshed, 'uk'); assert.equal(calls, 2);
+
+  const dead = async () => { const e = new TypeError('fetch failed'); e.cause = { code: 'ENOTFOUND' }; throw e; };
+  const failing = await runSanctions({ store: fakeStore({}), now: NOW, fetchImpl: dead, options: { only: 'eu' } });
+  assert.equal(failing.failed, 'eu'); assert.match(failing.error, /fetch failed \(ENOTFOUND\)/);
+
+  // forcing one list refreshes it even when it was refreshed a minute ago
+  const recent = fakeStore({ uk: { last_refreshed_at: NOW.toISOString() }, eu: { last_refreshed_at: NOW.toISOString() }, ofac: { last_refreshed_at: NOW.toISOString() }, bis: { last_refreshed_at: NOW.toISOString() } });
+  const forced = await runSanctions({ store: recent, now: NOW, fetchImpl: async () => new Response(bigCsv(600)), options: { only: 'uk' } });
+  assert.equal(forced.refreshed, 'uk');
+});
