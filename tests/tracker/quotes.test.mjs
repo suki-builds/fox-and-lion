@@ -58,6 +58,14 @@ const rec = (over = {}) => ({
   ...over,
 });
 
+test('a stretch of a supplied quote is allowed, a word changed inside it is not', () => {
+  const full = 'we expect the first trials with a NATO army to begin in 2027 as planned';
+  const story = (text) => ({ ...GOOD, body: ['Romania plans to buy two systems from Airbus.', text] });
+  assert.deepEqual(checkStory(story('Ellison said that "first trials with a NATO army to begin in 2027" remained the plan.'), [], { quotes: [full] }), []);
+  assert.ok(checkStory(story('Ellison said that "first trials with a NATO army to start in 2027" remained the plan.'), [], { quotes: [full] }).some((p) => /not one of the supplied quotes/.test(p)));
+  assert.ok(checkStory(story('He said "as planned" twice, and then left the room.'), [], { quotes: [full] }).length === 0);   // a very short phrase is not treated as a quotation
+});
+
 test('the brief lists the quotes the writer may use, officials first, with a limit on press quotes', () => {
   const brief = buildBrief(rec(), NOW);
   assert.match(brief, /Quotes you may use \(word for word/);

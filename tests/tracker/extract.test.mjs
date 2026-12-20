@@ -22,6 +22,9 @@ test('validateFacts tidies a good answer and drops what it cannot trust', () => 
   const rich = validateFacts({ ...GOOD, company_activity: ' Builds   drones ', key_facts: ['One', '', 'Two', 'Three', 'Four', 'Five', 7] }).facts;
   assert.equal(rich.company_activity, 'Builds drones');
   assert.deepEqual(rich.key_facts, ['One', 'Two', 'Three', 'Four', 'Five']);   // 7 is not text; empty ones are skipped
+  const described = validateFacts({ ...GOOD, parties: [{ name: 'Atomico', role: 'investor', country: 'gb', description: ' London-based growth investor ', participation: 'existing' }, { name: 'Fund', role: 'investor', participation: 'maybe' }], not_disclosed: ['valuation', '', 'amounts', 'a', 'b', 'c'] }).facts;
+  assert.deepEqual([described.parties[0].description, described.parties[0].participation, described.parties[1].participation], ['London-based growth investor', 'existing', null]);
+  assert.deepEqual(described.not_disclosed, ['valuation', 'amounts', 'a', 'b']);
   const many = validateFacts({ ...GOOD, key_facts: Array.from({ length: 14 }, (_, i) => `Fact ${i + 1}`) }).facts;
   assert.equal(many.key_facts.length, 10);
   const bad = validateFacts({ ...GOOD, subtype: 'contract', amount: -5, event_date: '2026-02-31', currency: 'euros' }).facts;
