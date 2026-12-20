@@ -216,3 +216,11 @@ test('the writer is told to use the Oxford comma and aim for 150 to 300 words', 
   assert.match(claude.calls[0].system, /150 to 300 words/);
   assert.ok(!/60 to 120 words/.test(claude.calls[0].system));
 });
+
+test('the brief names the entity as reported when the record is filed under a group name', () => {
+  const d = data();
+  d.sources[0].extracted_facts.company = { name: 'Helsing UK', country: 'GB' };
+  const brief = buildBrief(d, NOW);
+  assert.match(brief, /Named in the reports as: Helsing UK \(filed under the group name Helsing\)/);
+  assert.ok(!/Named in the reports as/.test(buildBrief(data(), NOW)));      // no line when the names agree
+});
