@@ -69,12 +69,6 @@ export default function TrackerArticle({ article }) {
 
       {article.is_updated && article.update_note && <p className="tracker-article__updated">{article.update_note}</p>}
 
-      {(article.bullets || []).length > 0 && (
-        <ul className="tracker-article__bullets">
-          {article.bullets.map((b) => <li key={b}>{b}</li>)}
-        </ul>
-      )}
-
       <div className="article-body">
         {paragraphs.map((p, i) => <Paragraph key={i} text={p} companyName={article.company_name} companySlug={article.company_slug} />)}
       </div>
