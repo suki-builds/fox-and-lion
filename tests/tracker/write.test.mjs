@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkStory, countSentences, findCopiedPhrases } from '../../lib/tracker/style-check.mjs';
-import { formatMoney, buildBrief, SYSTEM_PROMPT } from '../../lib/tracker/write-prompt.mjs';
+import { formatMoney, buildBrief, SYSTEM_PROMPT, STORY_TOOL } from '../../lib/tracker/write-prompt.mjs';
 import { runWrite, factsHash } from '../../lib/tracker/write.mjs';
 
 const NOW = new Date('2026-12-13T12:00:00Z');
@@ -22,8 +22,6 @@ test('style check catches each house rule', () => {
   bad({ title: 'A'.repeat(70) }, /Title is 70 characters/);
   bad({ description: 'One sentence only.' }, /exactly two/);
   bad({ description: 'x'.repeat(160) + '. And more.' }, /under 150/);
-  bad({ bullets: [] }, /one to three/);
-  bad({ bullets: ['word '.repeat(30)] }, /Bullet 1 is 30 words/);
   bad({ body: ["The firm didn't comment."] }, /contraction/);
   bad({ body: ['The firm — based in Munich — grew.'] }, /em dash/);
   bad({ body: ['US firms were involved.'] }, /"U\.S\."/);
@@ -258,4 +256,17 @@ test('the writer prompt carries the new rules: m and bn, no sums, attribution of
   assert.match(SYSTEM_PROMPT, /short descriptor when the record gives one/);
   assert.match(SYSTEM_PROMPT, /under "Related deals from our records"/);
   assert.match(SYSTEM_PROMPT, /Oxford comma/);
+});
+
+test('articles have no summary bullets: none asked for, none required, none stored', async () => {
+  assert.ok(!('bullets' in STORY_TOOL.input_schema.properties));
+  assert.ok(!STORY_TOOL.input_schema.required.includes('bullets'));
+  assert.ok(!/^- bullets:/m.test(SYSTEM_PROMPT));
+  assert.match(SYSTEM_PROMPT, /There is no bulleted summary/);
+  const { bullets, ...withoutBullets } = GOOD;
+  assert.deepEqual(checkStory(withoutBullets, []), []);
+  const store = memory({ newJobs: [{ event_id: 'e1' }] });
+  await runWrite({ store, claude: claudeSays(withoutBullets), now: NOW });
+  assert.equal(store.log.inserted.length, 1);
+  assert.ok(!('bullets' in store.log.inserted[0]));
 });
