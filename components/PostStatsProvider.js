@@ -52,7 +52,7 @@ export function usePostStats(postUid) {
 }
 
 export default function PostStatsProvider({ postType, uids, initialStats, children }) {
-  const [stats, setStats] = useState(initialStats || {});
+  const [refreshed, setStats] = useState({});
   const [fetchStartedAt, setFetchStartedAt] = useState(0);
   // Starts true so cards don't race ahead and fetch their own vote before
   // this batched lookup has had a chance to run.
@@ -122,6 +122,9 @@ export default function PostStatsProvider({ postType, uids, initialStats, childr
       active = false;
     };
   }, [postType, uidsKey]);
+
+  // Items loaded later bring their own server numbers; refreshed ones win.
+  const stats = useMemo(() => ({ ...initialStats, ...refreshed }), [initialStats, refreshed]);
 
   const value = useMemo(
     () => ({ stats, resolvingMyVote, fetchStartedAt }),

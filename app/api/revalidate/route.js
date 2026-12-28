@@ -159,6 +159,10 @@ export async function POST(request) {
   // app/api/sync-jobs route, not by this webhook) - so revalidatePath('/careers')
   // above is already sufficient here.
 
+  // The "Load more" lists are cached separately from the pages that use them.
+  if (types.length === 0 || types.includes('news_post')) revalidatePath('/api/news-items/[tag]', 'page');
+  if (types.length === 0 || types.includes('careers_post')) revalidatePath('/api/job-items');
+
   return NextResponse.json({ revalidated: true, paths, warmed });
 }
 

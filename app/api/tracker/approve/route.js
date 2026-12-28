@@ -34,6 +34,7 @@ export async function POST(request) {
     const message = await applyApproval(store, row, now);
     if (row.target_type === 'company') revalidatePath('/tracker');
     revalidatePath('/news');
+    revalidatePath('/api/news-items/all');
     return back({ result: 'done', message });
   } catch (error) {
     console.error('tracker approval failed:', error?.message || error);

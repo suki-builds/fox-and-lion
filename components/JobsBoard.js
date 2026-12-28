@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import CompanyLogo from './CompanyLogo';
@@ -33,7 +33,7 @@ function formatDate(iso) {
 // updates the current entry as filters change, so going back from the job
 // detail page returns to exactly that URL, filters included. Shareable
 // filtered links are a free side effect of the same fix.
-export default function JobsBoard({ jobs, companies }) {
+export default function JobsBoard({ jobs: firstJobs, total, companies, options }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -46,23 +46,30 @@ export default function JobsBoard({ jobs, companies }) {
   const sort = 'newest';
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const roleTypes = useMemo(
-    () => Array.from(new Set(jobs.map((job) => job.roleType))).sort(),
-    [jobs]
-  );
+  const { roleTypes, countries, workplaceTypes } = options;
 
-  const countries = useMemo(
-    () =>
-      Array.from(
-        new Set(jobs.flatMap((job) => job.locations.map((loc) => loc.country).filter(Boolean)))
-      ).sort(),
-    [jobs]
-  );
+  // The page arrives with the first PAGE_SIZE roles. The full list is fetched
+  // once, when a filter is in use or "Load more" is pressed.
+  const [allJobs, setAllJobs] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const filtering = [company, roleType, country, workplaceType].some((value) => value !== 'all');
+  const complete = allJobs !== null || firstJobs.length >= total;
+  const jobs = allJobs || firstJobs;
+  const needsAll = !complete && (filtering || visibleCount > firstJobs.length) && !failed;
 
-  const workplaceTypes = useMemo(
-    () => Array.from(new Set(jobs.map((job) => job.workplaceType).filter(Boolean))).sort(),
-    [jobs]
-  );
+  useEffect(() => {
+    if (!needsAll) return;
+    fetch('/api/job-items')
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .then(setAllJobs)
+      .catch(() => setFailed(true));
+  }, [needsAll]);
+
+  // Filtering only the first batch would show wrong results, so wait.
+  const waiting = filtering && !complete;
 
   const filtered = useMemo(() => {
     let list = jobs;
@@ -84,7 +91,8 @@ export default function JobsBoard({ jobs, companies }) {
     return sorted;
   }, [jobs, company, roleType, country, workplaceType, sort]);
 
-  const visible = filtered.slice(0, visibleCount);
+  const visible = waiting ? [] : filtered.slice(0, visibleCount);
+  const matching = filtering ? filtered.length : total;
 
   function updateFilter(paramName) {
     return (event) => {
@@ -98,6 +106,7 @@ export default function JobsBoard({ jobs, companies }) {
       const query = params.toString();
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
       setVisibleCount(PAGE_SIZE);
+      setFailed(false);
     };
   }
 
@@ -174,11 +183,11 @@ export default function JobsBoard({ jobs, companies }) {
       </div>
 
       <p className="jobs-board__count">
-        Showing {visible.length} of {filtered.length} open roles
+        {waiting ? (failed ? 'Couldn’t load the roles. Please refresh the page.' : 'Loading…') : `Showing ${visible.length} of ${matching} open roles`}
       </p>
 
       <div className="jobs-board__list">
-        {visible.length === 0 && (
+        {!waiting && visible.length === 0 && (
           <p className="jobs-board__empty">No roles match those filters.</p>
         )}
         {visible.map((job) => (
@@ -208,13 +217,17 @@ export default function JobsBoard({ jobs, companies }) {
         ))}
       </div>
 
-      {visibleCount < filtered.length && (
+      {!waiting && visible.length < matching && (
         <button
           type="button"
           className="jobs-board__load-more"
-          onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
+          onClick={() => {
+            // After a failed fetch, pressing again retries it.
+            if (failed) setFailed(false);
+            else setVisibleCount((v) => v + PAGE_SIZE);
+          }}
         >
-          Load more roles
+          {failed ? 'Couldn’t load more. Try again' : visibleCount > visible.length ? 'Loading…' : 'Load more roles'}
         </button>
       )}
     </>

@@ -17,6 +17,15 @@ export const metadata = pageMetadata({
   path: '/careers',
 });
 
+const unique = (values) => Array.from(new Set(values.filter(Boolean))).sort();
+
+// The choices in the filter menus, worked out from every role.
+const filterOptions = (jobs) => ({
+  roleTypes: unique(jobs.map((job) => job.roleType)),
+  countries: unique(jobs.flatMap((job) => job.locations.map((loc) => loc.country))),
+  workplaceTypes: unique(jobs.map((job) => job.workplaceType)),
+});
+
 export default async function JobsPage() {
   const jobs = await getAllJobs();
 
@@ -42,7 +51,8 @@ export default async function JobsPage() {
           requires a Suspense boundary so that dynamic read doesn't bail
           the whole (otherwise static/ISR) page out of static rendering. */}
       <Suspense fallback={null}>
-        <JobsBoard jobs={jobs} companies={companies} />
+        {/* Only the first 30 roles are sent; JobsBoard fetches the rest if asked. */}
+        <JobsBoard jobs={jobs.slice(0, 30)} total={jobs.length} companies={companies} options={filterOptions(jobs)} />
       </Suspense>
     </div>
   );

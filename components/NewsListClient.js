@@ -5,18 +5,36 @@ import PostCard from './PostCard';
 import PostEngagement from './PostEngagement';
 import PostStatsProvider from './PostStatsProvider';
 
-// Renders the first PAGE_SIZE items and reveals PAGE_SIZE more per click,
-// avoiding an unbounded DOM/scroll length as the News archive grows. All
-// items - including thumbnails, now a single batched Supabase read (see
-// lib/newsThumbnails.js) rather than a live per-post scrape - are already
-// fetched server-side, so "Load more" is just a visible-count bump with no
-// fetch of its own.
-export const PAGE_SIZE = 20;
+// Shows PAGE_SIZE items and reveals PAGE_SIZE more per click. The page is sent
+// with the first batch only; the rest of the list is fetched from moreUrl the
+// first time "Load more" is pressed.
+const PAGE_SIZE = 20;
 
-export default function NewsListClient({ posts }) {
+export default function NewsListClient({ posts: firstPosts, total, moreUrl }) {
+  const [posts, setPosts] = useState(firstPosts);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const visiblePosts = posts.slice(0, visibleCount);
-  const hasMore = visibleCount < posts.length;
+  const hasMore = visibleCount < total;
+
+  async function loadMore() {
+    if (posts.length < total) {
+      setLoading(true);
+      setFailed(false);
+      try {
+        const response = await fetch(moreUrl);
+        if (!response.ok) throw new Error(response.status);
+        setPosts(await response.json());
+      } catch {
+        setFailed(true);
+        setLoading(false);
+        return;
+      }
+      setLoading(false);
+    }
+    setVisibleCount((count) => count + PAGE_SIZE);
+  }
 
   // Stats (views/comments/shares/score) were baked into the page at last
   // ISR regeneration - up to an hour stale - and carry no myVote at all,
@@ -56,14 +74,16 @@ export default function NewsListClient({ posts }) {
           />
         ))}
       </div>
+      {failed && <p style={{ textAlign: 'center' }}>Couldn’t load more. Please try again.</p>}
       {hasMore && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
           <button
             type="button"
             className="load-more-button"
-            onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+            onClick={loadMore}
+            disabled={loading}
           >
-            Load more
+            {loading ? 'Loading…' : 'Load more'}
           </button>
         </div>
       )}
