@@ -90,6 +90,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${caslon.variable} ${schibsted.variable} ${sourceSans.variable}`}
     >
+      <head>
+        {/* Lets browsers and feed readers find the RSS feed from any page. */}
+        <link rel="alternate" type="application/rss+xml" title="Fox and Lion" href="/feed.xml" />
+      </head>
       <body>
         <JsonLd data={[organizationJsonLd(SITE_DESCRIPTION), websiteJsonLd(SITE_DESCRIPTION)]} />
         <SiteHeader showTracker={trackerIsPublic()} />

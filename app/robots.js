@@ -56,7 +56,7 @@ export default function robots() {
       },
     ],
     // Without this line a crawler has to guess where the sitemap is.
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/news-sitemap.xml`],
     host: SITE_URL,
   };
 }
