@@ -113,13 +113,13 @@ const rates = { async toUsd(amount, cur) { return cur === 'USD' ? amount : cur =
 const run = (store, options = {}) => runMatch({ store, rates, now: NOW, options: { shadowMode: false, ...options } });
 const sanctionsLoaded = [{ name: 'Rostec', name_key: 'rostec', list_name: 'uk' }];
 
-test('a new company and event are created pending and visible once past shadow mode', async () => {
+test('a new company and event are created approved and visible once past shadow mode', async () => {
   const st = memoryStore({ sanctions: sanctionsLoaded });
   add(st, { company: { name: 'Helsing GmbH', country: 'DE' }, amount: 50_000_000, currency: 'EUR', headline_en: 'h' });
   const r = await run(st);
   assert.equal(r.created, 1); assert.equal(r.companiesCreated, 1);
   const [c] = st.s.companies; const [e] = st.s.events;
-  assert.equal(c.status, 'pending'); assert.equal(c.relevance, 'core'); assert.equal(c.is_europe, true); assert.equal(c.slug, 'helsing');
+  assert.equal(c.status, 'approved'); assert.equal(c.relevance, 'core'); assert.equal(c.is_europe, true); assert.equal(c.slug, 'helsing');
   assert.equal(e.held, false); assert.equal(e.has_european_party, true); assert.equal(e.amount_normalised, 54_000_000);
 });
 
@@ -213,7 +213,7 @@ test('an Indian company is left off the tracker; an Indian customer of another c
   const hidden = st.s.events.filter((e) => e.visibility === 'hidden');
   assert.equal(hidden.length, 1);
   assert.equal(st.s.companies.find((c) => c.name === 'Raphe').status, 'rejected');
-  assert.equal(st.s.companies.find((c) => c.name === 'Acme Defence').status, 'pending');
+  assert.equal(st.s.companies.find((c) => c.name === 'Acme Defence').status, 'approved');
 });
 
 test('large amounts and low confidence are held after launch', async () => {
