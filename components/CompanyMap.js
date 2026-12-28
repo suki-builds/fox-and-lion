@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 // A world map of approved companies at their headquarters, in an accordion.
-// The background (public/world-map.svg) is a plain longitude/latitude grid, so
-// a company's position is simple arithmetic. Pins that would overlap are
-// grouped; choosing a group zooms in, and at full zoom lists its companies.
-const MAX_ZOOM = 16;
+// The background is a plain longitude/latitude grid, so a company's position is
+// simple arithmetic. It is drawn on a canvas (WorldCanvas) to stay sharp at any
+// zoom. Pins that would overlap are grouped; choosing a group zooms in, or lists
+// its companies if zooming can't separate them.
+const MAX_ZOOM = 128;
 const CELL = 36; // pixels: pins closer than this are grouped
 const DRAG_START = 5; // pixels: less movement than this is still a click or tap
 
@@ -33,6 +34,68 @@ function gesture(points) {
   return { cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, spread: Math.hypot(a.x - b.x, a.y - b.y) };
 }
 
+const DETAIL_FROM = 6; // zoom at which the detailed coastlines take over
+
+// Coastlines and borders (Natural Earth, public domain). Each ring is stored as
+// its bounding box, its first point, then steps, in a 200000 x 100000 world.
+const downloads = {};
+function loadRings(name) {
+  downloads[name] ||= fetch(`/map/world-${name}.json`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((rings) => rings.map((r) => {
+      const path = new Path2D();
+      let x = r[4];
+      let y = r[5];
+      path.moveTo(x, y);
+      for (let i = 6; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; path.lineTo(x, y); }
+      path.closePath();
+      return { left: r[0], top: r[1], right: r[2], bottom: r[3], path };
+    }))
+    .catch((error) => { delete downloads[name]; throw error; });
+  return downloads[name];
+}
+
+// Nothing is downloaded until the map is opened, and the large detailed file
+// only once someone zooms in.
+function WorldCanvas({ view, width }) {
+  const canvas = useRef(null);
+  const [coarse, setCoarse] = useState(null);
+  const [detail, setDetail] = useState(null);
+  const shown = width > 0;
+  const close = shown && view.zoom >= DETAIL_FROM;
+
+  useEffect(() => { if (shown) loadRings('50m').then(setCoarse, () => {}); }, [shown]);
+  useEffect(() => { if (close) loadRings('10m').then(setDetail, () => {}); }, [close]);
+
+  useEffect(() => {
+    const rings = (close && detail) || coarse;
+    const el = canvas.current;
+    if (!rings || !shown) return;
+    const ratio = window.devicePixelRatio || 1;
+    const w = Math.round(width * ratio);
+    const h = Math.round(w / 2);
+    if (el.width !== w || el.height !== h) { el.width = w; el.height = h; }
+    const scale = (w * view.zoom) / 200000;
+    const left = view.x * 200000 - w / scale / 2;
+    const top = view.y * 100000 - h / scale / 2;
+    const ctx = el.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+    ctx.fillStyle = '#232734';
+    ctx.strokeStyle = '#5a6178';
+    ctx.lineWidth = (0.8 * ratio) / scale;
+    ctx.lineJoin = 'round';
+    for (const ring of rings) {
+      if (ring.right < left || ring.left > left + w / scale || ring.bottom < top || ring.top > top + h / scale) continue;
+      ctx.fill(ring.path);
+      ctx.stroke(ring.path);
+    }
+  }, [view, width, shown, close, coarse, detail]);
+
+  return <canvas ref={canvas} className="company-map__world" aria-hidden="true" />;
+}
+
 function Logo({ company }) {
   return company.logo_url ? (
     <img src={company.logo_url} alt="" width="300" height="300" loading="lazy" draggable="false" />
@@ -43,7 +106,7 @@ function Logo({ company }) {
 
 export default function CompanyMap({ companies }) {
   const [view, setView] = useState({ zoom: 1, x: 0.5, y: 0.5 });
-  const [width, setWidth] = useState(1000);
+  const [width, setWidth] = useState(0); // 0 while the accordion is closed
   const [open, setOpen] = useState(null); // companies shown in the bubble
   const stage = useRef(null);
   const pointers = useRef(new Map()); // fingers or mouse button currently down
@@ -63,7 +126,7 @@ export default function CompanyMap({ companies }) {
     function onWheel(e) {
       // A trackpad pinch arrives as a ctrl+wheel with much smaller steps.
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
-      const factor = Math.exp(-delta * (e.ctrlKey ? 0.01 : 0.002));
+      const factor = Math.exp(-delta * (e.ctrlKey ? 0.015 : 0.003));
       const zoom = zoomNow.current;
       if (!e.ctrlKey && ((factor < 1 && zoom <= 1) || (factor > 1 && zoom >= MAX_ZOOM))) return;
       e.preventDefault();
@@ -75,11 +138,20 @@ export default function CompanyMap({ companies }) {
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
   }, [hasMap]);
+
+  // Follows the map's size as it opens, and as the window or phone turns.
+  useEffect(() => {
+    if (!stage.current) return undefined;
+    const watch = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
+    watch.observe(stage.current);
+    return () => watch.disconnect();
+  }, [hasMap]);
+
   if (!hasMap) return null;
 
-  const height = width / 2;
   const groups = new Map();
-  for (const company of onMap) {
+  const height = width / 2;
+  for (const company of width ? onMap : []) {
     const p = position(company);
     const key = `${Math.floor((p.x * width * view.zoom) / CELL)}:${Math.floor((p.y * height * view.zoom) / CELL)}`;
     if (!groups.has(key)) groups.set(key, []);
@@ -88,14 +160,14 @@ export default function CompanyMap({ companies }) {
 
   const onScreen = (x, y) => ({ left: (x - view.x) * view.zoom + 0.5, top: (y - view.y) * view.zoom + 0.5 });
 
-  function zoomTo(zoom, x = view.x, y = view.y) {
-    setOpen(null);
-    setView(bounded({ zoom: clamp(zoom, 1, MAX_ZOOM), x, y }));
-  }
-
   function choose(members, x, y) {
-    if (members.length > 1 && view.zoom < MAX_ZOOM) zoomTo(view.zoom * 2, x, y);
-    else setOpen({ companies: members.map((m) => m.company), x, y });
+    const samePlace = members.every((m) => m.x === members[0].x && m.y === members[0].y);
+    if (samePlace || view.zoom >= MAX_ZOOM) {
+      setOpen({ companies: members.map((m) => m.company), x, y });
+      return;
+    }
+    setOpen(null);
+    setView(bounded({ zoom: Math.min(MAX_ZOOM, view.zoom * 4), x, y }));
   }
 
   // A drag may start anywhere, logos included: on a phone they cover much of
@@ -139,16 +211,8 @@ export default function CompanyMap({ companies }) {
   const bubbleAt = open && onScreen(open.x, open.y);
 
   return (
-    <details
-      className="company-map"
-      onToggle={(e) => e.currentTarget.open && setWidth(stage.current.clientWidth || 1000)}
-    >
+    <details className="company-map">
       <summary>Map</summary>
-      <div className="company-map__tools">
-        <button type="button" onClick={() => zoomTo(view.zoom * 2)} disabled={view.zoom >= MAX_ZOOM}>Zoom in</button>
-        <button type="button" onClick={() => zoomTo(view.zoom / 2)} disabled={view.zoom <= 1}>Zoom out</button>
-        <button type="button" onClick={() => zoomTo(1, 0.5, 0.5)}>Whole world</button>
-      </div>
       <div
         ref={stage}
         className="company-map__stage"
@@ -159,14 +223,7 @@ export default function CompanyMap({ companies }) {
         onClickCapture={onClickCapture}
         onKeyDown={(e) => e.key === 'Escape' && setOpen(null)}
       >
-        <img
-          className="company-map__world"
-          src="/world-map.svg"
-          loading="lazy"
-          alt=""
-          draggable="false"
-          style={{ width: `${view.zoom * 100}%`, left: `${(0.5 - view.x * view.zoom) * 100}%`, top: `${(0.5 - view.y * view.zoom) * 100}%` }}
-        />
+        <WorldCanvas view={view} width={width} />
         {[...groups.values()].map((members) => {
           const x = members.reduce((sum, m) => sum + m.x, 0) / members.length;
           const y = members.reduce((sum, m) => sum + m.y, 0) / members.length;
