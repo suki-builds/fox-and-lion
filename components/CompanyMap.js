@@ -73,12 +73,11 @@ export default function CompanyMap({ companies }) {
       className="company-map"
       onToggle={(e) => e.currentTarget.open && setWidth(stage.current.clientWidth || 1000)}
     >
-      <summary>World map of company headquarters</summary>
+      <summary>Map</summary>
       <div className="company-map__tools">
         <button type="button" onClick={() => zoomTo(view.zoom * 2)} disabled={view.zoom >= MAX_ZOOM}>Zoom in</button>
         <button type="button" onClick={() => zoomTo(view.zoom / 2)} disabled={view.zoom <= 1}>Zoom out</button>
         <button type="button" onClick={() => zoomTo(1, 0.5, 0.5)}>Whole world</button>
-        <span>{onMap.length} of {companies.length} companies placed</span>
       </div>
       <div
         ref={stage}

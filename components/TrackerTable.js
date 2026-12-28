@@ -119,7 +119,7 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
       </div>
 
       <p className="jobs-board__count" aria-live="polite">
-        {loading ? 'Loading…' : `${total.toLocaleString('en-GB')} ${total === 1 ? 'entry' : 'entries'}`}
+        {loading ? 'Loading…' : ''}
       </p>
       {failed && <p className="jobs-board__empty">Couldn’t load the tracker. Please try again.</p>}
 
