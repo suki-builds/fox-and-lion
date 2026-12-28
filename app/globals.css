@@ -4133,7 +4133,8 @@ a {
 .company-map summary { cursor: pointer; padding: .9rem 0; font-weight: 600; }
 .company-map__tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .5rem; font-size: .85rem; }
 .company-map__tools button { padding: .3rem .7rem; cursor: pointer; }
-.company-map__stage { position: relative; aspect-ratio: 2 / 1; margin-bottom: 1rem; overflow: hidden; background: #0d0f16; touch-action: none; cursor: grab; }
+.company-map__stage { position: relative; aspect-ratio: 2 / 1; margin-bottom: 1rem; overflow: hidden; background: #0d0f16; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.company-map__stage:active { cursor: grabbing; }
 .company-map__world { position: absolute; max-width: none; user-select: none; }
 .company-map__pin { position: absolute; width: 32px; height: 32px; padding: 0; transform: translate(-50%, -50%); border: 1px solid #fff; border-radius: 50%; background: #fff; cursor: pointer; }
 .company-map__pin img, .company-map__bubble img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: contain; background: #fff; }
