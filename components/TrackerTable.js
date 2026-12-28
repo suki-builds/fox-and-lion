@@ -135,9 +135,9 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
         <table className="tracker-table">
           <thead>
             <tr>
+              <th>Company</th>
               <th>Headline</th>
               <th className="tracker-table__num">Amount</th>
-              <th>Company</th>
               <th>Country</th>
               <th>Date</th>
             </tr>
@@ -145,6 +145,13 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
           <tbody>
             {rows.map((row) => (
               <tr key={row.id}>
+                <td>
+                  {row.company_slug ? (
+                    <Link prefetch={false} href={`/companies/${row.company_slug}`}>{row.company_name}</Link>
+                  ) : (
+                    row.company_name
+                  )}
+                </td>
                 {row.sanctioned ? (
                   <td colSpan={2}><span className="tracker-table__flag">Sanctioned</span></td>
                 ) : (
@@ -160,13 +167,6 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
                     <td className="tracker-table__num">{formatEventAmount(row, rates)}</td>
                   </>
                 )}
-                <td>
-                  {row.company_slug ? (
-                    <Link prefetch={false} href={`/companies/${row.company_slug}`}>{row.company_name}</Link>
-                  ) : (
-                    row.company_name
-                  )}
-                </td>
                 <td className="tracker-table__tight">
                   {row.country && (
                     <button type="button" className="tracker-table__country" onClick={() => showCountry(row.country)}>
