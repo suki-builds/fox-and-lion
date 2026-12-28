@@ -30,6 +30,14 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
   // the extra effect run React makes in development).
   const shownKey = useRef(JSON.stringify(['', 'all', 'all']));
   const requestId = useRef(0);
+  const filters = useRef(null);
+
+  // A country clicked in the table filters the list to it. Further down the
+  // list, go back up to the filters so the result is seen from the start.
+  function showCountry(code) {
+    setCountry(code);
+    if (filters.current.getBoundingClientRect().top < 0) filters.current.scrollIntoView();
+  }
 
   async function fetchPage(offset) {
     const supabase = createClient();
@@ -86,7 +94,7 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
 
   return (
     <div className="jobs-board">
-      <div className="jobs-board__filters">
+      <div className="jobs-board__filters" ref={filters}>
         <div className="jobs-board__filter">
           <label htmlFor="tracker-search">Search</label>
           <input
@@ -159,7 +167,13 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
                     row.company_name
                   )}
                 </td>
-                <td className="tracker-table__tight">{countryName(row.country)}</td>
+                <td className="tracker-table__tight">
+                  {row.country && (
+                    <button type="button" className="tracker-table__country" onClick={() => showCountry(row.country)}>
+                      {countryName(row.country)}
+                    </button>
+                  )}
+                </td>
                 {/* Stored as YYYY-MM-DD; sanctioned rows have no date. */}
                 <td className="tracker-table__tight">{row.event_date?.slice(0, 10)}</td>
               </tr>

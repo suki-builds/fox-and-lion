@@ -4020,6 +4020,24 @@ a {
   white-space: nowrap;
 }
 
+/* A country reads like the other links and filters the list. */
+.tracker-table__country {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+}
+
+/* Keeps the filters clear of the fixed header when scrolled back to. */
+.jobs-board__filters {
+  scroll-margin-top: 6rem;
+}
+
 .tracker-table__tag {
   display: inline-block;
   margin-left: 0.45rem;
