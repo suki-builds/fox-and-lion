@@ -10,14 +10,13 @@ import { createClient } from '../lib/supabase/client';
 // Mobile shows every section as a tab under the masthead instead of a
 // hamburger menu - the logo is the way home. Desktop keeps the original
 // inline links (see globals.css, which switches between the two at 1200px - the
-// desktop row of five links needs that much width).
+// desktop row of links sits beside the logo and needs that much width).
 const TABS = [
   { href: '/analysis', label: 'Analysis' },
   { href: '/news', label: 'News' },
   { href: '/tracker', label: 'Tracker' },
   { href: '/careers', label: 'Careers' },
   { href: '/submission-portal', label: 'Pitch' },
-  { href: '/submission-guidelines', label: 'Guide' },
 ];
 
 function isActive(pathname, href) {
@@ -65,7 +64,6 @@ export default function SiteHeader({ showTracker = false }) {
           {showTracker && <Link href="/tracker">Tracker</Link>}
           <Link href="/careers">Careers</Link>
           <Link href="/submission-portal">Submit a Pitch</Link>
-          <Link href="/submission-guidelines">Submissions Guidelines</Link>
         </nav>
         <div className="site-header__actions">
           {user ? (
