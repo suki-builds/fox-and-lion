@@ -30,6 +30,13 @@ const STATIC_PAGES = [
   { path: '/terms-of-service', changeFrequency: 'yearly', priority: 0.2 },
 ];
 
+// Prismic writes the time zone as +0000, which search engines reject; they
+// need +00:00 or Z. Anything unreadable is left out rather than sent wrong.
+function isoDate(value) {
+  const date = new Date(value || NaN);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}
+
 function postEntries(posts, base, priority) {
   return posts
     // An editor-set noindex has to keep a post out of the sitemap too -
@@ -37,7 +44,7 @@ function postEntries(posts, base, priority) {
     .filter((post) => !post.data.seo_no_index)
     .map((post) => ({
       url: absoluteUrl(`${base}/${post.uid}`),
-      lastModified: post.last_publication_date || effectivePublishedAt(post),
+      lastModified: isoDate(post.last_publication_date || effectivePublishedAt(post)),
       changeFrequency: 'monthly',
       priority,
     }));
