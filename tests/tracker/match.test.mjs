@@ -205,6 +205,17 @@ test('a Russian or Belarusian party hides the event; a sanctions match flags the
   assert.equal(st.s.companies.find((c) => c.name === 'Rostec').sanctioned, true);
 });
 
+test('an Indian company is left off the tracker; an Indian customer of another company is not', async () => {
+  const st = memoryStore({ sanctions: sanctionsLoaded });
+  add(st, { company: { name: 'Raphe', country: 'IN' }, headline_en: 'a' });
+  add(st, { event_type: 'deal', subtype: 'export_order', company: { name: 'Acme Defence', country: 'DE' }, parties: [{ name: 'Indian Army', role: 'customer', country: 'IN' }], headline_en: 'b' });
+  await run(st);
+  const hidden = st.s.events.filter((e) => e.visibility === 'hidden');
+  assert.equal(hidden.length, 1);
+  assert.equal(st.s.companies.find((c) => c.name === 'Raphe').status, 'rejected');
+  assert.equal(st.s.companies.find((c) => c.name === 'Acme Defence').status, 'pending');
+});
+
 test('large amounts and low confidence are held after launch', async () => {
   const st = memoryStore({ sanctions: sanctionsLoaded });
   add(st, { company: { name: 'BigCo', country: 'GB' }, amount: 200_000_000, currency: 'EUR', headline_en: 'a' });
