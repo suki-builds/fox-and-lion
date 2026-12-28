@@ -20,7 +20,7 @@ export default function JobsList({ jobs }) {
           <span className="section-label">Defence Tech Careers</span>
         </div>
         <Link prefetch={false} href="/careers" className="section-cta">
-          View all careers &#8599;
+          View all careers &#8599;&#xFE0E;
         </Link>
       </div>
       {jobs.length === 0 && <p style={{ padding: '1.5rem 0' }}>No open roles right now.</p>}

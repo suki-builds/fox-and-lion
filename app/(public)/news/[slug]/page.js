@@ -238,7 +238,7 @@ export default async function NewsDetailPage({ params }) {
         <div className="section-header">
           <h2 className="section-label">More News</h2>
           <Link prefetch={false} href="/news" className="section-cta">
-            View all news &#8599;
+            View all news &#8599;&#xFE0E;
           </Link>
         </div>
         <DefenceNewsList posts={latestNews} excludeUid={post.uid} />

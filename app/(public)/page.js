@@ -94,7 +94,7 @@ export default async function HomePage() {
         <div className="section-header">
           <h2 className="section-label">Latest News</h2>
           <Link prefetch={false} href="/news" className="section-cta">
-            View all news &#8599;
+            View all news &#8599;&#xFE0E;
           </Link>
         </div>
         <DefenceNewsList posts={newsPosts} hideHouseSource />
@@ -104,7 +104,7 @@ export default async function HomePage() {
         <div className="section-header">
           <h2 className="section-label">Recent Analysis</h2>
           <Link prefetch={false} href="/analysis" className="section-cta">
-            View all analysis &#8599;
+            View all analysis &#8599;&#xFE0E;
           </Link>
         </div>
         <AnalysisGrid posts={recentAnalysis} />
