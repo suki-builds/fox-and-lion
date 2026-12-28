@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { getPrismicClient, withNewsDefaults } from '../../../lib/prismic';
 import { storeThumbnail } from '../../../lib/newsThumbnails';
+import { NEWS_ITEM_PATHS } from '../../../lib/tags';
 
 const DETAIL_PATH_BY_TYPE = {
   analysis_post: (uid) => `/analysis/${uid}`,
@@ -160,7 +161,7 @@ export async function POST(request) {
   // above is already sufficient here.
 
   // The "Load more" lists are cached separately from the pages that use them.
-  if (types.length === 0 || types.includes('news_post')) revalidatePath('/api/news-items/[tag]', 'page');
+  if (types.length === 0 || types.includes('news_post')) NEWS_ITEM_PATHS.forEach((path) => revalidatePath(path));
   if (types.length === 0 || types.includes('careers_post')) revalidatePath('/api/job-items');
 
   return NextResponse.json({ revalidated: true, paths, warmed });

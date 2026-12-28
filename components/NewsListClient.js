@@ -14,18 +14,24 @@ export default function NewsListClient({ posts: firstPosts, total, moreUrl }) {
   const [posts, setPosts] = useState(firstPosts);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [complete, setComplete] = useState(firstPosts.length >= total);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const visiblePosts = posts.slice(0, visibleCount);
-  const hasMore = visibleCount < total;
+  const hasMore = visibleCount < (complete ? posts.length : total);
 
   async function loadMore() {
-    if (posts.length < total) {
+    if (!complete) {
       setLoading(true);
       setFailed(false);
       try {
         const response = await fetch(moreUrl);
         if (!response.ok) throw new Error(response.status);
-        setPosts(await response.json());
+        const all = await response.json();
+        // The list is cached separately from the page, so keep anything only
+        // the page has rather than letting it disappear.
+        const listed = new Set(all.map((post) => post.id));
+        setPosts([...firstPosts.filter((post) => !listed.has(post.id)), ...all].sort((a, b) => new Date(b.date) - new Date(a.date)));
+        setComplete(true);
       } catch {
         setFailed(true);
         setLoading(false);

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { NEWS_ITEM_PATHS } from '../../../../lib/tags';
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '../../../../lib/supabase/admin';
 import { applyApproval, hashToken } from '../../../../lib/tracker/approvals.mjs';
@@ -34,7 +35,7 @@ export async function POST(request) {
     const message = await applyApproval(store, row, now);
     if (row.target_type === 'company') revalidatePath('/tracker');
     revalidatePath('/news');
-    revalidatePath('/api/news-items/all');
+    NEWS_ITEM_PATHS.forEach((path) => revalidatePath(path));
     return back({ result: 'done', message });
   } catch (error) {
     console.error('tracker approval failed:', error?.message || error);

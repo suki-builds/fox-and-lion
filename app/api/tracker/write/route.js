@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { NEWS_ITEM_PATHS } from '../../../../lib/tags';
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '../../../../lib/supabase/admin';
 import { getNewsBySlug } from '../../../../lib/prismic';
@@ -40,6 +41,7 @@ async function handle(request) {
     if (slugs.length) {
       revalidatePath('/news');
       revalidatePath('/news/tag/[tag]', 'page');
+      NEWS_ITEM_PATHS.forEach((path) => revalidatePath(path));
       revalidatePath('/');
       for (const slug of slugs) revalidatePath(`/news/${slug}`);
     }

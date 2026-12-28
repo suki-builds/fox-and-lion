@@ -92,7 +92,7 @@ export default function JobsBoard({ jobs: firstJobs, total, companies, options }
   }, [jobs, company, roleType, country, workplaceType, sort]);
 
   const visible = waiting ? [] : filtered.slice(0, visibleCount);
-  const matching = filtering ? filtered.length : total;
+  const matching = complete || filtering ? filtered.length : total;
 
   function updateFilter(paramName) {
     return (event) => {
