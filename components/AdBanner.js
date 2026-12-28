@@ -5,8 +5,8 @@ const AD_DESTINATION_URL = 'https://maryleboneshipyards.com/';
 export default function AdBanner({ className }) {
   return (
     <div className={`ad-banner${className ? ` ${className}` : ''}`}>
-      <span className="ad-banner__label">Advertisement</span>
       <a
+        className="ad-banner__link"
         href={AD_DESTINATION_URL}
         target="_blank"
         // sponsored (not just nofollow) is Google's own recommended rel
@@ -25,6 +25,7 @@ export default function AdBanner({ className }) {
             className="ad-banner__img"
           />
         </picture>
+        <span className="ad-banner__tag" aria-hidden="true">AD</span>
       </a>
     </div>
   );

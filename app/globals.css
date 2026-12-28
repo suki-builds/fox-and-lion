@@ -79,13 +79,13 @@ a {
 /* Top and bottom space for every page other than the home page, kept as
    tight as the home page's own section gaps. */
 .container.page {
-  padding-top: 1.5rem;
+  padding-top: 0.6rem;
   padding-bottom: 1.5rem;
 }
 
 @media (max-width: 760px) {
   .container.page {
-    padding-top: 1rem;
+    padding-top: 0.5rem;
     padding-bottom: 1rem;
   }
 }
@@ -1473,7 +1473,7 @@ a {
   text-transform: uppercase;
   color: var(--color-text-muted);
   text-decoration: none;
-  margin: 1.25rem 0 1rem 0;
+  margin: 0.55rem 0 1rem 0;
 }
 
 @media (hover: hover) {
@@ -1640,6 +1640,21 @@ a {
 
 .media-caption--hero {
   margin: 0.85rem 0;
+}
+
+/* Side by side, the hero starts just under the advert rather than centring
+   the image against the taller text column. */
+@media (min-width: 761px) {
+  .hero > .hero__media,
+  .hero > .hero__figure {
+    align-self: start;
+    margin-top: 0.6rem;
+  }
+
+  .hero > .hero__copy {
+    justify-content: flex-start;
+    padding-top: 0.6rem;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2474,8 +2489,6 @@ a {
 .ad-banner {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
   max-width: 728px;
   /* Same small gap above and below - the hero underneath shouldn't touch
      the creative. */
@@ -2483,13 +2496,24 @@ a {
   padding: 0 1.5rem;
 }
 
-.ad-banner__label {
+.ad-banner__link {
+  position: relative;
+  display: block;
+}
+
+.ad-banner__tag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.15rem 0.3rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
   font-family: var(--label-stack);
-  font-size: 0.65rem;
+  font-size: 0.6rem;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  pointer-events: none;
 }
 
 .ad-banner__img {
