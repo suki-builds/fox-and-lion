@@ -1,6 +1,7 @@
-import { getInitialTrackerEvents, getTrackerFilterOptions } from '../../../lib/tracker';
+import { getDisplayRates, getInitialTrackerEvents, getMapCompanies, getTrackerFilterOptions } from '../../../lib/tracker';
 import { notFound } from 'next/navigation';
 import { trackerIsPublic } from '../../../lib/trackerPublic';
+import CompanyMap from '../../../components/CompanyMap';
 import TrackerTable from '../../../components/TrackerTable';
 import JsonLd from '../../../components/JsonLd';
 import { pageMetadata } from '../../../lib/seo';
@@ -19,7 +20,12 @@ export const metadata = pageMetadata({
 
 export default async function TrackerPage() {
   if (!trackerIsPublic()) notFound(); // hidden until shadow mode ends (lib/trackerPublic.js)
-  const [{ rows, total }, options] = await Promise.all([getInitialTrackerEvents(), getTrackerFilterOptions()]);
+  const [{ rows, total }, options, companies, rates] = await Promise.all([
+    getInitialTrackerEvents(),
+    getTrackerFilterOptions(),
+    getMapCompanies(),
+    getDisplayRates(),
+  ]);
 
   // Structured data for search engines (schema.org Dataset).
   const dataset = {
@@ -38,12 +44,9 @@ export default async function TrackerPage() {
       <JsonLd data={dataset} />
       <div className="jobs-board__header">
         <h1>Defence Tech Tracker</h1>
-        <p>
-          Funding rounds and deals across defence technology, from 2000 onwards. Amounts are shown in their
-          original currency.
-        </p>
       </div>
-      <TrackerTable initialRows={rows} initialTotal={total} options={options} />
+      <CompanyMap companies={companies} />
+      <TrackerTable rates={rates} initialRows={rows} initialTotal={total} options={options} />
     </div>
   );
 }

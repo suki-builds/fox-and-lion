@@ -7,14 +7,14 @@ import { pageMetadata } from '../../../../lib/seo';
 import { absoluteUrl } from '../../../../lib/siteUrl';
 import {
   countryName,
-  formatAmount,
   formatEventDate,
   getCompanyActivity,
   getCompanyBySlug,
+  getDisplayRates,
   subtypeLabel,
-  totalRaised,
   typeLabel,
 } from '../../../../lib/tracker';
+import { formatEventAmount, formatMoney, totalRaised } from '../../../../lib/money.mjs';
 
 export const revalidate = 3600;
 
@@ -36,28 +36,33 @@ export async function generateMetadata({ params }) {
   });
 }
 
-function EventList({ events, empty }) {
+function EventItem({ event, rates }) {
+  const amount = formatEventAmount(event, rates);
+  return (
+    <li>
+      <span className="company-page__date">{formatEventDate(event.event_date)}</span>
+      <span className="company-page__what">
+        {subtypeLabel(event.subtype) || typeLabel(event.type)}
+        {amount ? ` · ${amount}` : ''}
+      </span>
+      {(event.parties || []).length > 0 && (
+        <span className="company-page__parties">{event.parties.map((p) => p.name).join(', ')}</span>
+      )}
+      {event.source_url && (
+        <a href={event.source_url} target="_blank" rel="noopener noreferrer" className="company-page__source">
+          {event.source_title || 'Source'}
+        </a>
+      )}
+    </li>
+  );
+}
+
+function EventList({ events, empty, rates }) {
   if (events.length === 0) return <p className="company-page__empty">{empty}</p>;
   return (
     <ul className="company-page__list">
       {events.map((event) => (
-        <li key={event.id}>
-          <span className="company-page__date">{formatEventDate(event.event_date)}</span>
-          <span className="company-page__what">
-            {subtypeLabel(event.subtype) || typeLabel(event.type)}
-            {formatAmount(event.amount, event.currency, event.amount_is_ceiling)
-              ? ` · ${formatAmount(event.amount, event.currency, event.amount_is_ceiling)}`
-              : ''}
-          </span>
-          {(event.parties || []).length > 0 && (
-            <span className="company-page__parties">{event.parties.map((p) => p.name).join(', ')}</span>
-          )}
-          {event.source_url && (
-            <a href={event.source_url} target="_blank" rel="noopener noreferrer" className="company-page__source">
-              {event.source_title || 'Source'}
-            </a>
-          )}
-        </li>
+        <EventItem key={event.id} event={event} rates={rates} />
       ))}
     </ul>
   );
@@ -68,10 +73,18 @@ export default async function CompanyPage({ params }) {
   const company = await getCompanyBySlug(params.slug);
   if (!company) notFound();
 
-  const { events, sources, articles } = await getCompanyActivity(params.slug);
+  const [{ events, sources, articles }, rates] = await Promise.all([getCompanyActivity(params.slug), getDisplayRates()]);
   const funding = events.filter((e) => e.type === 'funding');
+  // Deals, Fox and Lion articles and other outlets' headlines form one News
+  // list, newest first. A deal's own source is not listed a second time.
   const deals = events.filter((e) => e.type === 'deal');
-  const total = totalRaised(events);
+  const dealSources = new Set(deals.map((e) => e.source_url).filter(Boolean));
+  const news = [
+    ...deals.map((event) => ({ key: event.id, date: event.event_date, event })),
+    ...articles.map((article) => ({ key: article.slug, date: article.published_at, article })),
+    ...sources.filter((source) => !dealSources.has(source.url)).map((source) => ({ key: source.url, date: source.published_at, source })),
+  ].sort((a, b) => String(b.date || '').slice(0, 10).localeCompare(String(a.date || '').slice(0, 10)));
+  const total = totalRaised(events, rates);
 
   const organization = {
     '@context': 'https://schema.org',
@@ -133,7 +146,7 @@ export default async function CompanyPage({ params }) {
             <dt>Total raised</dt>
             <dd>
               {total.approx ? 'approx. ' : ''}
-              {formatAmount(total.amount, total.currency)}
+              {formatMoney(total.amount, total.currency)}
             </dd>
           </div>
         )}
@@ -142,38 +155,38 @@ export default async function CompanyPage({ params }) {
       <div className="section-header">
         <h2 className="section-label">Funding</h2>
       </div>
-      <EventList events={funding} empty="No funding rounds recorded yet." />
-
-      <div className="section-header">
-        <h2 className="section-label">Deals</h2>
-      </div>
-      <EventList events={deals} empty="No deals recorded yet." />
+      <EventList events={funding} rates={rates} empty="No funding rounds recorded yet." />
 
       <div className="section-header">
         <h2 className="section-label">News</h2>
       </div>
-      {articles.length === 0 && sources.length === 0 ? (
+      {news.length === 0 ? (
         <p className="company-page__empty">No news recorded yet.</p>
       ) : (
         <ul className="company-page__list">
-          {articles.map((article) => (
-            <li key={article.slug}>
-              <span className="company-page__date">{formatEventDate(article.published_at)}</span>
-              <Link prefetch={false} href={`/news/${article.slug}`} className="company-page__what">
-                {article.title}
-              </Link>
-              <span className="company-page__parties">Fox and Lion</span>
-            </li>
-          ))}
-          {sources.map((source) => (
-            <li key={source.url}>
-              <span className="company-page__date">{formatEventDate(source.published_at)}</span>
-              <a href={source.url} target="_blank" rel="noopener noreferrer" className="company-page__what">
-                {source.title_en || source.url}
-              </a>
-              {source.outlet && <span className="company-page__parties">{source.outlet}</span>}
-            </li>
-          ))}
+          {news.map(({ key, date, event, article, source }) => {
+            if (event) return <EventItem key={key} event={event} rates={rates} />;
+            return (
+              <li key={key}>
+                <span className="company-page__date">{formatEventDate(date)}</span>
+                {article ? (
+                  <>
+                    <Link prefetch={false} href={`/news/${article.slug}`} className="company-page__what">
+                      {article.title}
+                    </Link>
+                    <span className="company-page__parties">Fox and Lion</span>
+                  </>
+                ) : (
+                  <>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="company-page__what">
+                      {source.title_en || source.url}
+                    </a>
+                    {source.outlet && <span className="company-page__parties">{source.outlet}</span>}
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
 

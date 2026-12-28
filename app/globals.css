@@ -3949,7 +3949,8 @@ a {
 .tracker-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 .tracker-table th {
@@ -3960,23 +3961,64 @@ a {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  padding: 0.6rem 0.75rem;
+  padding: 0.35rem 0.5rem;
   border-bottom: 1px solid var(--color-border-strong);
   white-space: nowrap;
 }
 
 .tracker-table td {
-  padding: 0.7rem 0.75rem;
+  padding: 0.3rem 0.5rem;
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text-body);
   vertical-align: top;
 }
 
 .tracker-table td a {
-  color: var(--color-text);
+  color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--color-border-strong);
   text-underline-offset: 3px;
+}
+
+.tracker-table__headline {
+  width: 48%;
+  min-width: 20rem;
+}
+
+/* On phones a narrower headline keeps the amount within reach. */
+@media (max-width: 640px) {
+  .tracker-table__headline {
+    min-width: 11rem;
+  }
+}
+
+.tracker-table__tight {
+  white-space: nowrap;
+}
+
+.tracker-table__tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0 0.3rem;
+  border: 1px solid transparent;
+  font-family: var(--label-stack);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tracker-table__tag--deal {
+  background: #6b6e76;
+  color: #fff;
+}
+
+.tracker-table__tag--funding {
+  background: #fff;
+  border-color: #bbb;
+  color: #111;
 }
 
 .tracker-table__num {
@@ -4061,3 +4103,23 @@ a {
 /* Automated tracker articles (components/TrackerArticle.js) */
 .tracker-article__updated { font-size: 0.9rem; font-style: italic; margin: 0.75rem 0; color: var(--color-text-muted, inherit); }
 .tracker-article__disclosure { font-size: 0.85rem; margin: 1.5rem 0; color: var(--color-text-muted, inherit); }
+
+/* Tracker: world map of company headquarters (components/CompanyMap.js) */
+.company-map { margin-bottom: 1.5rem; border-top: 1px solid rgba(128,128,128,.3); border-bottom: 1px solid rgba(128,128,128,.3); }
+.company-map summary { cursor: pointer; padding: .9rem 0; font-weight: 600; }
+.company-map__tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .5rem; font-size: .85rem; }
+.company-map__tools button { padding: .3rem .7rem; cursor: pointer; }
+.company-map__stage { position: relative; aspect-ratio: 2 / 1; margin-bottom: 1rem; overflow: hidden; background: #0d0f16; touch-action: none; cursor: grab; }
+.company-map__world { position: absolute; max-width: none; user-select: none; }
+.company-map__pin { position: absolute; width: 32px; height: 32px; padding: 0; transform: translate(-50%, -50%); border: 1px solid #fff; border-radius: 50%; background: #fff; cursor: pointer; }
+.company-map__pin img, .company-map__bubble img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: contain; background: #fff; }
+.company-map__initials { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #111; font-size: .7rem; font-weight: 700; }
+.company-map__count { position: absolute; top: -8px; right: -10px; min-width: 18px; padding: 0 4px; border-radius: 9px; background: #e08a3c; color: #111; font-size: .7rem; font-weight: 700; line-height: 18px; }
+.company-map__bubble { position: absolute; z-index: 2; width: min(260px, 90%); max-height: 70%; overflow-y: auto; transform: translate(-50%, 22px); padding: .75rem 2rem .75rem .75rem; border-radius: 10px; background: #fff; color: #111; cursor: auto; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.company-map__bubble--above { transform: translate(-50%, calc(-100% - 22px)); }
+.company-map__bubble ul { margin: 0; padding: 0; list-style: none; }
+.company-map__bubble li + li { margin-top: .75rem; }
+.company-map__bubble a { display: flex; gap: .5rem; align-items: center; color: inherit; }
+.company-map__bubble a img, .company-map__bubble a .company-map__initials { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid #ddd; }
+.company-map__bubble li > span { display: block; font-size: .85rem; color: #444; }
+.company-map__close { position: absolute; top: 4px; right: 8px; border: 0; background: none; color: #111; font-size: 1.3rem; cursor: pointer; }

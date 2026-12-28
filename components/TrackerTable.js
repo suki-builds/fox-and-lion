@@ -7,29 +7,28 @@ import {
   EVENT_COLUMNS,
   TRACKER_PAGE_SIZE,
   countryName,
-  formatAmount,
-  formatEventDate,
-  subtypeLabel,
-  typeLabel,
 } from '../lib/tracker';
+import { formatEventAmount } from '../lib/money.mjs';
+
+// The tag shown after each headline, also used by the type filter.
+const TAGS = { deal: 'Deal', funding: 'Investment' };
 
 // The searchable table. The first page is rendered on the server (so it is
 // in the HTML), and every later search, filter or "Load more" reads the
 // tracker_public_events view directly from the browser, so the page itself
 // stays static.
-export default function TrackerTable({ initialRows, initialTotal, options }) {
+export default function TrackerTable({ initialRows, initialTotal, options, rates }) {
   const [rows, setRows] = useState(initialRows);
   const [total, setTotal] = useState(initialTotal);
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('all');
-  const [sector, setSector] = useState('all');
   const [type, setType] = useState('all');
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   // What the table currently shows, so the effect below only fetches when
   // the search or a filter actually changed (not on first render, and not on
   // the extra effect run React makes in development).
-  const shownKey = useRef(JSON.stringify(['', 'all', 'all', 'all']));
+  const shownKey = useRef(JSON.stringify(['', 'all', 'all']));
   const requestId = useRef(0);
 
   async function fetchPage(offset) {
@@ -40,7 +39,6 @@ export default function TrackerTable({ initialRows, initialTotal, options }) {
       .order('event_date', { ascending: false, nullsFirst: false })
       .range(offset, offset + TRACKER_PAGE_SIZE - 1);
     if (country !== 'all') query = query.eq('country', country);
-    if (sector !== 'all') query = query.eq('sector', sector);
     if (type !== 'all') query = query.eq('type', type);
     // Lower-cased, with the characters that mean something in a PostgREST
     // filter removed, so a search for "Smith, Jones" or "(x)" is plain text.
@@ -51,7 +49,7 @@ export default function TrackerTable({ initialRows, initialTotal, options }) {
 
   // New search or filter: start again from the first page.
   useEffect(() => {
-    const key = JSON.stringify([search, country, sector, type]);
+    const key = JSON.stringify([search, country, type]);
     if (key === shownKey.current) return undefined;
     const id = ++requestId.current;
     const timer = setTimeout(async () => {
@@ -70,7 +68,7 @@ export default function TrackerTable({ initialRows, initialTotal, options }) {
     }, search ? 300 : 0);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, country, sector, type]);
+  }, [search, country, type]);
 
   async function loadMore() {
     const id = ++requestId.current;
@@ -110,20 +108,11 @@ export default function TrackerTable({ initialRows, initialTotal, options }) {
           </select>
         </div>
         <div className="jobs-board__filter">
-          <label htmlFor="tracker-sector">Sector</label>
-          <select id="tracker-sector" className="jobs-board__select" value={sector} onChange={(e) => setSector(e.target.value)}>
-            <option value="all">All sectors</option>
-            {options.sectors.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-        <div className="jobs-board__filter">
-          <label htmlFor="tracker-type">Event type</label>
+          <label htmlFor="tracker-type">Type</label>
           <select id="tracker-type" className="jobs-board__select" value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="all">All events</option>
+            <option value="all">Deals and investments</option>
             {options.types.map((t) => (
-              <option key={t} value={t}>{typeLabel(t) || t}</option>
+              <option key={t} value={t}>{TAGS[t] || t}</option>
             ))}
           </select>
         </div>
@@ -138,20 +127,31 @@ export default function TrackerTable({ initialRows, initialTotal, options }) {
         <table className="tracker-table">
           <thead>
             <tr>
-              <th>Date</th>
+              <th>Headline</th>
+              <th className="tracker-table__num">Amount</th>
               <th>Company</th>
               <th>Country</th>
-              <th>Sector</th>
-              <th>Event</th>
-              <th className="tracker-table__num">Amount</th>
-              <th>Investors / counterparties</th>
-              <th>Source</th>
+              <th>Date</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
               <tr key={row.id}>
-                <td>{formatEventDate(row.event_date)}</td>
+                {row.sanctioned ? (
+                  <td colSpan={2}><span className="tracker-table__flag">Sanctioned</span></td>
+                ) : (
+                  <>
+                    <td className="tracker-table__headline">
+                      {row.source_url ? (
+                        <a href={row.source_url} target="_blank" rel="noopener noreferrer">{row.headline || row.source_title || 'Source'}</a>
+                      ) : (
+                        row.headline || row.source_title
+                      )}
+                      {TAGS[row.type] && <span className={`tracker-table__tag tracker-table__tag--${row.type}`}>{TAGS[row.type]}</span>}
+                    </td>
+                    <td className="tracker-table__num">{formatEventAmount(row, rates)}</td>
+                  </>
+                )}
                 <td>
                   {row.company_slug ? (
                     <Link prefetch={false} href={`/companies/${row.company_slug}`}>{row.company_name}</Link>
@@ -159,27 +159,9 @@ export default function TrackerTable({ initialRows, initialTotal, options }) {
                     row.company_name
                   )}
                 </td>
-                <td>{countryName(row.country)}</td>
-                {row.sanctioned ? (
-                  <td colSpan={5}><span className="tracker-table__flag">Sanctioned</span></td>
-                ) : (
-                  <>
-                    <td>{row.sector}</td>
-                    <td>
-                      {typeLabel(row.type)}
-                      {row.subtype ? ` · ${subtypeLabel(row.subtype)}` : ''}
-                    </td>
-                    <td className="tracker-table__num">{formatAmount(row.amount, row.currency, row.amount_is_ceiling)}</td>
-                    <td>{(row.parties || []).map((p) => p.name).join(', ')}</td>
-                    <td>
-                      {row.source_url ? (
-                        <a href={row.source_url} target="_blank" rel="noopener noreferrer">
-                          {row.source_title || 'Source'}
-                        </a>
-                      ) : null}
-                    </td>
-                  </>
-                )}
+                <td className="tracker-table__tight">{countryName(row.country)}</td>
+                {/* Stored as YYYY-MM-DD; sanctioned rows have no date. */}
+                <td className="tracker-table__tight">{row.event_date?.slice(0, 10)}</td>
               </tr>
             ))}
           </tbody>

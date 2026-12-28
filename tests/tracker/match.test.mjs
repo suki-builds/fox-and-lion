@@ -271,3 +271,29 @@ test('the group can arrive after its branch, and a group with no known parent is
   const r = await run(st2);
   assert.equal(r.needsReview, 1); assert.match(st2.s.reviews[sid], /variant of existing company/);   // different companies still go to a person
 });
+
+test('a new event keeps the short headline, and an older one without it picks one up', async () => {
+  const st = memoryStore({ sanctions: sanctionsLoaded });
+  const report = { company: { name: 'Helsing', country: 'DE' }, event_date: '2026-12-09', headline_en: 'h' };
+  add(st, report);
+  await run(st);
+  assert.equal(st.s.events[0].headline, null);
+  add(st, { ...report, short_headline: 'Series A funding round' });
+  await run(st);
+  assert.equal(st.s.events[0].headline, 'Series A funding round');
+  add(st, { ...report, short_headline: 'A different wording' });
+  await run(st);
+  assert.equal(st.s.events.length, 1);
+  assert.equal(st.s.events[0].headline, 'Series A funding round'); // the first one stays
+});
+
+test('a later report about a rejected name stays off the tracker', async () => {
+  const st = memoryStore({ sanctions: sanctionsLoaded });
+  add(st, { company: { name: 'National Armaments', country: 'US' }, event_date: '2026-10-01', headline_en: 'a' });
+  await run(st);
+  st.s.companies[0].status = 'rejected';
+  add(st, { company: { name: 'National Armaments', country: 'US' }, event_date: '2026-12-09', headline_en: 'b' });
+  await run(st);
+  assert.equal(st.s.events.length, 2);
+  assert.equal(st.s.events[1].visibility, 'hidden');
+});

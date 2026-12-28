@@ -1,0 +1,1498 @@
+{
+ "2000": {
+  "hq_lat": 42.7,
+  "hq_lng": 23.3,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Military footwear"
+ },
+ "sia-brasa-defence-systems": {
+  "hq_lat": 56.95,
+  "hq_lng": 24.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Combat uniforms"
+ },
+ "as-atea": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "IT software and licences"
+ },
+ "ina-industrija-nafte-d-d-zagreb": {
+  "hq_lat": 45.81,
+  "hq_lng": 15.98,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Fuels"
+ },
+ "bae-systems": {
+  "hq_lat": 51.2733,
+  "hq_lng": -0.7667,
+  "hq_city": "Farnborough",
+  "product_category": "Aircraft, ships, vehicles and munitions",
+  "logo_url": "/tracker-logos/bae-systems.png"
+ },
+ "ou-gocraft": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Vehicle maintenance"
+ },
+ "security-software-ou": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Decryption hardware"
+ },
+ "forcepol": {
+  "hq_lat": 52.2298,
+  "hq_lng": 21.0118,
+  "hq_city": "Warsaw",
+  "logo_url": "/tracker-logos/forcepol.png",
+  "product_category": "Ruggedised electronics"
+ },
+ "overall-eesti": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cameras and video equipment"
+ },
+ "casco-antiguo-comercial": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Diving equipment"
+ },
+ "sofema-sociedade-de-ferramentas-e-maquinas-lda": {
+  "hq_lat": 38.72,
+  "hq_lng": -9.14,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Fuel tanks"
+ },
+ "daimler-truck-and-bus-slovakia-s-r-o": {
+  "hq_lat": 48.15,
+  "hq_lng": 17.11,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Buses"
+ },
+ "your-system-spol-s-r-o": {
+  "hq_lat": 49.6583,
+  "hq_lng": 13.8178,
+  "hq_city": "Praha",
+  "product_category": "Computer equipment"
+ },
+ "fr-thales-suisse": {
+  "hq_lat": 46.95,
+  "hq_lng": 7.45,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Battery chargers for radios"
+ },
+ "mtu-aero-engines": {
+  "hq_lat": 48.213,
+  "hq_lng": 11.4778,
+  "hq_city": "Munich",
+  "logo_url": "/tracker-logos/mtu-aero-engines.png",
+  "product_category": "Aircraft engines"
+ },
+ "sabiedriba-ar-ierobezotu-atbildibu-tcon": {
+  "hq_lat": 56.95,
+  "hq_lng": 24.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radio link maintenance"
+ },
+ "sabiedriba-ar-ierobezotu-atbildibu-belss": {
+  "hq_lat": 56.95,
+  "hq_lng": 24.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Vehicle access ramps"
+ },
+ "reka-kaapeli": {
+  "hq_lat": 60.6306,
+  "hq_lng": 24.8597,
+  "hq_city": "Hyvinkää",
+  "product_category": "Underwater cables"
+ },
+ "rts-rochem-technical-services": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Shipboard water systems"
+ },
+ "gordic-spol-s-r-o": {
+  "hq_lat": 50.08,
+  "hq_lng": 14.44,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Software"
+ },
+ "santierul-naval-constanta-s-a": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ship repair"
+ },
+ "rartel": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Satellite communications"
+ },
+ "interspiro": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Diving equipment"
+ },
+ "navtron": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ship navigation systems"
+ },
+ "nsslglobal": {
+  "product_category": "Satellite communications"
+ },
+ "qinetiq": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/qinetiq.png",
+  "product_category": "Testing and training services"
+ },
+ "sanlab-ou": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radio chargers"
+ },
+ "pro-patria-electronics-mernoki-fejleszto-es-szolgaltato-korlatolt-felelossegu-tarsasag": {
+  "hq_lat": 47.5,
+  "hq_lng": 19.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Reconnaissance equipment maintenance"
+ },
+ "sunlight-group-energy-storage-systems": {
+  "product_category": "Batteries"
+ },
+ "veteranus-pl": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Weapon sights"
+ },
+ "pro-optica": {
+  "hq_lat": 44.4134,
+  "hq_lng": 26.0978,
+  "hq_city": "Bucharest",
+  "product_category": "Optical and navigation systems"
+ },
+ "motorola-solutions-romania": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radio terminals"
+ },
+ "onedrone-sodobne-tehnologije-d-o-o": {
+  "hq_lat": 46.06,
+  "hq_lng": 14.5,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Electronic protection systems"
+ },
+ "ibm-deutschland": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "IT services"
+ },
+ "brp-finland": {
+  "hq_lat": 60.17,
+  "hq_lng": 24.94,
+  "hq_city": "Exact location not yet found",
+  "product_category": "All-terrain vehicles"
+ },
+ "rxtx": {
+  "hq_lat": 42.7,
+  "hq_lng": 23.3,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence technology"
+ },
+ "falken-sau": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Signal flares and pyrotechnics"
+ },
+ "livedrop": {
+  "hq_lat": 52.37,
+  "hq_lng": 4.9,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Secure defence technology"
+ },
+ "overland-ai": {
+  "logo_url": "/tracker-logos/overland-ai.png",
+  "product_category": "Autonomous ground vehicles"
+ },
+ "boeing": {
+  "hq_lat": 47.605,
+  "hq_lng": -122.33,
+  "hq_city": "Seattle",
+  "product_category": "Aircraft and space systems",
+  "logo_url": "/tracker-logos/boeing.png"
+ },
+ "arondite": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/arondite.png",
+  "product_category": "Defence AI software"
+ },
+ "company": {
+  "hq_lat": 42.7,
+  "hq_lng": 23.3,
+  "hq_city": "Exact location not yet found",
+  "product_category": "CBRN protection equipment"
+ },
+ "rheinmetall-man-military-vehicles": {
+  "hq_lat": 48.2083,
+  "hq_lng": 16.3725,
+  "hq_city": "Vienna",
+  "logo_url": "/tracker-logos/rheinmetall-man-military-vehicles.png",
+  "product_category": "Military trucks"
+ },
+ "covenant": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Missiles"
+ },
+ "ray-systems": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Underwater autonomy"
+ },
+ "auterion": {
+  "hq_lat": 46.95,
+  "hq_lng": 7.45,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drone software",
+  "logo_url": "/tracker-logos/auterion.png"
+ },
+ "gauzon-iberica-s-l-u": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/gauzon-iberica-s-l-u.png",
+  "product_category": "Naval spare parts"
+ },
+ "amca": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/amca.png",
+  "product_category": "Military parts manufacturing"
+ },
+ "ultra-electronics-maritime-systems": {
+  "hq_lat": 44.6527,
+  "hq_lng": -63.5397,
+  "hq_city": "Dartmouth",
+  "logo_url": "/tracker-logos/ultra-electronics-maritime-systems.png",
+  "product_category": "Sonar systems"
+ },
+ "indra-sistemas-de-comunicaciones-seguras-slu": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Secure communications"
+ },
+ "it-com": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/it-com.png",
+  "product_category": "Pilot and airfield equipment"
+ },
+ "dominion-dynamics": {
+  "hq_lat": 45.3001,
+  "hq_lng": -75.9161,
+  "hq_city": "Kanata",
+  "logo_url": "/tracker-logos/dominion-dynamics.png",
+  "product_category": "Arctic sensing and autonomy"
+ },
+ "asseco-data-systems-s-a": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cybersecurity and IT training"
+ },
+ "mind2shake": {
+  "logo_url": "/tracker-logos/mind2shake.png",
+  "product_category": "Strategy and engineering studies"
+ },
+ "patria-aviation": {
+  "hq_lat": 60.17,
+  "hq_lng": 24.94,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Helicopter sensors and support"
+ },
+ "dirks-defence": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Armoured vehicle production"
+ },
+ "accelapps-s-r-o": {
+  "hq_lat": 50.08,
+  "hq_lng": 14.44,
+  "hq_city": "Exact location not yet found",
+  "product_category": "IT services"
+ },
+ "allies": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Communications systems integration"
+ },
+ "hidromek-maquinaria-de-construccion-espana": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Construction vehicles"
+ },
+ "tatra-defence-systems-s-r-o": {
+  "hq_lat": 50.0875,
+  "hq_lng": 14.4214,
+  "hq_city": "Prague",
+  "logo_url": "/tracker-logos/tatra-defence-systems-s-r-o.png",
+  "product_category": "Truck repair and support"
+ },
+ "inzpire": {
+  "product_category": "Simulator support and training"
+ },
+ "daimler-truck": {
+  "hq_lat": 48.7069,
+  "hq_lng": 9.1436,
+  "hq_city": "Leinfelden-Echterdingen",
+  "product_category": "Military trucks",
+  "logo_url": "/tracker-logos/daimler-truck.png"
+ },
+ "webo-maribor-dekontaminacija-proizvodi-in-oprema-d-o-o": {
+  "hq_lat": 46.06,
+  "hq_lng": 14.5,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Firefighting vehicles"
+ },
+ "trafford-it-sp-k": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cyber threat intelligence software"
+ },
+ "deloitte-conseil": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Management consultancy"
+ },
+ "firecat-group-pametne-resitve-za-oblacila-d-o-o": {
+  "hq_lat": 46.06,
+  "hq_lng": 14.5,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Military clothing"
+ },
+ "sopra-steria": {
+  "hq_lat": 45.9197,
+  "hq_lng": 6.1439,
+  "hq_city": "Annecy-le-Vieux",
+  "logo_url": "/tracker-logos/sopra-steria.png",
+  "product_category": "Consultancy and digital services"
+ },
+ "hectronic-polska": {
+  "hq_lat": 50.7965,
+  "hq_lng": 19.1241,
+  "hq_city": "Częstochowa",
+  "product_category": "Fuel management equipment"
+ },
+ "tworx-b-v": {
+  "hq_lat": 51.1673,
+  "hq_lng": 4.3951,
+  "hq_city": "Wilrijk",
+  "logo_url": "/tracker-logos/tworx-b-v.png",
+  "product_category": "Micro drones"
+ },
+ "jet-engineering": {
+  "hq_lat": 40.6407,
+  "hq_lng": 22.9349,
+  "hq_city": "Θεσσαλονίκη",
+  "logo_url": "/tracker-logos/jet-engineering.png",
+  "product_category": "Aviation fuel refuellers"
+ },
+ "precision-technic-defense-a-s": {
+  "hq_lat": 56.9723,
+  "hq_lng": 9.8481,
+  "hq_city": "Svenstrup",
+  "logo_url": "/tracker-logos/precision-technic-defense-a-s.png",
+  "product_category": "Transport bags"
+ },
+ "anduril": {
+  "hq_lat": 37,
+  "hq_lng": -120,
+  "hq_city": "California",
+  "product_category": "Autonomous systems",
+  "logo_url": "/tracker-logos/anduril.png"
+ },
+ "elbit-systems": {
+  "hq_lat": 32.8,
+  "hq_lng": 34.9833,
+  "hq_city": "Haifa",
+  "product_category": "Defence electronics and weapons",
+  "logo_url": "/tracker-logos/elbit-systems.png"
+ },
+ "mbda": {
+  "hq_lat": 48.7833,
+  "hq_lng": 2.2636,
+  "hq_city": "Le Plessis-Robinson",
+  "logo_url": "/tracker-logos/mbda.png",
+  "product_category": "Missiles"
+ },
+ "saab": {
+  "hq_lat": 59.33,
+  "hq_lng": 18.07,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/saab.png",
+  "product_category": "Fighter jets, sensors and weapons"
+ },
+ "leidos": {
+  "hq_lat": 38.9224,
+  "hq_lng": -77.2335,
+  "hq_city": "McLean",
+  "logo_url": "/tracker-logos/leidos.png",
+  "product_category": "Sensors and defence technology services"
+ },
+ "knds-deutschland": {
+  "hq_lat": 48.1946,
+  "hq_lng": 11.471,
+  "hq_city": "Munich",
+  "logo_url": "/tracker-logos/knds-deutschland.png",
+  "product_category": "Tanks and artillery"
+ },
+ "kongsberg": {
+  "hq_lat": 59.91,
+  "hq_lng": 10.75,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/kongsberg.png",
+  "product_category": "Missiles and defence systems"
+ },
+ "lockheed-martin": {
+  "hq_lat": 39.0292,
+  "hq_lng": -77.1355,
+  "hq_city": "Bethesda",
+  "logo_url": "/tracker-logos/lockheed-martin.png",
+  "product_category": "Aircraft, missiles and space systems"
+ },
+ "general-atomics": {
+  "hq_lat": 32.8936,
+  "hq_lng": -117.2344,
+  "hq_city": "San Diego",
+  "product_category": "Uncrewed aircraft",
+  "logo_url": "/tracker-logos/general-atomics.png"
+ },
+ "swarmly": {
+  "hq_lat": 35.17,
+  "hq_lng": 33.36,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drones"
+ },
+ "morpheus-logistik": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence logistics"
+ },
+ "rolls-royce-submarines": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Submarine nuclear reactors"
+ },
+ "pramacom-prague-spol-s-r-o": {
+  "hq_lat": 49.6583,
+  "hq_lng": 13.8178,
+  "hq_city": "Praha",
+  "logo_url": "/tracker-logos/pramacom-prague-spol-s-r-o.png",
+  "product_category": "Military radio equipment"
+ },
+ "ag3-labs": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Training drones"
+ },
+ "macro-system": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/macro-system.png",
+  "product_category": "Ground drones"
+ },
+ "collins-aerospace": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Avionics and navigation systems"
+ },
+ "heaviside-industries": {
+  "hq_lat": 30.2672,
+  "hq_lng": -97.7431,
+  "hq_city": "Austin",
+  "logo_url": "/tracker-logos/heaviside-industries.png",
+  "product_category": "Attack drones"
+ },
+ "casli-s-a-u": {
+  "hq_lat": 40.4165,
+  "hq_lng": -3.7026,
+  "hq_city": "Madrid",
+  "logo_url": "/tracker-logos/casli-s-a-u.png",
+  "product_category": "Field generators"
+ },
+ "meditronik-d-o-o": {
+  "hq_lat": 45.8144,
+  "hq_lng": 15.978,
+  "hq_city": "Zagreb",
+  "logo_url": "/tracker-logos/meditronik-d-o-o.png",
+  "product_category": "Sensors and surveillance"
+ },
+ "belma": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Mines and munitions"
+ },
+ "hermeus": {
+  "hq_lat": 33.9164,
+  "hq_lng": -118.3526,
+  "hq_city": "Hawthorne",
+  "product_category": "High-speed aircraft"
+ },
+ "oshkosh-defense": {
+  "hq_lat": 44.0247,
+  "hq_lng": -88.5426,
+  "hq_city": "Oshkosh",
+  "logo_url": "/tracker-logos/oshkosh-defense.png",
+  "product_category": "Military vehicles"
+ },
+ "comlog": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Air defence interceptors"
+ },
+ "antares": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Nuclear microreactors"
+ },
+ "aeon": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Uncrewed boats"
+ },
+ "imsar": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/imsar.png",
+  "product_category": "Radar"
+ },
+ "fn-herstal": {
+  "hq_lat": 50.6739,
+  "hq_lng": 5.635,
+  "hq_city": "Herstal",
+  "product_category": "Small arms",
+  "logo_url": "/tracker-logos/fn-herstal.png"
+ },
+ "hoffman-engineering": {
+  "hq_lat": 41.0534,
+  "hq_lng": -73.5387,
+  "hq_city": "Stamford",
+  "logo_url": "/tracker-logos/hoffman-engineering.png",
+  "product_category": "Aircraft lighting"
+ },
+ "d-fend-solutions": {
+  "product_category": "Counter-drone systems"
+ },
+ "western-shiprepair": {
+  "product_category": "Ship refit"
+ },
+ "navantia": {
+  "hq_lat": 40.4169,
+  "hq_lng": -3.7033,
+  "hq_city": "Madrid",
+  "logo_url": "/tracker-logos/navantia.png",
+  "product_category": "Warships"
+ },
+ "thales-uk": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence electronics"
+ },
+ "radiotechnika-marketing": {
+  "hq_lat": 51.0462,
+  "hq_lng": 16.8821,
+  "hq_city": "Wrocław",
+  "logo_url": "/tracker-logos/radiotechnika-marketing.png",
+  "product_category": "Fibre optic connectors"
+ },
+ "ls-innoventa": {
+  "hq_lat": 50.965,
+  "hq_lng": 5.5008,
+  "hq_city": "Genk",
+  "logo_url": "/tracker-logos/ls-innoventa.png",
+  "product_category": "Military working dog equipment"
+ },
+ "heinrich-karstens": {
+  "hq_lat": 54.3213,
+  "hq_lng": 10.1349,
+  "hq_city": "Kiel",
+  "logo_url": "/tracker-logos/heinrich-karstens.png",
+  "product_category": "Construction"
+ },
+ "zeppelin-baumaschinen": {
+  "hq_lat": 48.25,
+  "hq_lng": 11.65,
+  "hq_city": "Garching bei München",
+  "logo_url": "/tracker-logos/zeppelin-baumaschinen.png",
+  "product_category": "Construction machinery"
+ },
+ "rheinmetall-electronics": {
+  "hq_lat": 53.0758,
+  "hq_lng": 8.8072,
+  "hq_city": "Bremen",
+  "product_category": "Military software and simulation"
+ },
+ "leonardo": {
+  "hq_lat": 41.9205,
+  "hq_lng": 12.4692,
+  "hq_city": "Rome",
+  "logo_url": "/tracker-logos/leonardo.png",
+  "product_category": "Aircraft, helicopters and electronics"
+ },
+ "ims-invest-s-r-o": {
+  "hq_lat": 49.8065,
+  "hq_lng": 13.8564,
+  "hq_city": "Komárov",
+  "product_category": "Drone parts and consumables"
+ },
+ "raytheon": {
+  "hq_lat": 42.4056,
+  "hq_lng": -71.2828,
+  "hq_city": "Waltham",
+  "logo_url": "/tracker-logos/raytheon.png",
+  "product_category": "Missiles and radar"
+ },
+ "metallwerk-elisenhutte": {
+  "hq_lat": 50.3145,
+  "hq_lng": 7.8003,
+  "hq_city": "Nassau",
+  "product_category": "Small arms ammunition"
+ },
+ "kier-construction": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Construction"
+ },
+ "sabiedriba-ar-ierobezotu-atbildibu-sentios": {
+  "hq_lat": 56.946,
+  "hq_lng": 24.1059,
+  "hq_city": "Riga",
+  "logo_url": "/tracker-logos/sabiedriba-ar-ierobezotu-atbildibu-sentios.png",
+  "product_category": "Weapon mounts and tripods"
+ },
+ "lufthansa-technik": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/lufthansa-technik.png",
+  "product_category": "Aircraft maintenance and modification"
+ },
+ "one-au": {
+  "product_category": "Laser and microwave weapons"
+ },
+ "krateosky": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drones"
+ },
+ "saronic": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Autonomous vessels"
+ },
+ "gentex": {
+  "hq_lat": 42.8124,
+  "hq_lng": -86.0288,
+  "hq_city": "Zeeland",
+  "product_category": "Helmets and protective equipment",
+  "logo_url": "/tracker-logos/gentex.png"
+ },
+ "diehl-defence": {
+  "hq_lat": 47.7667,
+  "hq_lng": 9.165,
+  "hq_city": "Überlingen",
+  "product_category": "Air defence and missiles",
+  "logo_url": "/tracker-logos/diehl-defence.png"
+ },
+ "ixodron": {
+  "hq_lat": 45.3833,
+  "hq_lng": 27.05,
+  "hq_city": "Râmnicu Sărat",
+  "logo_url": "/tracker-logos/ixodron.png",
+  "product_category": "Network security equipment"
+ },
+ "mildat": {
+  "hq_lat": 52.2298,
+  "hq_lng": 21.0118,
+  "hq_city": "Warsaw",
+  "logo_url": "/tracker-logos/mildat.png",
+  "product_category": "Training ammunition"
+ },
+ "eaft-emder-anlagen-und-fahrzeugtechnik": {
+  "hq_lat": 53.3659,
+  "hq_lng": 7.2085,
+  "hq_city": "Emden",
+  "product_category": "Tanker vehicle maintenance"
+ },
+ "gold-quality": {
+  "hq_lat": 52.2298,
+  "hq_lng": 21.0118,
+  "hq_city": "Warsaw",
+  "logo_url": "/tracker-logos/gold-quality.png",
+  "product_category": "IT hardware and software"
+ },
+ "rohr-spezialfahrzeug": {
+  "hq_lat": 48.8813,
+  "hq_lng": 12.5739,
+  "hq_city": "Straubing",
+  "logo_url": "/tracker-logos/rohr-spezialfahrzeug.png",
+  "product_category": "Tanker vehicles"
+ },
+ "gestair-maintenance": {
+  "hq_lat": 40.5475,
+  "hq_lng": -3.642,
+  "hq_city": "Alcobendas",
+  "logo_url": "/tracker-logos/gestair-maintenance.png",
+  "product_category": "Aircraft maintenance"
+ },
+ "bae-systems-onearc-czechia-k-s": {
+  "hq_lat": 49.6583,
+  "hq_lng": 13.8178,
+  "hq_city": "Praha",
+  "logo_url": "/tracker-logos/bae-systems-onearc-czechia-k-s.png",
+  "product_category": "Training and simulation software"
+ },
+ "lindner-und-fischer-service": {
+  "hq_lat": 52.6328,
+  "hq_lng": 13.7344,
+  "hq_city": "Werneuchen",
+  "product_category": "Tanker vehicles"
+ },
+ "rws": {
+  "hq_lat": 49.4759,
+  "hq_lng": 10.9886,
+  "hq_city": "Fürth",
+  "product_category": "Small arms ammunition"
+ },
+ "vogtmann-herold": {
+  "hq_lat": 50.4336,
+  "hq_lng": 7.4706,
+  "hq_city": "Neuwied",
+  "product_category": "Vehicle burner systems"
+ },
+ "thb-group-s-r-o": {
+  "hq_lat": 48.15,
+  "hq_lng": 17.11,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Tailoring and clothing"
+ },
+ "diondo": {
+  "hq_lat": 51.3989,
+  "hq_lng": 7.1856,
+  "hq_city": "Hattingen",
+  "logo_url": "/tracker-logos/diondo.png",
+  "product_category": "X-ray inspection systems"
+ },
+ "bae-systems-hagglunds": {
+  "hq_lat": 63.2909,
+  "hq_lng": 18.7153,
+  "hq_city": "Örnsköldsvik",
+  "product_category": "Armoured vehicles"
+ },
+ "thales-avs-france": {
+  "hq_lat": 44.8425,
+  "hq_lng": -0.645,
+  "hq_city": "Mérignac",
+  "logo_url": "/tracker-logos/thales-avs-france.png",
+  "product_category": "Avionics and navigation"
+ },
+ "teuvan-keitintehdas": {
+  "hq_lat": 62.4819,
+  "hq_lng": 21.7416,
+  "hq_city": "Teuva",
+  "product_category": "Field cookers"
+ },
+ "czechoslovak-group-polska": {
+  "hq_lat": 52.2298,
+  "hq_lng": 21.0118,
+  "hq_city": "Warsaw",
+  "logo_url": "/tracker-logos/czechoslovak-group-polska.png",
+  "product_category": "Ammunition"
+ },
+ "kst-moschkau": {
+  "hq_lat": 50.747,
+  "hq_lng": 6.4907,
+  "hq_city": "Kreuzau",
+  "logo_url": "/tracker-logos/kst-moschkau.png",
+  "product_category": "Audio-visual equipment"
+ },
+ "griffin-group-s-a-defence-sp-k": {
+  "hq_lat": 52.2298,
+  "hq_lng": 21.0118,
+  "hq_city": "Warsaw",
+  "logo_url": "/tracker-logos/griffin-group-s-a-defence-sp-k.png",
+  "product_category": "Weapon sights"
+ },
+ "msm-export-s-r-o": {
+  "hq_lat": 50.08,
+  "hq_lng": 14.44,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ammunition"
+ },
+ "chantiers-de-l-atlantique": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Shipbuilding and ship maintenance"
+ },
+ "miwo-military": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/miwo-military.png",
+  "product_category": "Tactical clothing and vests"
+ },
+ "sbi-tac-pro": {
+  "logo_url": "/tracker-logos/sbi-tac-pro.png",
+  "product_category": "Soldier equipment"
+ },
+ "certsign": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/certsign.png",
+  "product_category": "Smart cards and digital security"
+ },
+ "skywater-technology": {
+  "hq_lat": 44.8466,
+  "hq_lng": -93.2356,
+  "hq_city": "Bloomington",
+  "logo_url": "/tracker-logos/skywater-technology.png",
+  "product_category": "Semiconductors"
+ },
+ "smart-shooter": {
+  "hq_lat": 32.7415,
+  "hq_lng": 35.0772,
+  "hq_city": "Yagur",
+  "logo_url": "/tracker-logos/smart-shooter.png",
+  "product_category": "Fire control systems"
+ },
+ "general-dynamics-european-land-systems": {
+  "hq_lat": 40.4169,
+  "hq_lng": -3.7033,
+  "hq_city": "Madrid",
+  "product_category": "Armoured vehicles and bridging"
+ },
+ "carl-zeiss-s-p-a-con-socio-unico": {
+  "hq_lat": 41.9,
+  "hq_lng": 12.5,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Microscopy and forensic instruments"
+ },
+ "american-rheinmetall": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Infantry munitions"
+ },
+ "sempulse": {
+  "logo_url": "/tracker-logos/sempulse.png",
+  "product_category": "Battlefield medical sensors"
+ },
+ "uforce": {
+  "hq_lat": 50.45,
+  "hq_lng": 30.52,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/uforce.png",
+  "product_category": "Uncrewed air, sea and ground systems"
+ },
+ "gm-defense": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence vehicles and missile parts"
+ },
+ "zodiac-hurricane-technologies": {
+  "product_category": "Rescue boats"
+ },
+ "viking-life-saving-equipment-a-s": {
+  "hq_lat": 55.4708,
+  "hq_lng": 8.4514,
+  "hq_city": "Esbjerg",
+  "product_category": "Life-saving equipment and boat seats"
+ },
+ "bae-systems-bofors": {
+  "hq_lat": 59.33,
+  "hq_lng": 18.07,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Naval guns and artillery"
+ },
+ "airbility": {
+  "hq_lat": 36.81,
+  "hq_lng": 127.1475,
+  "hq_city": "Cheonan",
+  "product_category": "Counter-drone interceptors",
+  "logo_url": "/tracker-logos/airbility.png"
+ },
+ "cibicom-a-s": {
+  "hq_lat": 55.68,
+  "hq_lng": 12.57,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drone identification and radio networks"
+ },
+ "google-public-sector": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cloud computing"
+ },
+ "dzyne-technologies": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Counter-drone and uncrewed systems",
+  "logo_url": "/tracker-logos/dzyne-technologies.png"
+ },
+ "acuntia-s-a-u": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Communications networks"
+ },
+ "fincantieri": {
+  "hq_lat": 41.9,
+  "hq_lng": 12.5,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/fincantieri.png",
+  "product_category": "Warships"
+ },
+ "sablefell": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cyber defence AI"
+ },
+ "ceia": {
+  "hq_lat": 41.9,
+  "hq_lng": 12.5,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/ceia.png",
+  "product_category": "Metal and threat detectors"
+ },
+ "stark": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drones and electronic warfare"
+ },
+ "cime-s-r-o": {
+  "hq_lat": 50.08,
+  "hq_lng": 14.44,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Wheeled loaders"
+ },
+ "hecto-drone": {
+  "product_category": "Lifting drones"
+ },
+ "praga-export-s-r-o": {
+  "hq_lat": 50.0875,
+  "hq_lng": 14.4214,
+  "hq_city": "Prague",
+  "product_category": "Military vehicle spare parts"
+ },
+ "ford-motor": {
+  "hq_lat": 42.3148,
+  "hq_lng": -83.2102,
+  "hq_city": "Dearborn",
+  "product_category": "Vehicles",
+  "logo_url": "/tracker-logos/ford-motor.png"
+ },
+ "company-3": {
+  "hq_lat": 42.7,
+  "hq_lng": 23.3,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radar antenna systems"
+ },
+ "volkswagen-group-uk": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Vehicles"
+ },
+ "nissan-motor-gb": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Vehicles"
+ },
+ "bouygues-batiment-idf": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Construction"
+ },
+ "ge-energy-power-conversion-uk": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Marine power systems"
+ },
+ "company-2": {
+  "hq_lat": 42.7,
+  "hq_lng": 23.3,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radar antenna systems"
+ },
+ "siemens-healthcare-diagnostics": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Medical scanners"
+ },
+ "scott-aerospace": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Maritime support services"
+ },
+ "chengdu-aircraft": {
+  "hq_lat": 30.6944,
+  "hq_lng": 103.9471,
+  "hq_city": "Chengdu",
+  "product_category": "Combat aircraft"
+ },
+ "company-5": {
+  "hq_lat": 37.57,
+  "hq_lng": 126.98,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence AI"
+ },
+ "pit-radwar": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radar"
+ },
+ "lig-d-and-a": {
+  "hq_lat": 37.57,
+  "hq_lng": 126.98,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radar and missiles"
+ },
+ "fadea": {
+  "hq_lat": -31.4432,
+  "hq_lng": -64.2725,
+  "hq_city": "Córdoba",
+  "product_category": "Aircraft manufacture and maintenance",
+  "logo_url": "/tracker-logos/fadea.png"
+ },
+ "korean-air": {
+  "hq_lat": 37.5538,
+  "hq_lng": 126.7942,
+  "hq_city": "Gonghang-dong",
+  "logo_url": "/tracker-logos/korean-air.png",
+  "product_category": "Aircraft upgrades"
+ },
+ "leonardo-helicopter-u-s": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Helicopters"
+ },
+ "intermarine": {
+  "hq_lat": 44.1136,
+  "hq_lng": 9.96,
+  "hq_city": "Sarzana",
+  "logo_url": "/tracker-logos/intermarine.png",
+  "product_category": "Naval vessels"
+ },
+ "basler-and-hofmann": {
+  "hq_lat": 47.3744,
+  "hq_lng": 8.5411,
+  "hq_city": "Zurich",
+  "product_category": "Engineering consultancy",
+  "logo_url": "/tracker-logos/basler-and-hofmann.png"
+ },
+ "hyundai-rotem": {
+  "hq_lat": 37.3447,
+  "hq_lng": 126.9683,
+  "hq_city": "Uiwang",
+  "logo_url": "/tracker-logos/hyundai-rotem.png",
+  "product_category": "Tanks and armoured vehicles"
+ },
+ "target-tecnologia-s-a": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Gas detection equipment"
+ },
+ "rheinmetall-man-military-vehicles-osterreich-gesmbh": {
+  "hq_lat": 48.2,
+  "hq_lng": 16.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Military trucks"
+ },
+ "renk": {
+  "hq_lat": 48.3525,
+  "hq_lng": 10.8834,
+  "hq_city": "Augsburg",
+  "logo_url": "/tracker-logos/renk.png",
+  "product_category": "Vehicle transmissions"
+ },
+ "asd": {
+  "hq_lat": 52.23,
+  "hq_lng": 21.01,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Security alarm systems"
+ },
+ "nunsys-s-a": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/nunsys-s-a.png",
+  "product_category": "Training and IT systems"
+ },
+ "napal-service-ou": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cooling systems"
+ },
+ "navcom-systems-sp-k": {
+  "product_category": "Navigation products"
+ },
+ "saildrone": {
+  "hq_lat": 37.7639,
+  "hq_lng": -122.2569,
+  "hq_city": "Alameda",
+  "logo_url": "/tracker-logos/saildrone.png",
+  "product_category": "Uncrewed surface vessels"
+ },
+ "hybrid-drones": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Jet-electric drones"
+ },
+ "design-defense": {
+  "product_category": "Gas detection equipment"
+ },
+ "autokatte-osauhing": {
+  "hq_lat": 59.44,
+  "hq_lng": 24.75,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Tents"
+ },
+ "rheinmetall-air-defence": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Air defence systems"
+ },
+ "scc-france": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Supercomputers"
+ },
+ "rohde-and-schwarz": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Test equipment and secure communications"
+ },
+ "carnegie-robotics": {
+  "hq_lat": 40.4746,
+  "hq_lng": -79.9619,
+  "hq_city": "Pittsburgh",
+  "product_category": "Autonomous ground robotics",
+  "logo_url": "/tracker-logos/carnegie-robotics.png"
+ },
+ "uab-protecha": {
+  "hq_lat": 54.69,
+  "hq_lng": 25.28,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cargo containers"
+ },
+ "power-systems-s-r-o": {
+  "hq_lat": 50.08,
+  "hq_lng": 14.44,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Cybersecurity software support"
+ },
+ "aeronautics": {
+  "hq_lat": 31.77,
+  "hq_lng": 35.21,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Uncrewed aircraft"
+ },
+ "tkms-hagenuk-marinekommunikation": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Naval communications"
+ },
+ "rheinmetall-landsysteme": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Armoured vehicle support"
+ },
+ "escribano-mechanical-and-engineering-slu": {
+  "hq_lat": 40.4818,
+  "hq_lng": -3.3643,
+  "hq_city": "Alcalá de Henares",
+  "product_category": "Weapon stations and optronics"
+ },
+ "pbec": {
+  "product_category": "Aircraft engine maintenance"
+ },
+ "reconcraft": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/reconcraft.png",
+  "product_category": "Military boats"
+ },
+ "babcock": {
+  "hq_lat": 51.5072,
+  "hq_lng": -0.1275,
+  "hq_city": "London",
+  "product_category": "Naval and engineering support services",
+  "logo_url": "/tracker-logos/babcock.png"
+ },
+ "rfcore": {
+  "logo_url": "/tracker-logos/rfcore.png",
+  "product_category": "Radar"
+ },
+ "bae-systems-fast-labs": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence research and sensors"
+ },
+ "l3harris-technologies": {
+  "hq_lat": 28.0836,
+  "hq_lng": -80.6081,
+  "hq_city": "Melbourne",
+  "logo_url": "/tracker-logos/l3harris-technologies.png",
+  "product_category": "Sensors and communications"
+ },
+ "rheinmetall-expal-munitions-sau": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Artillery ammunition"
+ },
+ "quantum-tencore-industries": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ground robots"
+ },
+ "morgan-sindall-construction-and-infrastructure": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Construction"
+ },
+ "airbus-defence-and-space": {
+  "hq_lat": 52.52,
+  "hq_lng": 13.4,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Military aircraft and satellites"
+ },
+ "hii": {
+  "hq_lat": 37.0708,
+  "hq_lng": -76.4844,
+  "hq_city": "Newport News",
+  "product_category": "Warships and uncrewed underwater vehicles",
+  "logo_url": "/tracker-logos/hii.png"
+ },
+ "ascent-flight-training": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Military flight training",
+  "logo_url": "/tracker-logos/ascent-flight-training.png"
+ },
+ "quantum-systems": {
+  "hq_lat": 47.9167,
+  "hq_lng": 11.6833,
+  "hq_city": "Otterfing",
+  "product_category": "Drones"
+ },
+ "koninklijke-nlr-nederlands-lucht-en-ruimtevaartcentrum": {
+  "hq_lat": 52.37,
+  "hq_lng": 4.9,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Aerospace research"
+ },
+ "general-dynamics-munitions-subsidiary-in-quebec": {
+  "hq_lat": 45.4,
+  "hq_lng": -75.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ammunition"
+ },
+ "shield-ai": {
+  "hq_lat": 32.7161,
+  "hq_lng": -117.1687,
+  "hq_city": "San Diego",
+  "logo_url": "/tracker-logos/shield-ai.png",
+  "product_category": "Autonomy software and drones"
+ },
+ "quantum-frontline-industries": {
+  "hq_lat": 48.1076,
+  "hq_lng": 11.2936,
+  "hq_city": "Gilching",
+  "product_category": "Uncrewed systems"
+ },
+ "aerial-vehicle-safety-solutions": {
+  "hq_lat": 45.4,
+  "hq_lng": -75.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drones"
+ },
+ "kratos-defense-and-security-solutions": {
+  "hq_lat": 32.9012,
+  "hq_lng": -117.2504,
+  "hq_city": "San Diego",
+  "product_category": "Drones and hypersonics"
+ },
+ "almaviva-the-italian-innovation-company-s-p-a-engineering-ingegneria-informatica-accenture-s-p-a-accenture-tec": {
+  "hq_lat": 41.9,
+  "hq_lng": 12.5,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Military software"
+ },
+ "motorola-solutions": {
+  "hq_lat": 41.8819,
+  "hq_lng": -87.6278,
+  "hq_city": "Chicago",
+  "logo_url": "/tracker-logos/motorola-solutions.png",
+  "product_category": "Communications and counter-drone systems"
+ },
+ "general-motors-defense": {
+  "hq_lat": 38.9,
+  "hq_lng": -77.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence vehicles and missile parts"
+ },
+ "red-it-solutions": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/red-it-solutions.png",
+  "product_category": "IT and cyber software"
+ },
+ "eiffage-energie-systemes-centre-loire": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Base maintenance services"
+ },
+ "hitec-luxembourg-s-a": {
+  "hq_lat": 49.61,
+  "hq_lng": 6.13,
+  "hq_city": "Exact location not yet found",
+  "logo_url": "/tracker-logos/hitec-luxembourg-s-a.png",
+  "product_category": "Satellite communications equipment"
+ },
+ "cobbs-belux": {
+  "hq_lat": 50.85,
+  "hq_lng": 4.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Drone detectors"
+ },
+ "arle": {
+  "product_category": "Opto-electronic equipment"
+ },
+ "collecte-localisation-satellites": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Satellite services"
+ },
+ "3r-recherches-et-realisations-remy": {
+  "hq_lat": 48.86,
+  "hq_lng": 2.35,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ammunition handling machinery"
+ },
+ "institutul-national-de-cercetare-dezvoltare-turbomotoare-comoti": {
+  "hq_lat": 44.43,
+  "hq_lng": 26.1,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Propulsion systems"
+ },
+ "equipos-industriales-de-manutencion-s-a-einsa": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Ground support vehicles"
+ },
+ "tecnobit-s-l-u": {
+  "hq_lat": 40.42,
+  "hq_lng": -3.7,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Defence electronics"
+ },
+ "gallos-technologies": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Security technology investment"
+ },
+ "company-bg": {
+  "hq_lat": 42.7,
+  "hq_lng": 23.3,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Radar antenna systems"
+ },
+ "einsa-equipos-industriales-de-manutencion": {
+  "product_category": "Weapon loaders"
+ },
+ "hm-elektronikai-logisztikai-es-vagyonkezelo-zartkoruen-mukodo-reszvenytarsasag": {
+  "hq_lat": 47.5,
+  "hq_lng": 19.04,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Property maintenance"
+ },
+ "mercedes-benz-uk": {
+  "hq_lat": 51.5,
+  "hq_lng": -0.12,
+  "hq_city": "Exact location not yet found",
+  "product_category": "Vehicles"
+ }
+}
