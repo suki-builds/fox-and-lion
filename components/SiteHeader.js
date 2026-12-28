@@ -60,12 +60,12 @@ export default function SiteHeader({ showTracker = false }) {
         </Link>
         {/* Desktop only - see the tab bar below for mobile. */}
         <nav className="site-header__nav">
-          <Link prefetch={false} href="/analysis">Analysis</Link>
-          <Link prefetch={false} href="/news">News</Link>
-          {showTracker && <Link prefetch={false} href="/tracker">Tracker</Link>}
-          <Link prefetch={false} href="/careers">Careers</Link>
-          <Link prefetch={false} href="/submission-portal">Submit a Pitch</Link>
-          <Link prefetch={false} href="/submission-guidelines">Submissions Guidelines</Link>
+          <Link href="/analysis">Analysis</Link>
+          <Link href="/news">News</Link>
+          {showTracker && <Link href="/tracker">Tracker</Link>}
+          <Link href="/careers">Careers</Link>
+          <Link href="/submission-portal">Submit a Pitch</Link>
+          <Link href="/submission-guidelines">Submissions Guidelines</Link>
         </nav>
         <div className="site-header__actions">
           {user ? (
@@ -109,7 +109,7 @@ export default function SiteHeader({ showTracker = false }) {
         {tabs.map(({ href, label }) => {
           const active = isActive(pathname, href);
           return (
-            <Link prefetch={false}
+            <Link
               key={href}
               href={href}
               className={`site-header__tab${active ? ' is-active' : ''}`}

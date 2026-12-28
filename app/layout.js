@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader';
 import { trackerIsPublic } from '../lib/trackerPublic';
 import SiteFooter from '../components/SiteFooter';
 import AdBanner from '../components/AdBanner';
+import PrefetchOnIntent from '../components/PrefetchOnIntent';
 import CookieBanner from '../components/CookieBanner';
 import EventPopup from '../components/EventPopup';
 import { Analytics } from '@vercel/analytics/next';
@@ -97,6 +98,7 @@ export default function RootLayout({ children }) {
         <SiteFooter />
         <CookieBanner />
         <EventPopup />
+        <PrefetchOnIntent />
         <Analytics />
       </body>
     </html>
