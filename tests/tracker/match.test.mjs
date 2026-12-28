@@ -297,3 +297,13 @@ test('a later report about a rejected name stays off the tracker', async () => {
   assert.equal(st.s.events.length, 2);
   assert.equal(st.s.events[1].visibility, 'hidden');
 });
+
+test('an imported item is held, and a company new with it waits for approval', async () => {
+  const st = memoryStore({ sanctions: sanctionsLoaded });
+  add(st, { company: { name: 'Helsing', country: 'DE' }, amount: 1000, currency: 'EUR', headline_en: 'h' });
+  [...st.s.sources.values()].at(-1).review_note = 'import: test';
+  await run(st);
+  assert.equal(st.s.events[0].held, true);
+  assert.match(st.s.events[0].held_reason, /waiting for approval/);
+  assert.equal(st.s.companies[0].status, 'pending');
+});
