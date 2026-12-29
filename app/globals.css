@@ -1594,8 +1594,11 @@ a {
 }
 
 .news-detail__image img {
+  /* The share-image shape, 1200x630, scaled to the column. */
   width: 100%;
-  max-height: 380px;
+  max-width: 1200px;
+  height: auto;
+  aspect-ratio: 1200 / 630;
   object-fit: cover;
   display: block;
   border: 1px solid var(--color-border);
