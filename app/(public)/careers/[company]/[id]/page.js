@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { cleanJobHtml } from '../../../../../lib/security/jobHtml';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllJobs, getJobDetail, getJobMetadataData, getCompanyBySlug } from '../../../../../lib/ats';
@@ -127,7 +128,7 @@ export default async function JobDetailPage({ params }) {
 
       <div
         className="job-detail__body"
-        dangerouslySetInnerHTML={{ __html: job.descriptionHtml }}
+        dangerouslySetInnerHTML={{ __html: cleanJobHtml(job.descriptionHtml) }}
       />
     </div>
   );

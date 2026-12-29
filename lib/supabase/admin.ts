@@ -4,13 +4,11 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 // cron-triggered sync route (app/api/sync-jobs/route.js) to write ats_jobs,
 // and by lib/newsThumbnails.js to write news_post_thumbnails (from the
 // Prismic publish webhook and, as a self-healing fallback, from Server
-// Component render paths). The one exception to "never write user input
-// with this" is app/api/guest-comment/route.js, which validates and filters
-// first and can only call the narrow insert_guest_comment() RPC - don't
-// import this into anything else that writes based on client/user input. Requires SUPABASE_SERVICE_ROLE_KEY,
+// Component render paths). The public forms
+// (lib/formsSupabase.js) also write with it, so anything a visitor types must
+// pass lib/security/input.js first. Requires SUPABASE_SERVICE_ROLE_KEY,
 // found in the Supabase dashboard under Project Settings > API - kept
-// separate from the public anon key everything else in this app uses, and
-// never exposed to the browser (no NEXT_PUBLIC_ prefix).
+// separate from the public anon key, and never exposed to the browser.
 export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

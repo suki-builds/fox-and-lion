@@ -1,4 +1,3 @@
-import { createHmac } from 'crypto';
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '../../../lib/supabase/admin';
 import {
@@ -7,6 +6,8 @@ import {
   checkGuestName,
   flagReasons,
 } from '../../../lib/guestCommentFilters';
+import { SCRIPT_MESSAGE, looksLikeScript } from '../../../lib/security/input';
+import { clientKey } from '../../../lib/security/request';
 
 // Posts a comment for a visitor who isn't signed in. Clean comments appear
 // straight away; anything the filters flag is held until a moderator
@@ -28,18 +29,10 @@ const MIN_ELAPSED_MS = 3000;
 const POST_TYPES = ['news', 'analysis'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// The rate limit is per IP, but only a keyed hash of it is stored. The key
-// is the service-role key, which is already a server-only secret, so the
-// hash can't be reversed by trying every IP address.
-function hashClientKey(request) {
-  const ip =
-    request.headers.get('x-real-ip')
-    || request.headers.get('x-forwarded-for')?.split(',')[0].trim()
-    || 'unknown';
-  return createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY || '')
-    .update(ip)
-    .digest('hex');
-}
+// Past this many guest comments site-wide in ten minutes, new ones are held
+// for review: the per-visitor limit alone can be dodged by switching address.
+const SITE_WIDE_LIMIT = 15;
+const POST_UID = /^[a-z0-9._-]{1,200}$/i;
 
 export async function POST(request) {
   let body;
@@ -60,7 +53,7 @@ export async function POST(request) {
   const postType = String(body.postType || '');
   const parentId = body.parentId ? String(body.parentId) : null;
 
-  if (!postUid || !POST_TYPES.includes(postType) || (parentId && !UUID.test(parentId))) {
+  if (!POST_UID.test(postUid) || !POST_TYPES.includes(postType) || (parentId && !UUID.test(parentId))) {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
   }
   if (!text || text.length > BODY_MAX) {
@@ -74,10 +67,20 @@ export async function POST(request) {
     return NextResponse.json({ error: nameError }, { status: 400 });
   }
 
+  if (looksLikeScript(text)) {
+    return NextResponse.json({ error: SCRIPT_MESSAGE }, { status: 400 });
+  }
+
   const reasons = flagReasons(text);
 
   try {
     const supabase = createAdminClient();
+    const { count } = await supabase
+      .from('news_comment_guest_meta')
+      .select('comment_id', { count: 'exact', head: true })
+      .gte('created_at', new Date(Date.now() - 10 * 60 * 1000).toISOString());
+    if (count >= SITE_WIDE_LIMIT) reasons.push('volume');
+
     const { data, error } = await supabase.rpc('insert_guest_comment', {
       p_post_uid: postUid,
       p_post_type: postType,
@@ -85,7 +88,7 @@ export async function POST(request) {
       p_guest_name: name,
       p_guest_email: email,
       p_body: text,
-      p_key_hash: hashClientKey(request),
+      p_key_hash: clientKey(request),
       p_flag_reasons: reasons,
     });
 

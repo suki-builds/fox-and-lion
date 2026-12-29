@@ -1,5 +1,18 @@
 import { NextResponse } from 'next/server';
 import { createJobApplication, uploadResume, uploadAdditionalFiles } from '../../../lib/formsSupabase';
+import { checkFields } from '../../../lib/security/input';
+import { guardForm } from '../../../lib/security/request';
+
+const RULES = {
+  careersPostUid: { max: 200 },
+  jobTitle: { max: 300 },
+  companyName: { max: 200 },
+  firstName: { max: 80, name: true },
+  lastName: { max: 80, name: true },
+  email: { max: 254, email: true },
+  linkedinUrl: { max: 300, optional: true },
+  coverNote: { max: 1000, optional: true },
+};
 
 const REQUIRED_TEXT_FIELDS = [
   'careersPostUid',
@@ -62,6 +75,10 @@ async function matchesFileSignature(file, extension) {
 }
 
 export async function POST(request) {
+  // 27MB covers the largest allowed resume and attachments.
+  const refused = await guardForm(request, 'application', 27 * 1024 * 1024);
+  if (refused) return refused;
+
   let formData;
   try {
     formData = await request.formData();
@@ -89,6 +106,13 @@ export async function POST(request) {
       { error: `Cover note exceeds ${MAX_COVER_NOTE_LENGTH} characters.` },
       { status: 400 }
     );
+  }
+
+  const checked = checkFields(fields, RULES);
+  if (checked.error) return NextResponse.json({ error: checked.error }, { status: 400 });
+  // A LinkedIn link is opened by whoever reviews the application.
+  if (fields.linkedinUrl && !/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\//i.test(fields.linkedinUrl)) {
+    return NextResponse.json({ error: 'Please enter a linkedin.com address.' }, { status: 400 });
   }
 
   const resumeFile = formData.get('resume');

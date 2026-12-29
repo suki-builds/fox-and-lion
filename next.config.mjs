@@ -20,6 +20,24 @@ const nextConfig = {
     // no reason to ever re-validate a Prismic asset against its origin.
     minimumCacheTTL: 31536000,
   },
+  poweredByHeader: false,
+  // Stops other sites framing this one, browsers guessing file types, and
+  // full page addresses leaking to outside links.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+        ],
+      },
+    ];
+  },
   // Careers moved from /jobs to /careers - permanent redirect so existing
   // backlinks/bookmarks/search results don't 404.
   async redirects() {
