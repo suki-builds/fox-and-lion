@@ -1,3 +1,4 @@
+import { webUrl } from '../../../../../lib/security/url';
 import { cache } from 'react';
 import { cleanJobHtml } from '../../../../../lib/security/jobHtml';
 import Link from 'next/link';
@@ -120,7 +121,7 @@ export default async function JobDetailPage({ params }) {
             Apply Now &#8599;
           </Link>
         ) : (
-          <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="job-detail__apply">
+          <a href={webUrl(job.applyUrl)} target="_blank" rel="noopener noreferrer" className="job-detail__apply">
             Apply Now &#8599;
           </a>
         )}

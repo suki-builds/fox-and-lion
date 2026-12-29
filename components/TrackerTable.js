@@ -1,5 +1,7 @@
 'use client';
 
+import { webUrl } from '../lib/security/url';
+
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '../lib/supabase/client';
@@ -161,8 +163,8 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
                 ) : (
                   <>
                     <td className="tracker-table__headline">
-                      {row.source_url ? (
-                        <a href={row.source_url} target="_blank" rel="noopener noreferrer">{row.headline || row.source_title || 'Source'}</a>
+                      {webUrl(row.source_url) ? (
+                        <a href={webUrl(row.source_url)} target="_blank" rel="noopener noreferrer">{row.headline || row.source_title || 'Source'}</a>
                       ) : (
                         row.headline || row.source_title
                       )}

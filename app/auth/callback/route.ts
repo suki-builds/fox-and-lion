@@ -17,7 +17,10 @@ export async function GET(request: Request) {
   // right now is OAuthSignInButton, which doesn't pass its own `next`
   // (see that file for why: keeping redirectTo query-string-free so it
   // exact-matches Supabase's Redirect URLs allowlist entry).
-  const next = searchParams.get('next') || '/account';
+  // Only a path on this site: anything else (such as "@other.example", which
+  // turns the address into a different host) would redirect readers away.
+  const requested = searchParams.get('next');
+  const next = requested?.startsWith('/') ? requested : '/account';
 
   if (code) {
     const supabase = createClient();

@@ -1,3 +1,4 @@
+import { webUrl } from '../../../../lib/security/url';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { trackerIsPublic } from '../../../../lib/trackerPublic';
@@ -48,8 +49,8 @@ function EventItem({ event, rates }) {
       {(event.parties || []).length > 0 && (
         <span className="company-page__parties">{event.parties.map((p) => p.name).join(', ')}</span>
       )}
-      {event.source_url && (
-        <a href={event.source_url} target="_blank" rel="noopener noreferrer" className="company-page__source">
+      {webUrl(event.source_url) && (
+        <a href={webUrl(event.source_url)} target="_blank" rel="noopener noreferrer" className="company-page__source">
           {event.source_title || 'Source'}
         </a>
       )}
@@ -131,11 +132,11 @@ export default async function CompanyPage({ params }) {
             <dd>{company.founders.join(', ')}</dd>
           </div>
         )}
-        {company.website && (
+        {webUrl(company.website) && (
           <div>
             <dt>Website</dt>
             <dd>
-              <a href={company.website} target="_blank" rel="noopener noreferrer nofollow">
+              <a href={webUrl(company.website)} target="_blank" rel="noopener noreferrer nofollow">
                 {company.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
               </a>
             </dd>
@@ -178,7 +179,7 @@ export default async function CompanyPage({ params }) {
                   </>
                 ) : (
                   <>
-                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="company-page__what">
+                    <a href={webUrl(source.url)} target="_blank" rel="noopener noreferrer" className="company-page__what">
                       {source.title_en || source.url}
                     </a>
                     {source.outlet && <span className="company-page__parties">{source.outlet}</span>}

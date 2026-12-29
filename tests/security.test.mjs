@@ -22,3 +22,16 @@ test('the probe addresses are banned', () => {
   assert.match(checkFields({ e: 'probe@example.com' }, { e: { max: 254, email: true } }).error, /can’t be used/);
   assert.equal(checkFields({ a: 5 }, { a: { max: 9 } }).error, 'Invalid request.');
 });
+
+test('only web and email links are rendered', async () => {
+  const { webUrl } = await load('url.js');
+  for (const u of ['javascript:alert(1)', ' JavaScript:x', 'data:text/html,x', '//evil.example', undefined]) assert.equal(webUrl(u), undefined);
+  assert.equal(webUrl('https://a.example/x'), 'https://a.example/x');
+  assert.equal(webUrl('mailto:jobs@a.example'), 'mailto:jobs@a.example');
+});
+
+test('floods of public activity raise an alert', async () => {
+  const { findProblems } = await import('../lib/tracker/alerts.mjs');
+  const facts = { stages: {}, sanctions: {}, failingSources: [], security: { formSends: 45, guestComments: 2 } };
+  assert.deepEqual(findProblems(facts, new Date()).map((p) => p.key), ['form-flood']);
+});
