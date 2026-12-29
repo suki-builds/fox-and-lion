@@ -32,7 +32,8 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.uid }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const post = await getPost(params.slug);
   if (!post) return { title: 'Analysis' };
 
@@ -68,7 +69,8 @@ const bodyComponents = {
   // renders videos the same way this page always has.
 };
 
-export default async function AnalysisDetailPage({ params }) {
+export default async function AnalysisDetailPage(props) {
+  const params = await props.params;
   const post = await getPost(params.slug);
 
   if (!post) {

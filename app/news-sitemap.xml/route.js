@@ -4,6 +4,8 @@ import { escapeXml, latestArticles } from '../../lib/feeds';
 // (the main sitemap covers the rest), so this is empty when nothing was
 // published in that time.
 export const revalidate = 600;
+// Next 15 stopped caching fetches unless asked. This keeps the earlier behaviour.
+export const fetchCache = 'default-cache';
 
 const TWO_DAYS = 2 * 24 * 60 * 60 * 1000;
 

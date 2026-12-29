@@ -9,6 +9,8 @@ import { extractYouTubeId } from '../../../lib/youtube';
 // past week, topped up with the newest. One cached list for every article,
 // refreshed hourly, so article pages do not need rebuilding to keep it current.
 export const revalidate = 3600;
+// Next 15 stopped caching fetches unless asked. This keeps the earlier behaviour.
+export const fetchCache = 'default-cache';
 
 const WINDOW_DAYS = 7;
 const COUNT = 7; // the column shows six, leaving out the article being read

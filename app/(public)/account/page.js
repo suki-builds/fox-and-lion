@@ -1,5 +1,8 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '../../../lib/supabase/server';
+
+// Signed-in pages: never reuse a fetched answer between visitors.
+export const fetchCache = 'default-no-store';
 import SignOutButton from '../../../components/SignOutButton';
 import UsernameForm from '../../../components/UsernameForm';
 
@@ -11,7 +14,7 @@ export const metadata = {
 // site, which relies on ISR (revalidate = 3600) since it's the same
 // content for everyone, this page is inherently per-user.
 export default async function AccountPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

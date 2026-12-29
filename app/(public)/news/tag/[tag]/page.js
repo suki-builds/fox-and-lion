@@ -14,7 +14,8 @@ export function generateStaticParams() {
   return NEWS_TAGS.map((tag) => ({ tag: tag.slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const tag = getTagBySlug(params.tag);
   if (!tag) return { title: 'News' };
   return pageMetadata({
@@ -24,7 +25,8 @@ export function generateMetadata({ params }) {
   });
 }
 
-export default async function NewsTagPage({ params }) {
+export default async function NewsTagPage(props) {
+  const params = await props.params;
   const tag = getTagBySlug(params.tag);
   if (!tag) notFound();
 

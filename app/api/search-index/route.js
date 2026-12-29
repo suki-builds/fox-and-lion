@@ -15,6 +15,8 @@ import { effectivePublishedAt } from '../../../lib/publishedDate';
 // existing company/role/location/workplace filters on /careers handle that).
 // The search overlay links out to /careers instead of indexing it.
 export const revalidate = 3600;
+// Next 15 stopped caching fetches unless asked. This keeps the earlier behaviour.
+export const fetchCache = 'default-cache';
 
 export async function GET() {
   const [analysisPosts, newsPosts] = await Promise.all([getAnalysisList(), getNewsList()]);

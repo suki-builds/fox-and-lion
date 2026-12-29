@@ -14,7 +14,8 @@ const MESSAGES = {
   error: 'Something went wrong. Nothing was changed; try the link again.',
 };
 
-export default async function ApprovePage({ searchParams }) {
+export default async function ApprovePage(props) {
+  const searchParams = await props.searchParams;
   if (searchParams.result) {
     return (
       <div className="container page">

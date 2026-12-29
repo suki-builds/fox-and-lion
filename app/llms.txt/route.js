@@ -9,6 +9,8 @@ import { asText } from '@prismicio/client';
 // durable pages are, and lists the newest pieces so a model fetching one
 // file can find current material without crawling.
 export const revalidate = 3600;
+// Next 15 stopped caching fetches unless asked. This keeps the earlier behaviour.
+export const fetchCache = 'default-cache';
 
 const oneLine = (text) => (text || '').replace(/\s+/g, ' ').trim();
 

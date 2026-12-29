@@ -3,6 +3,8 @@ import { absoluteUrl } from '../../lib/siteUrl';
 
 // The RSS feed: the newest 50 News and Analysis pieces.
 export const revalidate = 3600;
+// Next 15 stopped caching fetches unless asked. This keeps the earlier behaviour.
+export const fetchCache = 'default-cache';
 
 export async function GET() {
   const items = (await latestArticles()).slice(0, 50).map(

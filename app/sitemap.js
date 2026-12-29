@@ -9,6 +9,8 @@ import { createPublicClient } from '../lib/supabase/public';
 // Regenerated hourly, matching the list pages. A publish in Prismic shows
 // up here within that window.
 export const revalidate = 3600;
+// Next 15 stopped caching fetches unless asked. This keeps the earlier behaviour.
+export const fetchCache = 'default-cache';
 
 // Indexable static pages only. Left out on purpose: /sign-in, /account,
 // /moderation (private), /tools/camo (unlisted, noindex), and the

@@ -6,8 +6,8 @@ import { cookies } from 'next/headers';
 // Components can't set cookies (the `setAll` write will throw there), so
 // that's wrapped in a try/catch; session refresh is expected to happen in
 // middleware instead when this is called from a Server Component.
-export function createClient() {
-  const cookieStore = cookies();
+export async function createClient() {
+  const cookieStore = await cookies();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

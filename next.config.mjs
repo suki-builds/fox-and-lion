@@ -16,6 +16,8 @@ const nextConfig = {
     // asset bandwidth got exhausted in a single day.
     deviceSizes: [384, 680, 1200],
     imageSizes: [96, 132, 220],
+    // Every quality= used in the site has to be listed here.
+    qualities: [75, 85, 90],
     // Long-lived, matching the old proxy's `max-age=31536000, immutable` -
     // no reason to ever re-validate a Prismic asset against its origin.
     minimumCacheTTL: 31536000,

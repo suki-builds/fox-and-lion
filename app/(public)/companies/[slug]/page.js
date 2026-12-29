@@ -27,7 +27,8 @@ export function generateStaticParams() {
   return [];
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const company = await getCompanyBySlug(params.slug);
   if (!company) return { title: 'Company' };
   return pageMetadata({
@@ -69,7 +70,8 @@ function EventList({ events, empty, rates }) {
   );
 }
 
-export default async function CompanyPage({ params }) {
+export default async function CompanyPage(props) {
+  const params = await props.params;
   if (!trackerIsPublic()) notFound(); // hidden until shadow mode ends (lib/trackerPublic.js)
   const company = await getCompanyBySlug(params.slug);
   if (!company) notFound();

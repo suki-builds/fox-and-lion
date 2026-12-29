@@ -3,7 +3,8 @@ import { redirect } from 'next/navigation';
 import { getJobDetail, getCompanyBySlug } from '../../../../../../lib/ats';
 import JobApplicationForm from '../../../../../../components/JobApplicationForm';
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const job = await getJobDetail(params.company, params.id);
   // An application form has nothing to rank for and duplicates the job
   // page's content - keep it out of the index.
@@ -13,7 +14,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function JobApplyPage({ params }) {
+export default async function JobApplyPage(props) {
+  const params = await props.params;
   // ATS-sourced roles (Anduril/Palantir/Helsing) apply through their own
   // platform, not this form - it only exists for manually-posted
   // careers_post jobs, which Fox and Lion runs intake for directly. This

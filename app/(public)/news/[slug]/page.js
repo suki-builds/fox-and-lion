@@ -53,7 +53,8 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.uid }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const post = await getPost(params.slug);
   if (!post) {
     // Not a human-written post: it may be an automated tracker article.
@@ -93,7 +94,8 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function NewsDetailPage({ params }) {
+export default async function NewsDetailPage(props) {
+  const params = await props.params;
   const post = await getPost(params.slug);
 
   if (!post) {

@@ -53,7 +53,8 @@ export async function generateStaticParams() {
     .map((job) => ({ company: job.companySlug, id: String(job.platformId) }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const job = await getJob(params.company, params.id);
   if (!job) return { title: 'Role not found' };
 
@@ -66,7 +67,8 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function JobDetailPage({ params }) {
+export default async function JobDetailPage(props) {
+  const params = await props.params;
   const job = await getJob(params.company, params.id);
   // Manually-posted (careers_post) jobs route to our own intake form;
   // ATS-sourced jobs keep applying through their origin platform.

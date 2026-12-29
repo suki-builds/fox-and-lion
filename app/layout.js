@@ -11,6 +11,11 @@ import { Analytics } from '@vercel/analytics/next';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../lib/jsonLd';
 
+// Next 15 stopped caching fetches unless asked. Without this, building the
+// ~1,000 pages sends every Prismic and Supabase request afresh, which timed the
+// database out. Cached responses still expire with each page's revalidate.
+export const fetchCache = 'default-cache';
+
 // Serif for headlines — Caslon, the typeface of 18th-century British
 // printing, in its regular weight: reserved and a little old, rather than
 // the fashionable display serifs. Bold is loaded only for <strong> inside a

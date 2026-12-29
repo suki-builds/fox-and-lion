@@ -1,5 +1,8 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '../../../lib/supabase/server';
+
+// Signed-in pages: never reuse a fetched answer between visitors.
+export const fetchCache = 'default-no-store';
 import ModerationQueue from '../../../components/ModerationQueue';
 import HeldComments from '../../../components/HeldComments';
 
@@ -14,7 +17,7 @@ export const metadata = {
 // under the requester's own session/RLS - there's no separate admin auth
 // system, just the moderators table.
 export default async function ModerationPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
