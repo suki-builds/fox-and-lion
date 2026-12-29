@@ -4,6 +4,7 @@ import ShareButton from './ShareButton';
 import PostEngagement from './PostEngagement';
 import ViewTracker from './ViewTracker';
 import CommentThread from './CommentThread';
+import TopStories from './TopStories';
 import { articleJsonLd, breadcrumbJsonLd } from '../lib/jsonLd';
 import { isOlderThanDays, ARCHIVE_AFTER_DAYS } from '../lib/publishedDate';
 
@@ -30,7 +31,8 @@ export default function TrackerArticle({ article }) {
   const paragraphs = (article.body || '').split(/\n{2,}/).filter(Boolean);
 
   return (
-    <article className="container page">
+    <div className="container page news-layout">
+    <article className="news-layout__main">
       <JsonLd
         data={[
           articleJsonLd({
@@ -81,5 +83,7 @@ export default function TrackerArticle({ article }) {
       <ShareButton postUid={article.slug} postType="news" />
       <CommentThread postUid={article.slug} postType="news" archived={archived} />
     </article>
+    <TopStories excludeUid={article.slug} />
+    </div>
   );
 }

@@ -4167,3 +4167,61 @@ a {
 .company-map__bubble a img, .company-map__bubble a .company-map__initials { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid #ddd; }
 .company-map__bubble li > span { display: block; font-size: .85rem; color: #444; }
 .company-map__close { position: absolute; top: 4px; right: 8px; border: 0; background: none; color: #111; font-size: 1.3rem; cursor: pointer; }
+
+/* ---------- News article: reading column and Top Stories ---------- */
+
+.top-stories {
+  display: none;
+}
+
+/* Desktop only: title, image and body share one column, stories sit right. */
+@media (min-width: 1024px) {
+  .news-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(0, 320px);
+    justify-content: space-between;
+    align-items: start;
+    column-gap: 3rem;
+  }
+
+  .news-layout__main h1 {
+    font-size: 2.35rem;
+  }
+
+  .top-stories {
+    display: block;
+  }
+}
+
+.top-stories__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.top-stories__item {
+  display: block;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-decoration: none;
+}
+
+.top-stories__title {
+  display: block;
+  font-family: var(--display-stack);
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+@media (hover: hover) {
+  .top-stories__item:hover .top-stories__title {
+    color: var(--color-accent);
+  }
+}
+
+.top-stories__date {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

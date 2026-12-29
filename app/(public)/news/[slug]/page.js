@@ -20,6 +20,7 @@ import ViewTracker from '../../../../components/ViewTracker';
 import CommentThread from '../../../../components/CommentThread';
 import DefenceNewsList from '../../../../components/DefenceNewsList';
 import TrackerArticle from '../../../../components/TrackerArticle';
+import TopStories from '../../../../components/TopStories';
 import { getTrackerArticle } from '../../../../lib/tracker';
 import { pageMetadata } from '../../../../lib/seo';
 
@@ -150,7 +151,8 @@ export default async function NewsDetailPage({ params }) {
   const path = `/news/${post.uid}`;
 
   return (
-    <article className="container page">
+    <div className="container page news-layout">
+    <article className="news-layout__main">
       <JsonLd
         data={[
           articleJsonLd({
@@ -244,5 +246,7 @@ export default async function NewsDetailPage({ params }) {
         <DefenceNewsList posts={latestNews} excludeUid={post.uid} />
       </section>
     </article>
+    <TopStories excludeUid={post.uid} />
+    </div>
   );
 }
