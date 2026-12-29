@@ -4179,7 +4179,7 @@ a {
   .news-layout {
     display: grid;
     grid-template-columns: minmax(0, 680px) minmax(0, 320px);
-    justify-content: start;
+    justify-content: center;
     align-items: start;
     column-gap: 1rem;
   }
