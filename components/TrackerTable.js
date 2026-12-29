@@ -7,11 +7,13 @@ import {
   EVENT_COLUMNS,
   TRACKER_PAGE_SIZE,
   countryName,
+  DEAL_TAGS,
+  dealTag,
 } from '../lib/tracker';
 import { formatEventAmount } from '../lib/money.mjs';
 
 // The tag shown after each headline, also used by the type filter.
-const TAGS = { deal: 'Deal', funding: 'Investment' };
+const tagFor = (row) => (row.type === 'funding' ? 'Investment' : dealTag(row.subtype));
 
 // The searchable table. The first page is rendered on the server (so it is
 // in the HTML), and every later search, filter or "Load more" reads the
@@ -47,7 +49,8 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
       .order('event_date', { ascending: false, nullsFirst: false })
       .range(offset, offset + TRACKER_PAGE_SIZE - 1);
     if (country !== 'all') query = query.eq('country', country);
-    if (type !== 'all') query = query.eq('type', type);
+    if (DEAL_TAGS[type]) query = query.eq('type', 'deal').in('subtype', DEAL_TAGS[type].subtypes);
+      else if (type !== 'all') query = query.eq('type', type);
     // Lower-cased, with the characters that mean something in a PostgREST
     // filter removed, so a search for "Smith, Jones" or "(x)" is plain text.
     const term = search.replace(/[,()*%\\_"]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -119,9 +122,10 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
           <label htmlFor="tracker-type">Type</label>
           <select id="tracker-type" className="jobs-board__select" value={type} onChange={(e) => setType(e.target.value)}>
             <option value="all">Deals and investments</option>
-            {options.types.map((t) => (
-              <option key={t} value={t}>{TAGS[t] || t}</option>
+            {options.types.includes('deal') && Object.entries(DEAL_TAGS).map(([value, tag]) => (
+              <option key={value} value={value}>{tag.label}</option>
             ))}
+            {options.types.includes('funding') && <option value="funding">Investment</option>}
           </select>
         </div>
       </div>
@@ -162,7 +166,7 @@ export default function TrackerTable({ initialRows, initialTotal, options, rates
                       ) : (
                         row.headline || row.source_title
                       )}
-                      {TAGS[row.type] && <span className={`tracker-table__tag tracker-table__tag--${row.type}`}>{TAGS[row.type]}</span>}
+                      {tagFor(row) && <span className={`tracker-table__tag tracker-table__tag--${row.type}`}>{tagFor(row)}</span>}
                     </td>
                     <td className="tracker-table__num">{formatEventAmount(row, rates)}</td>
                   </>

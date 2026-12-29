@@ -21,7 +21,7 @@ function Paragraph({ text, companyName, companySlug }) {
   );
 }
 
-// An automated Fox and Lion Funding Desk article about a funding round or deal.
+// An automated Fox and Lion Tracker article about a funding round or deal.
 // Comments, votes and views use the existing 'news' mechanism, keyed by slug.
 export default function TrackerArticle({ article }) {
   const path = `/news/${article.slug}`;
@@ -56,7 +56,7 @@ export default function TrackerArticle({ article }) {
         </div>
         <div className="article-meta__block">
           <span className="article-meta__label">By</span>
-          <span className="article-meta__value">{article.byline}</span>
+          <span className="article-meta__value">{article.byline === 'Fox and Lion Funding Desk' ? 'Fox and Lion Tracker' : article.byline}</span>
         </div>
         <div className="article-meta__block">
           <PostEngagement postUid={article.slug} postType="news" archived={archived} />
@@ -74,7 +74,7 @@ export default function TrackerArticle({ article }) {
       </div>
 
       <p className="tracker-article__disclosure">
-        Written automatically from public sources by the Fox and Lion Funding Desk.{' '}
+        Written automatically from public sources by the Fox and Lion Tracker.{' '}
         <Link prefetch={false} href="/methodology">How this works, and how to ask for a correction</Link>.
       </p>
 

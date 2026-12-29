@@ -16,7 +16,7 @@ export default function MethodologyPage() {
         <h2>What it is</h2>
         <p>
           The {trackerIsPublic() ? <Link href="/tracker">Defence Tech Tracker</Link> : 'Defence Tech Tracker'} records funding rounds and deals involving defence technology
-          companies. Some of them also get a short news article from the Fox and Lion Funding Desk, which is written
+          companies. Some of them also get a short news article from the Fox and Lion Tracker, which is written
           automatically from the recorded facts. Human-written Fox and Lion news and analysis is separate and is labelled
           with its own author.
         </p>
