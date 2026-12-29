@@ -27,6 +27,16 @@ export default function TopStories({ excludeUid }) {
             {shown.map((story) => (
               <li key={story.uid}>
                 <Link prefetch={false} href={`/news/${story.uid}`} className="top-stories__item">
+                  {story.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={story.image}
+                      alt=""
+                      loading="lazy"
+                      className="top-stories__image"
+                      onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                    />
+                  )}
                   <span className="top-stories__title">{story.title}</span>
                   <span className="top-stories__date">
                     {new Date(story.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
